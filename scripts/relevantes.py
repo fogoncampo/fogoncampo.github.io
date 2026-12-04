@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -23,17 +24,26 @@ DIAS = 60
 end = datetime.date.today()
 start = end - datetime.timedelta(days=DIAS)
 
+def pedir(url):
+    req = urllib.request.Request(url, headers={
+        "Authorization": "Bearer " + TOKEN,
+        "Content-Type": "application/json",
+        "User-Agent": "fogon-relevantes/1.0",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        cuerpo = e.read().decode("utf-8", "replace")[:500]
+        sys.exit(f"GoatCounter respondió {e.code} en {url}\n{cuerpo}")
+
+
 ver, carrito, vistos = {}, {}, []
 while True:
     q = {"start": start.isoformat(), "end": end.isoformat(), "limit": 100}
     if vistos:
         q["exclude_paths"] = ",".join(map(str, vistos))
-    req = urllib.request.Request(
-        BASE + "?" + urllib.parse.urlencode(q),
-        headers={"Authorization": "Bearer " + TOKEN, "Content-Type": "application/json"},
-    )
-    with urllib.request.urlopen(req, timeout=30) as r:
-        data = json.load(r)
+    data = pedir(BASE + "?" + urllib.parse.urlencode(q))
     hits = data.get("hits") or []
     for h in hits:
         vistos.append(h["path_id"])
