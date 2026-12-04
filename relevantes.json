@@ -1,0 +1,27 @@
+{
+ "actualizado": "2026-12-04",
+ "dias": 60,
+ "orden": [
+  "canasta_negra",
+  "canasta_marron",
+  "yerbera",
+  "imperial_cuero_crudo",
+  "torpedo",
+  "imperial_premium",
+  "criollo_calabaza",
+  "bombilla",
+  "ronda_lista_camionero",
+  "torpedo_crudo",
+  "imperial_alpaca",
+  "vaquita_ranchero",
+  "camionero_clasico",
+  "camionero_4_patas_negro",
+  "combo_camionero_yerbera",
+  "camionero_4_patas",
+  "camionero_4_patas_bordo",
+  "camionero_4_patas_suela",
+  "combo_camionero",
+  "combo_camionero_4_patas",
+  "combo_criollo"
+ ]
+}
