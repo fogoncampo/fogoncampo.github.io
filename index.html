@@ -1232,6 +1232,7 @@ footer::before {
 .color-pick-label { font-size: 0.85rem; color: var(--brown-light); }
 .color-chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.7rem; border: 1.5px solid rgba(123,78,45,0.35); border-radius: 999px; background: transparent; color: var(--brown-dark); font: inherit; font-size: 0.9rem; cursor: pointer; }
 .color-chip i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(200,170,110,0.8); display: inline-block; }
+.color-chip.chip-agotado { opacity: 0.55; text-decoration: line-through; }
 .color-chip.active { border-color: var(--brown-dark); background: var(--brown-dark); color: var(--cream); }
 
 /* Envío gratis: barra de progreso en el carrito y aviso al agregar */
@@ -4630,18 +4631,37 @@ applyStockToCards = function () {
   }
   return _applyStockCanasta();
 };
-// Stock compartido del 4 patas: entre los tres colores no se puede pasar del total del Sheet
+// Stock por color del 4 patas: filas CAMIONERO 4 PATAS NEGRO / BORDO / SUELA de la pestaña WEB (nunca más que el total).
+// Entre los tres colores no se puede pasar del total del Sheet.
+const FILA_4P = { camionero_4_patas_negro: 'CAMIONERO 4 PATAS NEGRO', camionero_4_patas_bordo: 'CAMIONERO 4 PATAS BORDO', camionero_4_patas_suela: 'CAMIONERO 4 PATAS SUELA' };
+const _apply4p = applyStockToCards;
+applyStockToCards = function () {
+  if (!STOCK._4pListo) {
+    STOCK._4pListo = true;
+    Object.entries(FILA_4P).forEach(([k, fila]) => {
+      const v = STOCK_TABLE[stockNorm(fila)];
+      if (typeof v === 'number' && typeof STOCK[k] === 'number') STOCK[k] = Math.min(STOCK[k], v);
+    });
+  }
+  const r = _apply4p();
+  document.querySelectorAll('#camionero-4-patas .color-chip, #galleryColorPick4p .color-chip').forEach(ch => {
+    const n = stockFor('camionero_4_patas_' + ch.dataset.color);
+    ch.classList.toggle('chip-agotado', n === 0);
+    ch.title = n === 0 ? 'Agotado' : '';
+  });
+  return r;
+};
 const ES_4P_COLOR = k => /^camionero_4_patas_(negro|bordo|suela)$/.test(k);
 function cuatroPatasEnCarrito() { return CART.filter(i => ES_4P_COLOR(i.key)).reduce((a, i) => a + i.qty, 0); }
 const _addToCart4p = addToCart;
 addToCart = function (key, name, price, img, originEl) {
-  const n = ES_4P_COLOR(key) ? stockFor(key) : null;
+  const n = ES_4P_COLOR(key) ? stockFor('camionero_4_patas') : null;
   if (n && cuatroPatasEnCarrito() >= n) { stockToast(stockLimitText('Camionero 4 patas', n)); flashNoStock(originEl, 'No hay más stock'); return; }
   return _addToCart4p(key, name, price, img, originEl);
 };
 const _changeQty4p = changeQty;
 changeQty = function (key, delta) {
-  const n = ES_4P_COLOR(key) ? stockFor(key) : null;
+  const n = ES_4P_COLOR(key) ? stockFor('camionero_4_patas') : null;
   if (delta > 0 && n && cuatroPatasEnCarrito() + delta > n) { stockToast(stockLimitText('Camionero 4 patas', n)); return; }
   return _changeQty4p(key, delta);
 };
@@ -4721,7 +4741,12 @@ changeQty = function (key, delta) {
   };
   const relevancia = c => { const a = posAuto(c); if (a >= 0) return a; const i = RELEVANCIA.indexOf(key(c)); return 1000 + (i < 0 ? 99 : i); };
   const novedad = c => { const i = NOVEDADES.indexOf(key(c)); return i < 0 ? 99 : i; };
-  const agotado = c => c.classList.contains('is-soldout') ? 1 : 0;
+  const agotado = c => {
+    const chips = c.querySelectorAll('.color-chip[data-color]');
+    if (!chips.length || typeof stockFor !== 'function') return c.classList.contains('is-soldout') ? 1 : 0;
+    const base = key(c).replace(/_[a-z]+$/, '');
+    return [...chips].every(ch => stockFor(base + '_' + ch.dataset.color) === 0) ? 1 : 0;
+  };
   const base = c => Number(c.dataset.ordenBase);
   const CRITERIOS = {
     relevantes: (a, b) => agotado(a) - agotado(b) || relevancia(a) - relevancia(b) || base(a) - base(b),
