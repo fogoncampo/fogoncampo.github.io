@@ -1,0 +1,34 @@
+name: Más relevantes semanal
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"   # lunes 9:00 hora argentina
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: relevantes
+  cancel-in-progress: false
+
+jobs:
+  relevantes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Calcular el orden con los clics de GoatCounter
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: python3 scripts/relevantes.py
+      - name: Guardar relevantes.json si cambió
+        run: |
+          if [ -n "$(git status --porcelain relevantes.json)" ]; then
+            git config user.name "fogoncampo"
+            git config user.email "fogoncampo@users.noreply.github.com"
+            git add relevantes.json
+            git commit -m "Más relevantes: orden de la semana con los clics de GoatCounter"
+            git push
+          else
+            echo "Sin cambios en el orden"
+          fi

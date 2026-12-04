@@ -4707,7 +4707,19 @@ changeQty = function (key, delta) {
   const precioViejo = c => { const o = c.querySelector('.product-price-old'); const n = o ? Number(o.textContent.replace(/[^0-9]/g, '')) : 0; return n > precio(c) ? n : 0; };
   const descuento = c => { const o = precioViejo(c); return o ? (o - precio(c)) / o : 0; };
   const key = c => { const w = c.querySelector('[data-gallery-key]'); return w ? w.dataset.galleryKey : ''; };
-  const relevancia = c => { const i = RELEVANCIA.indexOf(key(c)); return i < 0 ? 99 : i; };
+  // Orden automático: relevantes.json lo arma cada lunes una acción de GitHub con los clics de GoatCounter
+  // (carrito x3 + ver). Solo trae el orden, sin cifras. Si no está o falla, queda el orden de RELEVANCIA.
+  // Las tarjetas con colores (4 patas, canasta) toman el mejor puesto entre sus colores.
+  let ORDEN_AUTO = null;
+  const posAuto = c => {
+    if (!ORDEN_AUTO) return -1;
+    const k = key(c), chips = c.querySelectorAll('.color-chip[data-color]');
+    const base = chips.length ? k.replace(/_[a-z]+$/, '') : k;
+    const cands = chips.length ? [base, ...[...chips].map(ch => base + '_' + ch.dataset.color)] : [k];
+    const ps = cands.map(x => ORDEN_AUTO.indexOf(x)).filter(i => i >= 0);
+    return ps.length ? Math.min(...ps) : -1;
+  };
+  const relevancia = c => { const a = posAuto(c); if (a >= 0) return a; const i = RELEVANCIA.indexOf(key(c)); return 1000 + (i < 0 ? 99 : i); };
   const novedad = c => { const i = NOVEDADES.indexOf(key(c)); return i < 0 ? 99 : i; };
   const agotado = c => c.classList.contains('is-soldout') ? 1 : 0;
   const base = c => Number(c.dataset.ordenBase);
@@ -4737,6 +4749,10 @@ changeQty = function (key, delta) {
     if (typeof orig === 'function') window[fn] = function () { const r = orig.apply(this, arguments); try { ordenar(); } catch (e) {} return r; };
   });
   ordenar();
+  fetch('https://raw.githubusercontent.com/fogoncampo/fogoncampo.github.io/main/relevantes.json', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d && Array.isArray(d.orden) && d.orden.length) { ORDEN_AUTO = d.orden.map(String); ordenar(); } })
+    .catch(() => {});
 })();
 </script>
 <script>
