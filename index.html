@@ -2002,6 +2002,21 @@ footer::before {
           </div>
         </div>
       </div>
+      <!-- MATE GALLETA -->
+      <div class="product-card" data-cat="calabaza" data-price="23999">
+        <div class="product-img-wrap has-gallery" data-gallery-key="mate_galleta" onclick="openProductDetail('mate_galleta')">
+          <img loading="lazy" decoding="async" class="product-img" src="mate-galleta-1.jpeg" alt="Mate galleta de calabaza con base de cuero" onerror="this.style.background='#D4C4A0'">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Mate galleta</h3>
+          <p class="product-desc">Mate galleta de calabaza natural, bajo y ancho, con base forrada en cuero y costura cruzada a mano. Se agarra cómodo y cada pieza conserva las marcas propias de la calabaza.</p>
+          <div class="product-footer">
+            <span class="product-price">$23.999</span>
+            <button class="product-action" onclick="consultarProducto('Mate galleta', '$23.999')">Consultar</button>
+            <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart('mate_galleta','Mate galleta',23999,'mate-galleta-1.jpeg',this)">🛒 Agregar</button>
+          </div>
+        </div>
+      </div>
       <!-- TORPEDO -->
       <div class="product-card" data-cat="calabaza" data-price="26999">
         <div class="product-img-wrap has-gallery" data-gallery-key="torpedo" onclick="openProductDetail('torpedo')">
@@ -2169,6 +2184,28 @@ footer::before {
           </div>
         </div>
       </div>
+      <!-- RONDA LISTA GALLETA -->
+      <div class="product-card" data-cat="combos" data-combo="ronda" data-price="42999">
+        <div class="product-img-wrap has-gallery" data-gallery-key="ronda_lista_galleta" onclick="openProductDetail('ronda_lista_galleta')">
+          <span class="product-badge">3 productos</span>
+          <div class="combo-img-split split-3">
+            <img loading="lazy" decoding="async" class="split-img" src="mate-galleta-1.jpeg" alt="Mate galleta" onerror="this.style.background='#D4C4A0'">
+            <div class="split-divider"></div>
+            <img loading="lazy" decoding="async" class="split-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" alt="Bombilla" onerror="this.style.background='#D4C4A0'">
+            <div class="split-divider"></div>
+            <img loading="lazy" decoding="async" class="split-img" src="yerbera.jpeg" alt="Yerbera Fogón" onerror="this.style.background='#D4C4A0'">
+          </div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Ronda Lista galleta</h3>
+          <p class="pack-incluye"><b>Son 3 productos:</b> <span>🧉 Mate galleta</span><span><b>+</b> Bombilla</span><span><b>+</b> Yerbera</span></p>
+          <div class="product-footer">
+            <div><span class="product-price-old">$46.500</span><span class="product-price">$42.999</span></div>
+            <button class="product-action" onclick="consultarProducto('Ronda Lista galleta (mate + bombilla + yerbera)', '$42.999')">Consultar</button>
+            <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart('ronda_lista_galleta','Ronda Lista galleta (mate + bombilla + yerbera)',42999,'mate-galleta-1.jpeg',this)">🛒 Agregar</button>
+          </div>
+        </div>
+      </div>
       <!-- RONDA LISTA CAMIONERO 4 PATAS -->
       <div class="product-card" data-cat="combos" data-combo="ronda" data-price="37999">
         <div class="product-img-wrap has-gallery" data-gallery-key="ronda_lista_4_patas" onclick="openProductDetail('ronda_lista_4_patas')">
@@ -2232,6 +2269,26 @@ footer::before {
             <div><span class="product-price-old">$24.500</span><span class="product-price">$21.999</span></div>
             <button class="product-action" onclick="consultarProducto('Combo criollo + bombilla', '$21.999')">Consultar</button>
             <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart('combo_criollo','Combo criollo + bombilla',21999,'Mate_Criollo_de_calabaza.jpeg',this)">🛒 Agregar</button>
+          </div>
+        </div>
+      </div>
+      <!-- COMBO GALLETA -->
+      <div class="product-card" data-cat="combos" data-combo="bombilla" data-price="27999">
+        <div class="product-img-wrap has-gallery" data-gallery-key="combo_galleta" onclick="openProductDetail('combo_galleta')">
+          <span class="product-badge">Oferta</span>
+          <div class="combo-img-split">
+            <img loading="lazy" decoding="async" class="split-img" src="mate-galleta-1.jpeg" alt="Mate galleta" onerror="this.style.background='#D4C4A0'">
+            <div class="split-divider"></div>
+            <img loading="lazy" decoding="async" class="split-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" alt="Bombilla" onerror="this.style.background='#C4B090'">
+          </div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Combo galleta + bombilla</h3>
+          <p class="product-desc">Mate galleta de calabaza natural con base forrada en cuero y costura cruzada a mano. Bombilla incluida.</p>
+          <div class="product-footer">
+            <div><span class="product-price-old">$30.500</span><span class="product-price">$27.999</span></div>
+            <button class="product-action" onclick="consultarProducto('Combo galleta + bombilla', '$27.999')">Consultar</button>
+            <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart('combo_galleta','Combo galleta + bombilla',27999,'mate-galleta-1.jpeg',this)">🛒 Agregar</button>
           </div>
         </div>
       </div>
@@ -2441,7 +2498,7 @@ footer::before {
     <p class="ronda-how-alt">o avisanos por <a href="https://ig.me/m/fogonmates" target="_blank" rel="noopener" class="ronda-disclaimer-link">DM de Instagram</a></p>
   </div>
 
-  <div class="ronda-counter">🔥 <span id="rondaCounterNum">6</span> fogoneros ya se sumaron a la ronda</div>
+  <div class="ronda-counter">🔥 <span id="rondaCounterNum">7</span> fogoneros ya se sumaron a la ronda</div>
 
   <div class="ronda-grid">
     <div class="ronda-card" onclick="openRondaLightbox(0)">
@@ -2484,6 +2541,13 @@ footer::before {
       <div class="ronda-card-info">
         <div class="ronda-card-user">@mariagrigera</div>
         <div class="ronda-card-caption">@mariagrigera disfrutando su mate de algarrobo en el balcón, entre árboles y al sol 🧉🔥</div>
+      </div>
+    </div>
+    <div class="ronda-card" onclick="openRondaLightbox(6)">
+      <img loading="lazy" decoding="async" src="ronda_jenerik_b.jpeg" alt="Mate imperial de algarrobo de @jenerik_b">
+      <div class="ronda-card-info">
+        <div class="ronda-card-user">@jenerik_b</div>
+        <div class="ronda-card-caption">@jenerik_b estrenando su imperial de algarrobo con guarda cincelada, recién llegado a Buenos Aires 🧉🔥</div>
       </div>
     </div>
   </div>
@@ -2928,6 +2992,9 @@ const PRODUCT_GALLERIES = {
   bombilla: ['bombilla-pico-de-loro-acero-inoxidable.jpeg'],
   torpedo: ['mate-torpedo-cuero-virola-acero-1.jpeg', 'mate-torpedo-cuero-virola-acero-2.jpeg'],
   criollo_calabaza: ['mate-criollo-calabaza-cuero-1.jpeg', 'mate-criollo-calabaza-cuero-2.jpeg'],
+  mate_galleta: ['mate-galleta-1.jpeg', 'mate-galleta-2.jpeg', 'mate-galleta-3.jpeg'],
+  combo_galleta: ['mate-galleta-1.jpeg', 'mate-galleta-2.jpeg', 'mate-galleta-3.jpeg', 'bombilla-pico-de-loro-acero-inoxidable.jpeg'],
+  ronda_lista_galleta: ['mate-galleta-1.jpeg', 'mate-galleta-2.jpeg', 'mate-galleta-3.jpeg', 'bombilla-pico-de-loro-acero-inoxidable.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg'],
   imperial_premium: ['mate-imperial-algarrobo-1.jpeg', 'mate-imperial-algarrobo-2.jpeg', 'mate-imperial-algarrobo-3.jpeg'],
   imperial_calabaza: ['mate-imperial-calabaza-cuero-negro-1.jpeg', 'mate-imperial-calabaza-cuero-negro-2.jpeg'],
   imperial_cuero_crudo: ['mate-imperial-cuero-crudo-con-base-1.jpeg', 'mate-imperial-cuero-crudo-con-base-2.jpeg', 'mate-imperial-cuero-crudo-con-base-3.jpeg'],
@@ -3095,6 +3162,7 @@ const GIFT_CAT_LABEL = { accesorios: 'Yerberas', bombillas: 'Bombillas' };
 // Nombres que entiende cualquiera (el cliente no sabe qué es la "Ronda Lista")
 const GIFT_NOMBRE_CLARO = {
   ronda_lista_criollo: 'Mate criollo + bombilla + yerbera',
+  ronda_lista_galleta: 'Mate galleta + bombilla + yerbera',
   ronda_lista_4_patas: 'Camionero 4 patas + bombilla + yerbera',
   ronda_lista_camionero: 'Camionero de algarrobo + bombilla + yerbera'
 };
@@ -3551,6 +3619,7 @@ const RONDA_PHOTOS = [
   { img: 'ronda_agustina_palermo.jpeg', user: '@agustina.palermoo', caption: '@agustina.palermoo con su torpedo recién llegado, combo Fogón completo 🧉🔥' },
   { img: 'ronda_valendevanna.jpeg', user: '@valendevanna_', caption: '@valendevanna_ listo para cebar con su termo y mate Fogón 🧉🔥' },
   { img: 'ronda_mariagrigera.jpeg', user: '@mariagrigera', caption: '@mariagrigera disfrutando su mate de algarrobo en el balcón, entre árboles y al sol 🧉🔥' },
+  { img: 'ronda_jenerik_b.jpeg', user: '@jenerik_b', caption: '@jenerik_b estrenando su imperial de algarrobo con guarda cincelada, recién llegado a Buenos Aires 🧉🔥' },
 ];
 let rondaLightboxIndex = 0;
 function renderRondaLightbox() {
@@ -3908,6 +3977,9 @@ const STOCK_MAP = {
   combo_4_patas_yerbera: ['CAMIONERO 4 PATAS', 'YERBERAS'],
   combo_camionero_yerbera: ['CAMIONEROS', 'YERBERAS'],
   combo_criollo:           ['CRIOLLOS', 'BOMBILLAS'],
+  ronda_lista_galleta:     ['GALLETAS', 'BOMBILLAS', 'YERBERAS'],
+  combo_galleta:           ['GALLETAS', 'BOMBILLAS'],
+  mate_galleta:            ['GALLETAS'],
   combo_camionero:         ['CAMIONEROS', 'BOMBILLAS'],
   combo_camionero_4_patas: ['CAMIONERO 4 PATAS', 'BOMBILLAS'],
   criollo_calabaza:        ['CRIOLLOS'],
@@ -4180,6 +4252,8 @@ const PRICE_MAP = {
   combo_4_patas_yerbera: '4 PATAS CON YERBERA',
   combo_camionero_yerbera: 'CAMIONERO CON YERBERA',
   combo_criollo: 'CRIOLLOS CON BOMBILLA',
+  combo_galleta: 'GALLETA CON BOMBILLA',
+  ronda_lista_galleta: 'RONDA LISTA GALLETA',
   combo_camionero: 'CAMIONERO CON BOMBILLA',
   combo_camionero_4_patas: 'CAMIONERO 4 PATAS CON BOMBILLA'
 };
@@ -4193,6 +4267,8 @@ const COMBO_PARTS = {
   combo_4_patas_yerbera: ['CAMIONERO 4 PATAS', 'YERBERAS'],
   combo_camionero_yerbera: ['CAMIONEROS', 'YERBERAS'],
   combo_criollo: ['CRIOLLOS', 'BOMBILLAS'],
+  combo_galleta: ['GALLETAS', 'BOMBILLAS'],
+  ronda_lista_galleta: ['GALLETAS', 'BOMBILLAS', 'YERBERAS'],
   combo_camionero: ['CAMIONEROS', 'BOMBILLAS'],
   combo_camionero_4_patas: ['CAMIONERO 4 PATAS', 'BOMBILLAS']
 };
@@ -4312,6 +4388,7 @@ const VIZ_ALIASES = {
   camionero_4_patas: ['camionero 4 patas', '4 patas', 'cuatro patas'],
   camionero_clasico: ['camionero clasico', 'camionero de algarrobo', 'camionero'],
   criollo_calabaza: ['criollo de calabaza', 'criollo'],
+  mate_galleta: ['mate galleta', 'galleta', 'galletas'],
   yerbera: ['yerbera', 'yerberas'],
   bombilla: ['bombilla', 'bombillas', 'pico de loro']
 };
@@ -4709,7 +4786,7 @@ changeQty = function (key, delta) {
     'ronda_lista_4_patas', 'ronda_lista_criollo', 'ronda_lista_camionero',
     'combo_camionero_4_patas', 'combo_criollo', 'combo_camionero',
     'combo_4_patas_yerbera', 'combo_criollo_yerbera'];
-  const NOVEDADES = ['canasta_negra', 'canasta_marron', 'ronda_lista_criollo', 'ronda_lista_4_patas', 'ronda_lista_camionero',
+  const NOVEDADES = ['mate_galleta', 'combo_galleta', 'ronda_lista_galleta', 'canasta_negra', 'canasta_marron', 'ronda_lista_criollo', 'ronda_lista_4_patas', 'ronda_lista_camionero',
     'combo_criollo_yerbera', 'combo_4_patas_yerbera', 'combo_camionero_yerbera'];
   const allCards = Array.from(grid.querySelectorAll('.product-card'));
   allCards.forEach((c, i) => { c.dataset.ordenBase = i; });
