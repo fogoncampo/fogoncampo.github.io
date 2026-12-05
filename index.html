@@ -612,6 +612,15 @@ body.tira-abajo .float-btns, body.tira-abajo .chat-bubble { bottom: calc(1.2rem 
   font-family: 'Playfair Display', serif; font-size: 1.45rem;
   font-weight: 900; color: var(--ember);
 }
+.product-ahorro-fila { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.45rem; }
+.product-off { display: inline-block; background: var(--ember); color: var(--cream); font-family: 'Playfair Display', serif; font-weight: 900;
+  font-size: 0.8rem; letter-spacing: 0.03em; padding: 0.28rem 0.7rem; border-radius: 999px; }
+.product-ahorro { display: inline-block; background: #C62828; color: #fff;
+  font-family: 'Playfair Display', serif; font-weight: 900; font-size: 0.8rem; letter-spacing: 0.03em;
+  padding: 0.28rem 0.7rem; border-radius: 999px; box-shadow: 0 2px 8px rgba(198, 40, 40, 0.35); }
+.ficha-ahorro-plata { display: block; width: fit-content; margin-top: 0.55rem; background: #C62828; color: #fff;
+  font-family: 'Playfair Display', serif; font-weight: 900; font-size: 0.95rem; padding: 0.32rem 0.85rem; border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(198, 40, 40, 0.35); }
 .product-price-old {
   font-size: 1.05rem; color: var(--brown-light);
   text-decoration: line-through; margin-right: 0.4rem;
@@ -2355,6 +2364,26 @@ footer::before {
           </div>
         </div>
       </div>
+      <!-- COMBO GALLETA + YERBERA -->
+      <div class="product-card" data-cat="combos" data-combo="yerbera" data-price="37999">
+        <div class="product-img-wrap has-gallery" data-gallery-key="combo_galleta_yerbera" onclick="openProductDetail('combo_galleta_yerbera')">
+          <span class="product-badge">Oferta</span>
+          <div class="combo-img-split">
+            <img loading="lazy" decoding="async" class="split-img" src="mate-galleta-1.jpeg" alt="Mate galleta" onerror="this.style.background='#D4C4A0'">
+            <div class="split-divider"></div>
+            <img loading="lazy" decoding="async" class="split-img" src="yerbera.jpeg" alt="Yerbera Fogón" onerror="this.style.background='#D4C4A0'">
+          </div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Combo galleta + yerbera</h3>
+          <p class="product-desc">Mate galleta de calabaza y yerbera de gamuza.</p>
+          <div class="product-footer">
+            <div><span class="product-price-old">$40.000</span><span class="product-price">$37.999</span></div>
+            <button class="product-action" onclick="consultarProducto('Combo galleta + yerbera', '$37.999')">Consultar</button>
+            <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart('combo_galleta_yerbera','Combo galleta + yerbera',37999,'mate-galleta-1.jpeg',this)">🛒 Agregar</button>
+          </div>
+        </div>
+      </div>
       <!-- COMBO CAMIONERO 4 PATAS + YERBERA -->
       <div class="product-card" data-cat="combos" data-combo="yerbera" data-price="32499">
         <div class="product-img-wrap has-gallery" data-gallery-key="combo_4_patas_yerbera" onclick="openProductDetail('combo_4_patas_yerbera')">
@@ -2983,6 +3012,7 @@ const PRODUCT_GALLERIES = {
   ronda_lista_4_patas: ['mate-camionero-4-patas-1.jpeg', 'mate-camionero-4-patas-2.jpeg', 'bombilla-pico-de-loro-acero-inoxidable.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg'],
   ronda_lista_camionero: ['mate-camionero-algarrobo-1.jpeg', 'mate-camionero-algarrobo-2.jpeg', 'bombilla-pico-de-loro-acero-inoxidable.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg'],
   combo_criollo_yerbera: ['mate-criollo-calabaza-cuero-1.jpeg', 'mate-criollo-calabaza-cuero-2.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg'],
+  combo_galleta_yerbera: ['mate-galleta-1.jpeg', 'mate-galleta-2.jpeg', 'mate-galleta-3.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg'],
   combo_4_patas_yerbera: ['mate-camionero-4-patas-1.jpeg', 'mate-camionero-4-patas-2.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg'],
   combo_camionero_yerbera: ['mate-camionero-algarrobo-1.jpeg', 'mate-camionero-algarrobo-2.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg'],
   canasta_negra: ['canasta-matera-negra-1.jpg', 'canasta-matera-negra-2.jpg', 'canasta-matera-negra-3.jpg'],
@@ -3978,6 +4008,7 @@ const STOCK_MAP = {
   ronda_lista_4_patas: ['CAMIONERO 4 PATAS', 'BOMBILLAS', 'YERBERAS'],
   ronda_lista_camionero: ['CAMIONEROS', 'BOMBILLAS', 'YERBERAS'],
   combo_criollo_yerbera: ['CRIOLLOS', 'YERBERAS'],
+  combo_galleta_yerbera: ['GALLETAS', 'YERBERAS'],
   combo_4_patas_yerbera: ['CAMIONERO 4 PATAS', 'YERBERAS'],
   combo_camionero_yerbera: ['CAMIONEROS', 'YERBERAS'],
   combo_criollo:           ['CRIOLLOS', 'BOMBILLAS'],
@@ -4253,6 +4284,7 @@ const PRICE_MAP = {
   ronda_lista_4_patas: 'RONDA LISTA 4 PATAS',
   ronda_lista_camionero: 'RONDA LISTA CAMIONERO',
   combo_criollo_yerbera: 'CRIOLLO CON YERBERA',
+  combo_galleta_yerbera: 'GALLETA CON YERBERA',
   combo_4_patas_yerbera: '4 PATAS CON YERBERA',
   combo_camionero_yerbera: 'CAMIONERO CON YERBERA',
   combo_criollo: 'CRIOLLOS CON BOMBILLA',
@@ -4268,6 +4300,7 @@ const COMBO_PARTS = {
   ronda_lista_4_patas: ['CAMIONERO 4 PATAS', 'BOMBILLAS', 'YERBERAS'],
   ronda_lista_camionero: ['CAMIONEROS', 'BOMBILLAS', 'YERBERAS'],
   combo_criollo_yerbera: ['CRIOLLOS', 'YERBERAS'],
+  combo_galleta_yerbera: ['GALLETAS', 'YERBERAS'],
   combo_4_patas_yerbera: ['CAMIONERO 4 PATAS', 'YERBERAS'],
   combo_camionero_yerbera: ['CAMIONEROS', 'YERBERAS'],
   combo_criollo: ['CRIOLLOS', 'BOMBILLAS'],
@@ -4289,6 +4322,22 @@ function priceNum(raw) {
   return n > 0 && n < 1e7 ? n : NaN;
 }
 function priceFmt(n) { return '$' + Number(n).toLocaleString('es-AR', { maximumFractionDigits: 2 }); }
+
+// "Ahorrás $X" en combos: suma real de las partes menos el precio del combo.
+// Hasta que responde el Sheet se usa la regla fija (Ronda Lista 3.500, con bombilla 2.500, con yerbera 2.000).
+const AHORRO_REGLA = { ronda: 3500, bombilla: 2500, yerbera: 2000 };
+function pintarAhorro(card, monto) {
+  const priceEl = card.querySelector('.product-price');
+  let fila = card.querySelector('.product-ahorro-fila');
+  if (!priceEl || !(monto > 0)) { if (fila) fila.remove(); delete card.dataset.ahorro; return; }
+  if (!fila) { fila = document.createElement('span'); fila.className = 'product-ahorro-fila'; priceEl.parentNode.appendChild(fila); }
+  card.dataset.ahorro = monto;
+  const old = card.querySelector('.product-price-old');
+  const antes = old ? Number(old.textContent.replace(/[^0-9]/g, '')) : 0, ahora = Number(priceEl.textContent.replace(/[^0-9]/g, ''));
+  fila.innerHTML = (antes > ahora ? `<span class="product-off">${Math.floor((antes - ahora) / antes * 100)}% OFF</span>` : '') +
+    `<span class="product-ahorro">Ahorrás ${priceFmt(monto)}</span>`;
+}
+document.querySelectorAll('.product-card[data-combo]').forEach(c => pintarAhorro(c, AHORRO_REGLA[c.dataset.combo]));
 
 function applyPrices(table) {
   const next = {};
@@ -4312,6 +4361,9 @@ function applyPrices(table) {
         if (!oldEl) { oldEl = document.createElement('span'); oldEl.className = 'product-price-old'; priceEl.parentNode.insertBefore(oldEl, priceEl); }
         oldEl.textContent = priceFmt(sum);
       } else if (oldEl) oldEl.remove();
+      // Ahorrás $X: suma real de las partes menos el precio, redondeado hacia abajo a $100 (nunca se promete de más)
+      const exacto = parts.every(x => !isNaN(x)) ? parts.reduce((a, b) => a + b, 0) - v : NaN;
+      if (!isNaN(exacto)) pintarAhorro(card, Math.floor(exacto / 100) * 100);
     }
     card.querySelectorAll('[onclick]').forEach(el => {
       const oc = el.getAttribute('onclick');
@@ -4790,7 +4842,7 @@ changeQty = function (key, delta) {
     'ronda_lista_4_patas', 'ronda_lista_criollo', 'ronda_lista_camionero',
     'combo_camionero_4_patas', 'combo_criollo', 'combo_camionero',
     'combo_4_patas_yerbera', 'combo_criollo_yerbera'];
-  const NOVEDADES = ['mate_galleta', 'combo_galleta', 'ronda_lista_galleta', 'canasta_negra', 'canasta_marron', 'ronda_lista_criollo', 'ronda_lista_4_patas', 'ronda_lista_camionero',
+  const NOVEDADES = ['mate_galleta', 'combo_galleta', 'ronda_lista_galleta', 'combo_galleta_yerbera', 'canasta_negra', 'canasta_marron', 'ronda_lista_criollo', 'ronda_lista_4_patas', 'ronda_lista_camionero',
     'combo_criollo_yerbera', 'combo_4_patas_yerbera', 'combo_camionero_yerbera'];
   const allCards = Array.from(grid.querySelectorAll('.product-card'));
   allCards.forEach((c, i) => { c.dataset.ordenBase = i; });
@@ -4968,7 +5020,8 @@ function envioTira() {
     if (pEl && precio) {
       const ahora = Number(precio.textContent.replace(/[^0-9]/g, '')), antes = old ? Number(old.textContent.replace(/[^0-9]/g, '')) : 0;
       pEl.innerHTML = (antes > ahora ? `<span class="ficha-precio-viejo">${old.textContent}</span>` : '') + precio.textContent +
-        (antes > ahora ? `<span class="ficha-ahorro">${Math.floor((antes - ahora) / antes * 100)}% OFF</span>` : '');
+        (antes > ahora ? `<span class="ficha-ahorro">${Math.floor((antes - ahora) / antes * 100)}% OFF</span>` : '') +
+        (card.dataset.ahorro > 0 ? `<span class="ficha-ahorro-plata">Ahorrás ${priceFmt(Number(card.dataset.ahorro))}</span>` : '');
     }
     return r;
   };
