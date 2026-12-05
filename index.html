@@ -3750,10 +3750,13 @@ function switchSorteoTab(tab) {
   document.getElementById('panelCupones').style.display = tab === 'cupones' ? '' : 'none';
   document.getElementById('panelProducto').style.display = tab === 'producto' ? '' : 'none';
 }
+// Diciembre 2026: los dos sorteos (cupones y yerbera) pasan al martes 8 a las 17 h (hora de Argentina).
+const SORTEO_DIC_2026 = new Date('2026-12-08T17:00:00-03:00');
 function getNextCouponDate() {
   // Primer sorteo de cupones: 7 de octubre de 2026. Se repite cada mes el día 7.
   const first = new Date(2026, 9, 7, 0, 0, 0);
   const now = new Date();
+  if (now < SORTEO_DIC_2026 && now >= new Date(2026, 10, 7)) return SORTEO_DIC_2026;
   let target = new Date(first);
   while (target <= now) target.setMonth(target.getMonth() + 1);
   return target;
@@ -3762,6 +3765,7 @@ function getNextProductDate() {
   // Primer sorteo de producto (yerbera): 9 de diciembre de 2026. Se repite cada 3 meses.
   const first = new Date(2026, 11, 9, 0, 0, 0);
   const now = new Date();
+  if (now < SORTEO_DIC_2026) return SORTEO_DIC_2026;
   let target = new Date(first);
   while (target <= now) target.setMonth(target.getMonth() + 3);
   return target;
