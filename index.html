@@ -2322,6 +2322,12 @@ html.ui-oculta .envio-tira.abajo.show { transform: translate(-50%, calc(100% + 3
   #nosotros .feature-title { font-size: 2.1rem; }
   #nosotros .feature-body { font-size: 1.08rem; line-height: 1.75; }
 }
+
+/* ══ MÁS IPHONE (06/12) ══ Zonas de toque más grandes (44 px, como pide Apple) sin cambiar cómo se ven */
+.hero-actions .btn-secondary { padding-block: 12px; margin-block: -12px; }
+.sort-btn { position: relative; }
+.sort-btn::before { content: ''; position: absolute; inset: -8px -6px; }
+.footer-links a { padding: 0.9rem 0.5rem; margin: -0.45rem -0.35rem; }
 </style>
 </head>
 <body>
@@ -2598,8 +2604,8 @@ html.ui-oculta .envio-tira.abajo.show { transform: translate(-50%, calc(100% + 3
       </div>
       <!-- IMPERIAL PREMIUM -->
       <div class="product-card product-vertical" data-cat="algarrobo" data-price="27200">
-        <div class="product-img-wrap has-gallery vertical-wrap" data-gallery-key="imperial_premium" onclick="openProductDetail('imperial_premium')">
-          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img product-img-vertical" src="Imperial_de_algarrobo_premium.jpeg" alt="Imperial de algarrobo" onerror="this.style.background='#D4C4A0'">
+        <div class="product-img-wrap has-gallery" data-gallery-key="imperial_premium" onclick="openProductDetail('imperial_premium')">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="Imperial_de_algarrobo_premium.jpeg" alt="Imperial de algarrobo" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Imperial de algarrobo</h3>
@@ -3245,7 +3251,7 @@ html.ui-oculta .envio-tira.abajo.show { transform: translate(-50%, calc(100% + 3
     <div id="cartItemsWrap"></div>
     <div class="cart-summary" id="cartSummary" style="display:none;">
       <div class="cart-discount-row">
-        <input type="text" id="cartDiscountInput" placeholder="Código de descuento">
+        <input type="text" id="cartDiscountInput" placeholder="Código de descuento" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done">
         <button onclick="applyDiscountCode()">Aplicar</button>
       </div>
       <p class="cart-discount-msg" id="cartDiscountMsg"></p>
@@ -3406,7 +3412,7 @@ html.ui-oculta .envio-tira.abajo.show { transform: translate(-50%, calc(100% + 3
       <a href="https://wa.me/5491150998752?text=Hola%20Fog%C3%B3n!%20Quiero%20consultar%20por%20los%20productos%20y%20combos%20que%20vi%20en%20la%20web." target="_blank" rel="noopener" class="chat-suggestion chat-sug-wa">💬 WhatsApp</a>
     </div>
     <div class="chat-input-area">
-      <input class="chat-input" id="chatInput" type="text" placeholder="Escribí tu consulta..." autocomplete="off">
+      <input class="chat-input" id="chatInput" type="text" placeholder="Escribí tu consulta..." autocomplete="off" enterkeyhint="send">
       <button class="chat-send" id="chatSend">➤</button>
     </div>
   </div>
@@ -5777,11 +5783,42 @@ document.addEventListener('click', function (e) {
           if (n < 2) { el.style.display = 'none'; return; }
           el.setAttribute('aria-hidden', 'true');
           el.innerHTML = '<i></i>'.repeat(n);
-          const pintarV = () => Array.prototype.forEach.call(el.children, (d, i) => d.classList.toggle('on', i === p.currIndex));
-          p.on('change', pintarV); pintarV();
+          const pintarV = () => Array.prototype.forEach.call(el.children, (d, i) => d.classList.toggle('on', i === p.potentialIndex));
+          p.on('change', pintarV); p.on('fogonDestino', pintarV); pintarV();
         }
       });
     });
+  }
+  // Flechas y teclado: la foto se desliza suave, como al pasarla con el dedo en el iPhone (no salta de golpe)
+  function deslizar(v) {
+    // En la compu, deslizar dos dedos hacia un costado en el trackpad también pasa de foto, una por gesto como en el iPhone
+    // (si la foto está agrandada, la mueve)
+    let suma = 0, hecho = false, pausa = 0;
+    v.on('wheel', e => {
+      const w = e.originalEvent;
+      if (!w || w.ctrlKey || Math.abs(w.deltaX) <= Math.abs(w.deltaY)) return;
+      e.preventDefault();
+      const s = v.currSlide;
+      if (s && typeof s.isPannable === 'function' && s.isPannable()) { s.panTo(s.pan.x - w.deltaX, s.pan.y - w.deltaY); return; }
+      clearTimeout(pausa);
+      pausa = setTimeout(() => { suma = 0; hecho = false; }, 200);
+      if (hecho) return;
+      suma += w.deltaMode === 1 ? w.deltaX * 18 : w.deltaX;
+      if (Math.abs(suma) < 40) return;
+      hecho = true;
+      if (suma > 0) v.next(); else v.prev();
+    });
+    if (quieto.matches) return;
+    const ir = d => {
+      const ms = v.mainScroll, an = v.animations;
+      if (!ms || !an || typeof ms.moveIndexBy !== 'function') { (d > 0 ? PS.prototype.next : PS.prototype.prev).call(v); return; }
+      const orig = an.startSpring;
+      an.startSpring = props => orig.call(an, props && props.isMainScroll ? Object.assign({}, props, { naturalFrequency: 16, dampingRatio: 1 }) : props);
+      try { ms.moveIndexBy(d, true); } finally { an.startSpring = orig; }
+      v.dispatch('fogonDestino');
+    };
+    v.next = () => ir(1);
+    v.prev = () => ir(-1);
   }
   function abrirVisor(k) {
     if (visor || ronda || cerrando || !activa || !fotos.length) return;
@@ -5798,6 +5835,7 @@ document.addEventListener('click', function (e) {
       v.addFilter('itemData', d => { const m = d && medidas[d.src]; if (m) { d.width = m.w; d.height = m.h; } return d; });
       v.addFilter('thumbBounds', (b, d, i) => rectFoto(i) || b);
       sumarPuntos(v);
+      deslizar(v);
       v.on('change', () => irA(v.currIndex));
       v.on('close', () => { if (visorPorAtras) visorPorAtras = false; else soltar('visor'); });
       v.on('destroy', () => { if (visor === v) visor = null; document.documentElement.classList.remove('visor-abierto'); });
@@ -6007,6 +6045,7 @@ document.addEventListener('click', function (e) {
         im.addEventListener('load', () => { if (ronda === v) { try { v.refreshSlideContent(i); } catch (e) {} } }, { once: true });
       });
       sumarPuntos(v);
+      deslizar(v);
       v.on('uiRegister', () => {
         v.ui.registerElement({
           name: 'fogonPie', className: 'pswp__fogon-pie', appendTo: 'wrapper', order: 8,
@@ -6029,8 +6068,9 @@ document.addEventListener('click', function (e) {
                 el.style.top = Math.round(fin + 16) + 'px';
               } else el.style.setProperty('--libre', libre + 'px');
             };
-            const pintarP = () => { const d = datos[p.currIndex] || {}; u.textContent = d.user || ''; c.textContent = d.caption || ''; ubicar(); };
+            const pintarP = () => { const d = datos[p.potentialIndex] || {}; u.textContent = d.user || ''; c.textContent = d.caption || ''; ubicar(); };
             p.on('change', pintarP);
+            p.on('fogonDestino', pintarP);
             p.on('initialZoomPan', e => { if (e.slide === p.currSlide) ubicar(); });
             p.on('resize', ubicar);
             pintarP();
@@ -6429,6 +6469,39 @@ document.addEventListener('click', function (e) {
       if (e.target && e.target.closest && e.target.closest('#chatToggle, #chatPill')) { abriendo = true; setTimeout(() => { abriendo = false; }, 0); }
     }, true);
   }
+})();
+</script>
+<script>
+// MÁS IPHONE (06/12): la tecla del teclado aplica el cupón y lo cierra. En el iPhone, un toquecito suave (como en las apps) al agregar
+// al carrito, cambiar de pestaña o de color y sumar o restar en el carrito. Safari no deja vibrar, pero da ese toque al mover una
+// llavecita (switch): se usa una invisible, fuera de la página. En Android ya vibra cortito al agregar (comodidad 06/12).
+(function () {
+  const cupon = document.getElementById('cartDiscountInput');
+  if (cupon) cupon.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    cupon.blur();
+    if (typeof applyDiscountCode === 'function') applyDiscountCode();
+  });
+  const esIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!esIOS) return;
+  function toque() {
+    try {
+      const l = document.createElement('label'), i = document.createElement('input');
+      i.type = 'checkbox'; i.setAttribute('switch', ''); i.tabIndex = -1;
+      l.setAttribute('aria-hidden', 'true'); l.style.display = 'none';
+      l.appendChild(i);
+      l.addEventListener('click', e => e.stopPropagation());
+      document.head.appendChild(l);
+      l.click();
+      l.remove();
+    } catch (e) {}
+  }
+  document.addEventListener('click', e => {
+    const b = e.isTrusted && e.target && e.target.closest ? e.target.closest('.add-to-cart-btn, .gallery-detail-cart-btn, .cat-btn, .sorteo-tab, .color-chip, .cart-qty-btn') : null;
+    if (!b || b.disabled || b.classList.contains('active') || b.classList.contains('no-more-stock') || b.classList.contains('cart-qty-max')) return;
+    toque();
+  }, true);
 })();
 </script>
 <script data-goatcounter="https://fogon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
