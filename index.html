@@ -1811,6 +1811,78 @@ footer::before {
   html.ficha-abierta, html.ficha-abierta body { overflow: hidden; }
 }
 @supports (height: 1svh) { @media (max-width: 600px) { #galleryModal { --foto-alto: min(133.333vw, 82svh); } } }
+/* ── FICHA EN LA COMPU (06/12): la misma ficha del celular, en grande. Foto entera a la izquierda de borde a borde, datos a la derecha ── */
+.ficha-flecha { display: none; }
+@media (min-width: 601px) {
+  #galleryModal { display: none; padding: 0; overflow: hidden; opacity: 1; transition: none; align-items: center; justify-content: center;
+    background: rgba(18, 10, 4, 0.55); -webkit-backdrop-filter: blur(12px) saturate(120%); backdrop-filter: blur(12px) saturate(120%); }
+  #galleryModal.open { display: flex; }
+  #galleryModal .gallery-inner { display: grid; grid-template-columns: minmax(0, 1fr) clamp(360px, 38%, 480px); gap: 0; align-items: stretch;
+    width: min(1240px, calc(100% - 80px)); height: min(800px, calc(100% - 80px)); max-width: none; min-height: 0; margin: 0; padding: 0;
+    border: 0; border-radius: 22px; overflow: hidden; transform: none; opacity: 1; transition: none;
+    background: linear-gradient(160deg, var(--cream) 0%, #EADBC0 100%);
+    box-shadow: 0 40px 110px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.07); }
+  #galleryModal .gallery-media { position: relative; display: block; min-width: 0; height: 100%; }
+  #galleryModal .gallery-main-wrap, #galleryModal .gallery-counter, #galleryModal .gallery-thumbs, #galleryModal .gallery-divider { display: none; }
+  #galleryModal .ficha-carrusel { display: block; position: relative; height: 100%; overflow: hidden; isolation: isolate; background: #2a190c; }
+  #galleryModal .ficha-pista { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain; scrollbar-width: none; touch-action: pan-x pan-y; }
+  #galleryModal .ficha-pista::-webkit-scrollbar { display: none; }
+  #galleryModal .ficha-slide { position: relative; flex: 0 0 100%; height: 100%; overflow: hidden; scroll-snap-align: center; scroll-snap-stop: always; cursor: zoom-in; }
+  #galleryModal .ficha-slide-fondo { position: absolute; inset: -40px; background-size: cover; background-position: center;
+    filter: blur(30px) brightness(0.68) saturate(1.1); transform: scale(1.1); }
+  #galleryModal .ficha-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+    -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+  #galleryModal .ficha-agarre { display: none; }
+  #galleryModal .ficha-vidrio { background: rgba(26, 15, 7, 0.34); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+    -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); }
+  #galleryModal .ficha-puntos { position: absolute; left: 50%; bottom: 20px; z-index: 2; transform: translateX(-50%); display: flex; align-items: center;
+    gap: 9px; padding: 9px 12px; border-radius: 999px; cursor: pointer; }
+  #galleryModal .ficha-puntos[hidden] { display: none; }
+  #galleryModal .ficha-puntos i { display: block; width: 7px; height: 7px; border-radius: 50%; background: rgba(242, 234, 216, 0.45);
+    transition: background-color 0.3s ease, transform 0.3s ease; }
+  #galleryModal .ficha-puntos i.on { background: var(--cream); transform: scale(1.15); }
+  #galleryModal .ficha-ampliar { position: absolute; right: 18px; bottom: 16px; z-index: 2; width: 40px; height: 40px; padding: 0; border-radius: 50%;
+    display: grid; place-items: center; color: var(--cream); cursor: pointer; transition: transform 0.2s ease, background-color 0.2s ease; }
+  #galleryModal .ficha-ampliar svg { width: 17px; height: 17px; }
+  #galleryModal .ficha-flecha { display: grid; place-items: center; position: absolute; top: 50%; z-index: 2; width: 44px; height: 44px; margin-top: -22px; padding: 0;
+    border-radius: 50%; color: var(--cream); cursor: pointer; opacity: 0; transition: opacity 0.25s ease, transform 0.2s ease, background-color 0.2s ease; }
+  #galleryModal .ficha-flecha svg { width: 20px; height: 20px; }
+  #galleryModal .ficha-flecha-ant { left: 18px; }
+  #galleryModal .ficha-flecha-sig { right: 18px; }
+  #galleryModal .ficha-carrusel:hover .ficha-flecha, #galleryModal .ficha-flecha:focus-visible { opacity: 1; }
+  #galleryModal .ficha-ampliar:hover, #galleryModal .ficha-flecha:hover { background: rgba(26, 15, 7, 0.5); }
+  #galleryModal .ficha-ampliar:active, #galleryModal .ficha-flecha:active { transform: scale(0.92); }
+  #galleryModal .ficha-flecha[disabled] { opacity: 0 !important; pointer-events: none; }
+  #galleryModal .gallery-close { position: absolute; top: 16px; right: 16px; z-index: 6; width: 36px; height: 36px; border-radius: 50%;
+    color: var(--brown-dark); background: rgba(61, 40, 23, 0.08); border: 0; box-shadow: none; transition: background-color 0.2s ease, transform 0.2s ease; }
+  #galleryModal .gallery-close:hover { background: rgba(61, 40, 23, 0.16); transform: none; }
+  #galleryModal .gallery-close:active { transform: scale(0.9); }
+  #galleryModal .gallery-close svg { width: 14px; height: 14px; }
+  #galleryModal .gallery-info { display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; height: 100%; margin: 0;
+    padding: 3.4rem 2.8rem 2.6rem; overflow-y: auto; overscroll-behavior: contain; background: none; border: 0; border-radius: 0; box-shadow: none; }
+  /* los datos quedan centrados a lo alto; si no entran, se pueden bajar adentro de la ficha */
+  #galleryModal .gallery-info::before, #galleryModal .gallery-info::after { content: ''; flex: 1 1 0; }
+  /* la página de atrás queda quieta; en Windows el lugar de la barra de scroll toma el tono del fondo oscurecido */
+  html.ficha-abierta { scrollbar-gutter: stable; background: #675e51; }
+  html.ficha-abierta.visor-abierto { background: #0d0804; }
+  html.ficha-abierta, html.ficha-abierta body { overflow: hidden; }
+}
+@media (min-width: 601px) and (hover: none) { #galleryModal .ficha-flecha { opacity: 1; } }
+@media (min-width: 601px) and (max-width: 1100px) { #galleryModal .gallery-info { padding: 3rem 2.2rem 2.2rem; } }
+@media (min-width: 901px) and (max-height: 720px) { #galleryModal .gallery-info { padding-top: 2.6rem; padding-bottom: 1.8rem; } }
+/* tablet parada o ventana angosta: la foto arriba y los datos abajo, en una tarjeta que se baja */
+@media (min-width: 601px) and (max-width: 900px) {
+  #galleryModal { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+  #galleryModal.open { display: block; padding: 32px 0; }
+  #galleryModal .gallery-inner { display: block; width: min(680px, calc(100% - 56px)); height: auto; margin: 0 auto; }
+  #galleryModal .gallery-media { height: min(70vh, 820px); }
+  #galleryModal .gallery-info { height: auto; overflow: visible; padding: 2.2rem 2.4rem 2.4rem; }
+  #galleryModal .gallery-info::before, #galleryModal .gallery-info::after { display: none; }
+  #galleryModal .gallery-close { color: var(--cream); background: rgba(26, 15, 7, 0.38); border: 1px solid rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); }
+  #galleryModal .gallery-close:hover { background: rgba(26, 15, 7, 0.5); }
+}
 /* Visor a pantalla completa (PhotoSwipe): fondo café casi negro, botón y puntitos de vidrio */
 .pswp.pswp--fogon { --pswp-bg: #0d0804; --pswp-placeholder-bg: #1d120a; --pswp-icon-color: #F2EAD8; --pswp-error-text-color: #F2EAD8; }
 .pswp.pswp--fogon .pswp__top-bar { height: auto; padding: calc(12px + env(safe-area-inset-top, 0px)) 12px 0 0; }
@@ -1827,6 +1899,27 @@ footer::before {
 .pswp.pswp--fogon .pswp__fogon-puntos i { display: block; width: 7px; height: 7px; border-radius: 50%; background: rgba(242, 234, 216, 0.4);
   transition: background-color 0.3s ease, transform 0.3s ease; }
 .pswp.pswp--fogon .pswp__fogon-puntos i.on { background: #F2EAD8; transform: scale(1.15); }
+/* Visor en la compu: flechas de vidrio a los costados (en el celular no se ven). Ronda Fogonera: el usuario y la frase abajo */
+.pswp.pswp--fogon .pswp__button--arrow { top: 50%; width: 48px; height: 48px; margin-top: -24px; padding: 0; border-radius: 50%; display: grid; place-items: center;
+  opacity: 1; overflow: visible; color: #F2EAD8; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: none;
+  -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); transition: background-color 0.2s ease, transform 0.2s ease; }
+.pswp.pswp--fogon .pswp__button--arrow:hover { background: rgba(255, 255, 255, 0.2); }
+.pswp.pswp--fogon .pswp__button--arrow:active { transform: scale(0.92); }
+.pswp.pswp--fogon .pswp__button--arrow:disabled, .pswp.pswp--fogon.pswp--one-slide .pswp__button--arrow { display: none; }
+.pswp.pswp--fogon .pswp__button--arrow--prev { left: 22px; }
+.pswp.pswp--fogon .pswp__button--arrow--next { right: 22px; }
+.pswp.pswp--fogon .pswp__button--arrow .pswp__icn { position: static; width: 20px; height: 20px; margin: 0; fill: none; color: #F2EAD8;
+  stroke: #F2EAD8; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.pswp.pswp--fogon .pswp__fogon-pie { position: absolute; left: 0; right: 0; bottom: var(--libre, 0px);
+  padding: 70px 24px max(18px, calc(60px + env(safe-area-inset-bottom, 0px) - var(--libre, 0px)));
+  text-align: center; pointer-events: none; background: linear-gradient(to top, rgba(13, 8, 4, 0.86) 0%, rgba(13, 8, 4, 0.6) 52%, rgba(13, 8, 4, 0) 100%); }
+.pswp.pswp--fogon .pswp__fogon-pie b { display: block; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; color: var(--gold-light, #D4AF70); }
+.pswp.pswp--fogon .pswp__fogon-pie span { display: block; max-width: 560px; margin: 4px auto 0; font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 1.1rem; line-height: 1.4; color: #F2EAD8; }
+/* si abajo de la foto hay lugar, la frase va ahí; con la foto agrandada se esconde */
+.pswp.pswp--fogon .pswp__fogon-pie.pswp__fogon-pie--debajo { bottom: auto; padding: 0 24px; background: none; }
+.pswp.pswp--fogon.pswp--zoomed-in .pswp__fogon-pie { opacity: 0; }
+@media (min-width: 601px) and (min-height: 501px) { .pswp.pswp--fogon .pswp__fogon-pie { padding-top: 0; padding-bottom: 64px; background: none; } }
 
 
 /* ===== STOCK EN VIVO (desde el Google Sheet) ===== */
@@ -2869,6 +2962,12 @@ footer::before {
         <div class="ficha-puntos ficha-vidrio" id="fichaPuntos" aria-hidden="true" hidden></div>
         <button type="button" class="ficha-ampliar ficha-vidrio" id="fichaAmpliar" aria-label="Ver la foto en grande">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="14 4 20 4 20 10"/><line x1="20" y1="4" x2="13.5" y2="10.5"/><polyline points="10 20 4 20 4 14"/><line x1="4" y1="20" x2="10.5" y2="13.5"/></svg>
+        </button>
+        <button type="button" class="ficha-flecha ficha-flecha-ant ficha-vidrio" id="fichaAnt" aria-label="Foto anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="ficha-flecha ficha-flecha-sig ficha-vidrio" id="fichaSig" aria-label="Foto siguiente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
       </div>
       <div class="gallery-main-wrap">
@@ -5130,15 +5229,18 @@ document.addEventListener('click', function (e) {
 }, true);
 </script>
 <script>
-// FICHA EN EL CELULAR (06/12): la foto es lo principal, como en el iPhone. Fotos enteras que se deslizan con el dedo y puntitos;
-// tocar o pellizcar la foto abre el visor a pantalla completa con zoom (PhotoSwipe 5, licencia MIT, en visor/).
-// La ficha sube desde abajo y se cierra deslizándola hacia abajo, con la X o con Atrás (sin salir de la página). En la compu queda igual.
+// FICHA DE PRODUCTO (06/12): la foto es lo principal, como en el iPhone. Fotos enteras que se deslizan, con puntitos;
+// tocar, hacer clic o pellizcar la foto abre el visor a pantalla completa con zoom (PhotoSwipe 5, licencia MIT, en visor/).
+// Celular: la ficha sube desde abajo y se cierra deslizándola hacia abajo. Compu: aparece al centro con la foto grande a la izquierda,
+// flechas, puntitos y teclado. Siempre se cierra con la X, con Esc o con Atrás (sin salir de la página).
+// RONDA FOGONERA: las fotos de los fogoneros se abren en el mismo visor, desde su tarjeta, con el nombre y la frase abajo.
 (function () {
   const modal = document.getElementById('galleryModal');
   const inner = modal && modal.querySelector('.gallery-inner');
   const pista = document.getElementById('fichaPista');
   const puntos = document.getElementById('fichaPuntos');
   const ampliar = document.getElementById('fichaAmpliar');
+  const flechaAnt = document.getElementById('fichaAnt'), flechaSig = document.getElementById('fichaSig');
   if (!modal || !inner || !pista || !puntos || !ampliar || !window.matchMedia) return;
   const esCel = window.matchMedia('(max-width: 600px)');
   const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -5148,9 +5250,11 @@ document.addEventListener('click', function (e) {
   // En el iPhone, deslizar desde el borde para volver ya trae su propia animación: ahí la ficha se cierra al instante
   const esIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const abrirAntes = window.openProductDetail, cerrarAntes = window.closeGallery;
+  const antAntes = window.galleryPrev, sigAntes = window.galleryNext, rondaAntes = window.openRondaLightbox;
   const medidas = {};
-  let enCel = false, cerrando = false, entrada = null, salida = null;
-  let fotos = [], actual = 0, visor = null, visorPorAtras = false, sinClick = 0, toque = null;
+  let activa = false, enCel = false, cerrando = false, entrada = null, salida = null;
+  let fotos = [], actual = 0, destino = -1, visor = null, visorPorAtras = false, sinClick = 0, toque = null;
+  let ronda = null, rondaPorAtras = false;
 
   const alto = () => modal.clientHeight || window.innerHeight;
   const nombreFicha = () => (document.getElementById('galleryDetailName').textContent || '').trim();
@@ -5161,7 +5265,17 @@ document.addEventListener('click', function (e) {
 
   // Atrás (botón o gesto) cierra primero el visor y después la ficha
   const pila = []; let ignorar = 0;
-  function empujar(t) { try { history.pushState({ fogonFicha: t, n: pila.length + 1 }, ''); pila.push(t); } catch (e) {} }
+  // Al volver, el navegador no tiene que mover la página: queda donde la dejó el visor (la tarjeta de la foto que se estaba mirando)
+  const restaurar = 'scrollRestoration' in history ? history.scrollRestoration : null;
+  function empujar(t) {
+    try {
+      if (!pila.length && restaurar) history.scrollRestoration = 'manual';
+      history.pushState({ fogonFicha: t, n: pila.length + 1 }, ''); pila.push(t);
+    } catch (e) {}
+  }
+  function devolverScroll() {
+    if (restaurar) setTimeout(() => { if (!pila.length) { try { history.scrollRestoration = restaurar; } catch (e) {} } }, 80);
+  }
   function soltar(t) {
     const i = pila.lastIndexOf(t);
     if (i < 0) return;
@@ -5169,15 +5283,23 @@ document.addEventListener('click', function (e) {
     pila.length = i; ignorar++;
     try { history.go(-n); } catch (e) { ignorar--; }
   }
+  // Un visor que todavía se está abriendo no acepta cerrarse: se cierra apenas termina de abrir
+  function cerrarVisor(v, alInstante) {
+    if (!v) return;
+    const ya = () => { try { if (alInstante) v.destroy(); else v.close(); } catch (e) {} };
+    if (v.opener && !v.opener.isOpen && v.opener.isOpening) v.on('openingAnimationEnd', ya); else ya();
+  }
   window.addEventListener('popstate', e => {
-    if (ignorar > 0) { ignorar--; return; }
+    if (ignorar > 0) { ignorar--; devolverScroll(); return; }
     const quedan = e.state && e.state.fogonFicha ? e.state.n : 0;
     const fuera = pila.splice(quedan);
-    if (fuera.indexOf('visor') >= 0 && visor) { visorPorAtras = true; if (esIOS) visor.destroy(); else visor.close(); }
+    devolverScroll();
+    if (fuera.indexOf('ronda') >= 0 && ronda) { rondaPorAtras = true; cerrarVisor(ronda, esIOS); }
+    if (fuera.indexOf('visor') >= 0 && visor) { visorPorAtras = true; cerrarVisor(visor, esIOS); }
     if (fuera.indexOf('ficha') >= 0) cerrarFicha(true);
   });
 
-  // El visor se baja recién al abrir la primera ficha en el celular
+  // El visor se baja recién cuando hace falta: al abrir la primera ficha o al acercarse a la Ronda
   let PS = null, psPromesa = null;
   function cargarVisor() {
     if (PS) return Promise.resolve(PS);
@@ -5199,7 +5321,7 @@ document.addEventListener('click', function (e) {
   function medir(src, im) { if (im.naturalWidth) medidas[src] = { w: im.naturalWidth, h: im.naturalHeight }; }
   function armarCarrusel(lista) {
     fotos = Array.isArray(lista) ? lista.slice() : [];
-    actual = 0;
+    actual = 0; destino = -1;
     const nombre = nombreFicha();
     const frag = document.createDocumentFragment();
     fotos.forEach((src, i) => {
@@ -5231,17 +5353,46 @@ document.addEventListener('click', function (e) {
     puntos.innerHTML = fotos.map((_, i) => (i ? '<i></i>' : '<i class="on"></i>')).join('');
     puntos.hidden = fotos.length < 2;
     pista.scrollLeft = 0;
+    pintar();
   }
-  function pintarPuntos() { Array.prototype.forEach.call(puntos.children, (d, k) => d.classList.toggle('on', k === actual)); }
+  function pintar() {
+    Array.prototype.forEach.call(puntos.children, (d, k) => d.classList.toggle('on', k === actual));
+    if (flechaAnt) flechaAnt.disabled = actual <= 0;
+    if (flechaSig) flechaSig.disabled = actual >= fotos.length - 1;
+  }
   pista.addEventListener('scroll', () => {
-    const k = Math.round(pista.scrollLeft / Math.max(1, pista.clientWidth));
-    if (k !== actual && k >= 0 && k < fotos.length) { actual = k; pintarPuntos(); }
+    const w = Math.max(1, pista.clientWidth), k = Math.round(pista.scrollLeft / w);
+    if (destino >= 0 && Math.abs(pista.scrollLeft - destino * w) < 2) destino = -1;
+    if (k !== actual && k >= 0 && k < fotos.length) { actual = k; pintar(); }
   }, { passive: true });
+  ['wheel', 'touchstart', 'pointerdown'].forEach(t => pista.addEventListener(t, () => { destino = -1; }, { passive: true }));
+  // Sin animación: para que la ficha acompañe al visor por detrás
   function irA(k) {
     if (k === actual || !pista.children[k]) return;
+    destino = -1;
     pista.scrollLeft = k * pista.clientWidth;
-    actual = k; pintarPuntos();
+    actual = k; pintar();
   }
+  // Con animación: flechas, puntitos y teclado en la compu
+  function irSuave(k) {
+    if (k < 0 || k >= fotos.length || !pista.children[k]) return;
+    destino = k;
+    const x = k * pista.clientWidth;
+    if (quieto.matches || typeof pista.scrollTo !== 'function') { pista.scrollLeft = x; return; }
+    pista.scrollTo({ left: x, behavior: 'smooth' });
+  }
+  function paso(d) { irSuave((destino >= 0 ? destino : actual) + d); }
+  if (flechaAnt) flechaAnt.addEventListener('click', e => { e.stopPropagation(); paso(-1); });
+  if (flechaSig) flechaSig.addEventListener('click', e => { e.stopPropagation(); paso(1); });
+  puntos.addEventListener('click', e => {
+    e.stopPropagation();
+    let mejor = -1, dist = Infinity;
+    Array.prototype.forEach.call(puntos.children, (d, k) => {
+      const r = d.getBoundingClientRect(), x = Math.abs(e.clientX - (r.left + r.width / 2));
+      if (x < dist) { dist = x; mejor = k; }
+    });
+    if (mejor >= 0) irSuave(mejor);
+  });
 
   // Dónde está la foto entera dentro del recuadro: de ahí crece el visor y ahí vuelve al cerrarlo
   function rectFoto(k) {
@@ -5253,48 +5404,65 @@ document.addEventListener('click', function (e) {
     return { x: r.left + (r.width - w) / 2, y: r.top + (r.height - h) / 2, w };
   }
   const CRUZ = '<svg class="pswp__icn" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
+  const FLECHA = '<svg class="pswp__icn" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
+  function opciones(extra) {
+    return Object.assign({
+      mainClass: 'pswp--fogon',
+      bgOpacity: 1,
+      loop: false,
+      showHideAnimationType: quieto.matches ? 'fade' : 'zoom',
+      showAnimationDuration: 380,
+      hideAnimationDuration: 340,
+      easing: CURVA,
+      zoom: false, counter: false, arrowPrev: false, arrowNext: false,
+      closeTitle: 'Cerrar', closeSVG: CRUZ,
+      errorMsg: 'No se pudo cargar la foto'
+    }, extra);
+  }
+  // En la compu: flechas de vidrio a los costados, la ruedita del mouse hace zoom y la foto no toca los bordes
+  function enCompu(abajo) {
+    return {
+      arrowPrev: true, arrowNext: true, arrowPrevSVG: FLECHA, arrowNextSVG: FLECHA,
+      arrowPrevTitle: 'Foto anterior', arrowNextTitle: 'Foto siguiente', wheelToZoom: true,
+      paddingFn: vp => (vp.x > 600 && vp.y > 500 ? { top: 24, bottom: abajo, left: 88, right: 88 } : { top: 0, bottom: 0, left: 0, right: 0 })
+    };
+  }
+  function sumarPuntos(v) {
+    v.on('uiRegister', () => {
+      v.ui.registerElement({
+        name: 'fogonPuntos', className: 'pswp__fogon-puntos', appendTo: 'wrapper', order: 9,
+        onInit: (el, p) => {
+          const n = p.getNumItems();
+          if (n < 2) { el.style.display = 'none'; return; }
+          el.setAttribute('aria-hidden', 'true');
+          el.innerHTML = '<i></i>'.repeat(n);
+          const pintarV = () => Array.prototype.forEach.call(el.children, (d, i) => d.classList.toggle('on', i === p.currIndex));
+          p.on('change', pintarV); pintarV();
+        }
+      });
+    });
+  }
   function abrirVisor(k) {
-    if (visor || cerrando || !enCel || !fotos.length) return;
+    if (visor || ronda || cerrando || !activa || !fotos.length) return;
     cargarVisor().then(P => {
-      if (visor || cerrando || !enCel || !modal.classList.contains('open')) return;
+      if (visor || ronda || cerrando || !activa || !modal.classList.contains('open')) return;
       const nombre = nombreFicha();
-      const v = new P({
+      const v = new P(opciones(Object.assign({
         dataSource: fotos.map((src, i) => {
           const m = medidas[src] || { w: 1536, h: 2048 };
           return { src, msrc: src, width: m.w, height: m.h, alt: nombre ? `${nombre}, foto ${i + 1}` : '' };
         }),
-        index: Math.min(Math.max(0, k), fotos.length - 1),
-        mainClass: 'pswp--fogon',
-        bgOpacity: 1,
-        loop: false,
-        showHideAnimationType: quieto.matches ? 'fade' : 'zoom',
-        showAnimationDuration: 380,
-        hideAnimationDuration: 340,
-        easing: CURVA,
-        zoom: false, counter: false, arrowPrev: false, arrowNext: false,
-        closeTitle: 'Cerrar', closeSVG: CRUZ,
-        errorMsg: 'No se pudo cargar la foto'
-      });
+        index: Math.min(Math.max(0, k), fotos.length - 1)
+      }, enCel ? {} : enCompu(64))));
       v.addFilter('itemData', d => { const m = d && medidas[d.src]; if (m) { d.width = m.w; d.height = m.h; } return d; });
       v.addFilter('thumbBounds', (b, d, i) => rectFoto(i) || b);
-      v.on('uiRegister', () => {
-        v.ui.registerElement({
-          name: 'fogonPuntos', className: 'pswp__fogon-puntos', appendTo: 'wrapper', order: 9,
-          onInit: (el, p) => {
-            const n = p.getNumItems();
-            if (n < 2) { el.style.display = 'none'; return; }
-            el.setAttribute('aria-hidden', 'true');
-            el.innerHTML = '<i></i>'.repeat(n);
-            const pintar = () => Array.prototype.forEach.call(el.children, (d, i) => d.classList.toggle('on', i === p.currIndex));
-            p.on('change', pintar); pintar();
-          }
-        });
-      });
+      sumarPuntos(v);
       v.on('change', () => irA(v.currIndex));
       v.on('close', () => { if (visorPorAtras) visorPorAtras = false; else soltar('visor'); });
-      v.on('destroy', () => { if (visor === v) visor = null; });
+      v.on('destroy', () => { if (visor === v) visor = null; document.documentElement.classList.remove('visor-abierto'); });
       visor = v;
       v.init();
+      document.documentElement.classList.add('visor-abierto');
       empujar('visor');
     }).catch(() => {});
   }
@@ -5302,23 +5470,31 @@ document.addEventListener('click', function (e) {
   ampliar.addEventListener('click', e => { e.stopPropagation(); abrirVisor(actual); });
   // Pellizcar la foto la abre directo en el visor (en vez de agrandar toda la página)
   pista.addEventListener('touchstart', e => {
-    if (e.touches.length === 2 && enCel) { if (e.cancelable) e.preventDefault(); abrirVisor(actual); }
+    if (e.touches.length === 2 && activa) { if (e.cancelable) e.preventDefault(); abrirVisor(actual); }
   }, { passive: false });
 
-  // Abrir: la ficha sube desde abajo. Cerrar: baja. Mismo ritmo que las hojas del iPhone.
+  // Abrir y cerrar. Celular: la ficha sube desde abajo y baja, al ritmo de las hojas del iPhone. Compu: aparece al centro y se va suave.
   function animarEntrada() {
     if (!anima) return;
     frenar(entrada);
-    entrada = quieto.matches
-      ? [inner.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' })]
-      : [inner.animate([{ transform: `translateY(${alto()}px)` }, { transform: 'translateY(0px)' }], { duration: 560, easing: CURVA }),
-         modal.animate([{ backgroundColor: SIN_FONDO }, { backgroundColor: FONDO }], { duration: 420, easing: 'ease-out' })];
+    if (enCel) {
+      entrada = quieto.matches
+        ? [inner.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' })]
+        : [inner.animate([{ transform: `translateY(${alto()}px)` }, { transform: 'translateY(0px)' }], { duration: 560, easing: CURVA }),
+           modal.animate([{ backgroundColor: SIN_FONDO }, { backgroundColor: FONDO }], { duration: 420, easing: 'ease-out' })];
+    } else {
+      entrada = quieto.matches
+        ? [modal.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' })]
+        : [inner.animate([{ opacity: 0, transform: 'translateY(26px) scale(0.965)' }, { opacity: 1, transform: 'translateY(0px) scale(1)' }], { duration: 520, easing: CURVA }),
+           modal.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' })];
+    }
     const esta = entrada;
     esta[0].onfinish = () => { if (entrada === esta) entrada = null; };
   }
   function terminarCierre() {
     frenar(salida); salida = null;
-    cerrando = false; enCel = false; toque = null;
+    frenar(entrada); entrada = null;
+    cerrando = false; activa = false; enCel = false; toque = null; destino = -1;
     inner.style.transform = ''; modal.style.backgroundColor = '';
     document.documentElement.classList.remove('ficha-abierta');
     cerrarAntes();
@@ -5327,8 +5503,20 @@ document.addEventListener('click', function (e) {
     if (cerrando || !modal.classList.contains('open')) return;
     cerrando = true;
     if (!porAtras) soltar('ficha');
-    if (visor) { const v = visor; visor = null; try { v.destroy(); } catch (e) {} }
+    if (visor) { const v = visor; visor = null; cerrarVisor(v, true); }
     if (!anima || (porAtras && esIOS)) { terminarCierre(); return; }
+    if (!enCel) {
+      const cs = getComputedStyle(inner), op = parseFloat(getComputedStyle(modal).opacity), opi = parseFloat(cs.opacity);
+      const tr = cs.transform && cs.transform !== 'none' ? cs.transform : 'translateY(0px) scale(1)';
+      frenar(entrada); entrada = null;
+      const dur = quieto.matches ? 160 : 240;
+      salida = quieto.matches
+        ? [modal.animate([{ opacity: isNaN(op) ? 1 : op }, { opacity: 0 }], { duration: dur, easing: 'ease-out', fill: 'forwards' })]
+        : [inner.animate([{ opacity: isNaN(opi) ? 1 : opi, transform: tr }, { opacity: 0, transform: 'translateY(16px) scale(0.975)' }], { duration: dur, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }),
+           modal.animate([{ opacity: isNaN(op) ? 1 : op }, { opacity: 0 }], { duration: dur + 60, easing: 'ease-in', fill: 'forwards' })];
+      salida[salida.length - 1].onfinish = terminarCierre;
+      return;
+    }
     const y = yActual(), bg = getComputedStyle(modal).backgroundColor, h = alto();
     frenar(entrada); entrada = null;
     inner.style.transform = ''; modal.style.backgroundColor = '';
@@ -5340,7 +5528,7 @@ document.addEventListener('click', function (e) {
     salida[0].onfinish = terminarCierre;
   }
 
-  // Deslizar hacia abajo (estando arriba de todo) cierra la ficha; si no llega, vuelve a su lugar
+  // Celular: deslizar hacia abajo (estando arriba de todo) cierra la ficha; si no llega, vuelve a su lugar
   modal.addEventListener('touchstart', e => {
     toque = null;
     if (!enCel || cerrando || visor || entrada || e.touches.length !== 1) return;
@@ -5380,17 +5568,28 @@ document.addEventListener('click', function (e) {
   modal.addEventListener('touchend', () => soltarDedo(false));
   modal.addEventListener('touchcancel', () => soltarDedo(true));
 
+  // Si la ventana cambia de tamaño con la ficha abierta, sigue con el modo que corresponde
+  const alCambiar = () => {
+    if (!activa || cerrando) return;
+    enCel = esCel.matches; toque = null;
+    frenar(entrada); entrada = null;
+    inner.style.transform = ''; modal.style.backgroundColor = '';
+  };
+  if (esCel.addEventListener) esCel.addEventListener('change', alCambiar); else if (esCel.addListener) esCel.addListener(alCambiar);
+
   window.openProductDetail = function () {
     if (cerrando) terminarCierre();
     const yaAbierta = modal.classList.contains('open');
     const r = abrirAntes.apply(this, arguments);
     if (!modal.classList.contains('open')) return r;
-    if (!yaAbierta) enCel = esCel.matches;
-    if (!enCel) return r;
+    if (!yaAbierta) { activa = true; enCel = esCel.matches; }
+    if (!activa) return r;
     armarCarrusel(typeof currentGallery !== 'undefined' ? currentGallery : []);
     if (!yaAbierta) {
       document.documentElement.classList.add('ficha-abierta');
       modal.scrollTop = 0;
+      const info = inner.querySelector('.gallery-info');
+      if (info) info.scrollTop = 0;
       animarEntrada();
       empujar('ficha');
       cargarVisor().catch(() => {});
@@ -5398,10 +5597,123 @@ document.addEventListener('click', function (e) {
     return r;
   };
   window.closeGallery = function () {
-    if (!enCel || !modal.classList.contains('open')) return cerrarAntes.apply(this, arguments);
-    if (visor) { visor.close(); return; }
+    if (!activa || !modal.classList.contains('open')) return cerrarAntes.apply(this, arguments);
+    if (visor) { cerrarVisor(visor, false); return; }
     cerrarFicha(false);
   };
+  // Flechas del teclado: pasan las fotos de la ficha (con el visor abierto, las maneja el visor)
+  window.galleryPrev = function () {
+    if (!activa || !modal.classList.contains('open')) return antAntes.apply(this, arguments);
+    if (!visor && !cerrando) paso(-1);
+  };
+  window.galleryNext = function () {
+    if (!activa || !modal.classList.contains('open')) return sigAntes.apply(this, arguments);
+    if (!visor && !cerrando) paso(1);
+  };
+
+  // ── RONDA FOGONERA: la foto crece desde su tarjeta, se pasa de fogonero deslizando o con las flechas,
+  // y se cierra bajándola, con la X, con Esc o con Atrás. Si el visor no carga, queda la ventanita de antes.
+  const grilla = document.querySelector('.ronda-grid');
+  if (!grilla || typeof rondaAntes !== 'function') return;
+  const tarjeta = src => Array.prototype.find.call(grilla.querySelectorAll('.ronda-card img'), im => im.getAttribute('src') === src) || null;
+  function topeArriba() {
+    const n = document.getElementById('main-nav'), r = n && n.getBoundingClientRect();
+    return r && r.bottom > 0 ? r.bottom : 0;
+  }
+  // Mientras se mira una foto, la página de atrás acompaña: al cerrar, la foto vuelve justo a su tarjeta
+  function mostrarTarjeta(im) {
+    if (!im) return;
+    const r = im.getBoundingClientRect(), arriba = topeArriba(), abajo = window.innerHeight;
+    if (!r.height || (r.top >= arriba && r.bottom <= abajo)) return;
+    const raiz = document.documentElement, antes = raiz.style.scrollBehavior;
+    raiz.style.scrollBehavior = 'auto';
+    window.scrollTo(0, Math.max(0, window.pageYOffset + r.top - arriba - Math.max(0, (abajo - arriba - r.height) / 2)));
+    raiz.style.scrollBehavior = antes;
+  }
+  function abrirRonda(k) {
+    const lista = typeof RONDA_PHOTOS !== 'undefined' && Array.isArray(RONDA_PHOTOS) ? RONDA_PHOTOS : [];
+    if (ronda || visor || !lista.length) return;
+    cargarVisor().then(P => {
+      if (ronda || visor) return;
+      const datos = lista.map(f => {
+        const im = tarjeta(f.img), w = im ? im.naturalWidth : 0;
+        return {
+          src: f.img, msrc: w ? f.img : undefined, width: w || 900, height: (w && im.naturalHeight) || 1600,
+          alt: (im && im.alt) || `Foto de ${f.user}`, element: im || undefined, thumbCropped: true, user: f.user, caption: f.caption
+        };
+      });
+      const v = new P(opciones(Object.assign({
+        dataSource: datos,
+        index: Math.min(Math.max(0, k), datos.length - 1),
+        mainClass: 'pswp--fogon pswp--ronda'
+      }, esCel.matches ? {} : enCompu(150))));
+      // Medidas reales de cada foto (las tarjetas de más abajo cargan recién cuando hace falta)
+      v.addFilter('itemData', d => {
+        const im = d && d.element;
+        if (im && im.naturalWidth) { d.width = im.naturalWidth; d.height = im.naturalHeight; if (!d.msrc) d.msrc = d.src; }
+        return d;
+      });
+      v.addFilter('thumbBounds', (b, d) => {
+        const im = d && d.element;
+        if (!b || !im) return b;
+        const r = im.getBoundingClientRect();
+        return r.width && r.bottom > topeArriba() && r.top < window.innerHeight ? b : undefined;
+      });
+      datos.forEach((d, i) => {
+        const im = d.element;
+        if (!im || im.naturalWidth) return;
+        im.loading = 'eager';
+        im.addEventListener('load', () => { if (ronda === v) { try { v.refreshSlideContent(i); } catch (e) {} } }, { once: true });
+      });
+      sumarPuntos(v);
+      v.on('uiRegister', () => {
+        v.ui.registerElement({
+          name: 'fogonPie', className: 'pswp__fogon-pie', appendTo: 'wrapper', order: 8,
+          onInit: (el, p) => {
+            const u = document.createElement('b'), c = document.createElement('span');
+            el.appendChild(u); el.appendChild(c);
+            // En el celular la frase nunca queda cortada por el borde de la foto: va debajo si entra; si no, sobre el final de la foto
+            const ubicar = () => {
+              const s = p.currSlide, vp = p.viewportSize;
+              el.classList.remove('pswp__fogon-pie--debajo');
+              el.style.top = '';
+              el.style.removeProperty('--libre');
+              if (!s || !s.bounds || !s.zoomLevels || (vp.x > 600 && vp.y > 500)) return;
+              const fin = s.bounds.center.y + s.height * s.zoomLevels.initial;
+              const libre = Math.max(0, Math.round(vp.y - fin));
+              const pts = p.element && p.element.querySelector('.pswp__fogon-puntos');
+              const tope = pts && pts.offsetHeight ? pts.getBoundingClientRect().top : vp.y - 50;
+              if (fin + 16 + u.offsetHeight + c.offsetHeight + 4 + 14 <= tope) {
+                el.classList.add('pswp__fogon-pie--debajo');
+                el.style.top = Math.round(fin + 16) + 'px';
+              } else el.style.setProperty('--libre', libre + 'px');
+            };
+            const pintarP = () => { const d = datos[p.currIndex] || {}; u.textContent = d.user || ''; c.textContent = d.caption || ''; ubicar(); };
+            p.on('change', pintarP);
+            p.on('initialZoomPan', e => { if (e.slide === p.currSlide) ubicar(); });
+            p.on('resize', ubicar);
+            pintarP();
+          }
+        });
+      });
+      let abierto = false;
+      v.on('openingAnimationEnd', () => { abierto = true; });
+      v.on('change', () => { const d = datos[v.currIndex]; if (abierto && d) mostrarTarjeta(d.element); });
+      v.on('close', () => { if (rondaPorAtras) rondaPorAtras = false; else soltar('ronda'); });
+      v.on('destroy', () => { if (ronda === v) ronda = null; });
+      ronda = v;
+      v.init();
+      empujar('ronda');
+    }).catch(() => { rondaAntes(k); });
+  }
+  window.openRondaLightbox = function (i) { abrirRonda(Number(i) || 0); };
+  // El visor se baja apenas la Ronda se acerca a la pantalla, así el primer toque ya responde
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => {
+      if (es.some(x => x.isIntersecting)) { io.disconnect(); cargarVisor().catch(() => {}); }
+    }, { rootMargin: '700px 0px' });
+    io.observe(grilla);
+  }
 })();
 </script>
 <script data-goatcounter="https://fogon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
