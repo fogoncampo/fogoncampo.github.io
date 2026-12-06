@@ -2006,6 +2006,298 @@ footer::before {
 .cart-stock-note {
   margin-top: 0.35rem; font-size: 0.78rem; font-style: italic; color: var(--ember-dark);
 }
+
+/* ══ COMODIDAD TIPO IPHONE EN TODA LA PÁGINA (06/12) ══
+   La misma estética (colores, letras, fotos). Cambia cómo se siente: botones más grandes y redondeados que se hunden al tocarlos,
+   el carrito y el buscador de regalos suben desde abajo como la ficha, el menú y "Ordenar" aparecen suaves, las pestañas tienen
+   una pastilla que se desliza y los botones flotantes se esconden al bajar y vuelven al subir, como en Safari. */
+:root {
+  --curva: cubic-bezier(0.32, 0.72, 0, 1);
+  --resorte: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --tr-base: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease, opacity 0.25s ease,
+    filter 0.25s ease, transform 0.3s ease, translate 0.4s var(--curva);
+}
+html { -webkit-tap-highlight-color: transparent; }
+button, a, input, select, label, .product-card, .cat-tile, .ronda-card, .gift-result-card { touch-action: manipulation; }
+.section-title, .cta-title, .gift-question, .cart-title, .product-name, .cat-tiles-title { text-wrap: balance; }
+.section-subtitle, .product-desc, .cta-body, .ronda-how-intro, .gift-note, .cart-discount-note, .cart-envio-msg { text-wrap: pretty; }
+#productos, #contacto, #nosotros { scroll-margin-top: 60px; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+
+/* Al tocar, el botón se hunde un poquito y vuelve con un rebote suave (si el dedo se mueve para bajar, no se hunde) */
+.btn-primary, .btn-whatsapp, .btn-instagram, .ronda-how-btn, .add-to-cart-btn, .product-action, .notify-back-btn,
+.gallery-detail-wa, .gallery-detail-cart-btn, .cart-checkout-btn, .cart-discount-row button, .cart-qty-btn, .cart-close,
+.gift-option-btn, .gift-restart, .sub-btn, .sorteo-tab, .cat-btn, .color-chip, .chat-suggestion, .chat-send, .chat-post-btn,
+.chat-action-btn, .sort-btn, .sort-menu button, .float-btn, .cart-fab, .chat-toggle, .gift-finder-trigger, .cat-tile,
+.gift-result-card, .ronda-card, .nav-cta, .gift-modal .gallery-close, .chat-header-link {
+  transition: var(--tr-base), scale 0.45s var(--resorte);
+}
+.apretada { scale: 0.96; transition: var(--tr-base), scale 0.1s ease !important; }
+.cat-tile.apretada, .ronda-card.apretada, .gift-result-card.apretada, .gift-finder-trigger.apretada { scale: 0.975; }
+.float-btn.apretada, .cart-fab.apretada, .chat-toggle.apretada, .cart-qty-btn.apretada { scale: 0.88; }
+/* La tarjeta de producto: aparece al bajar, se levanta al pasar el mouse y se hunde al tocarla */
+.product-card { transition: opacity 0.6s var(--curva), transform 0.6s var(--curva), box-shadow 0.35s ease, translate 0.45s var(--curva),
+  scale 0.45s var(--resorte) !important; }
+.product-card.apretada { scale: 0.985; transition: opacity 0.6s var(--curva), transform 0.6s var(--curva), box-shadow 0.35s ease,
+  translate 0.45s var(--curva), scale 0.12s ease !important; }
+
+/* En el celular nada queda "pegado" después de tocarlo (el efecto de pasar el mouse es solo para la compu) */
+@media (hover: none) {
+  .product-card:hover { box-shadow: 0 1px 2px rgba(58, 36, 25, 0.05), 0 6px 18px rgba(58, 36, 25, 0.07); }
+  .product-card:hover .product-img, .product-img-wrap.has-gallery:hover .product-img,
+  .product-img-wrap.has-gallery:hover .product-img-hover-layer { transform: none; filter: sepia(10%) contrast(1.04); }
+  .product-img-wrap.has-gallery:hover::after { opacity: 0; transform: translateY(8px); }
+  .product-action:hover { color: var(--brown-dark); }
+  .product-action:hover::after { transform: none; }
+  .add-to-cart-btn:hover:not(:disabled):not(.no-more-stock) { background: var(--brown-dark); }
+  .notify-back-btn:hover { background: transparent; color: var(--ember-dark); }
+  .float-btn:hover, .chat-toggle:hover { transform: none; }
+  .float-btn:hover { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25); }
+  .cart-fab:hover { transform: none; background: var(--brown-dark); }
+  .cat-tile:hover { transform: none; }
+  .cat-tile:hover:not(.active) { box-shadow: 0 1px 2px rgba(58, 36, 25, 0.05), 0 6px 16px rgba(58, 36, 25, 0.07); border-color: rgba(184, 150, 78, 0.35); }
+  .ronda-card:hover { transform: none; box-shadow: 0 1px 2px rgba(58, 36, 25, 0.05), 0 6px 16px rgba(58, 36, 25, 0.07); }
+  .gift-finder-trigger:hover { background: var(--brown-dark); transform: none; box-shadow: 0 6px 18px rgba(58, 36, 25, 0.28), inset 0 0 0 1px rgba(212, 175, 112, 0.15); }
+  .gift-option-btn:hover { background: var(--parchment); color: var(--brown-dark); border-color: var(--sand); transform: none; }
+  .gift-result-card:hover, #giftResults .gift-result-card:hover { transform: none; }
+  .sub-btn:hover:not(.active) { background: none; border-color: var(--sand); color: var(--brown-light); }
+  .btn-whatsapp:hover { background: var(--whatsapp); }
+  .ronda-how-btn:hover { transform: none; }
+  .ronda-how-btn:not(.ronda-how-btn-ig):hover { background: #25D366; }
+  .chat-suggestion:hover { background: var(--parchment); color: var(--brown-dark); border-color: var(--sand); transform: none; }
+  .gallery-detail-wa:hover { transform: none; background: var(--whatsapp); }
+  .gallery-detail-cart-btn:hover:not(:disabled):not(.no-more-stock) { background: var(--brown-dark); }
+}
+
+/* ── Barra de arriba: vidrio esmerilado como en el iPhone; el botón del menú, más fácil de tocar ── */
+nav { -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
+nav.scrolled { background: rgba(242, 234, 216, 0.84); }
+.nav-hamburger { padding: 12px 10px; margin: -12px -10px; -webkit-tap-highlight-color: transparent; }
+.nav-cta { border-radius: 999px; }
+
+/* ── Menú del celular: baja suave, oscurece un poco la página y cada opción es una fila cómoda ── */
+.menu-velo { position: fixed; left: 0; right: 0; bottom: 0; top: 64px; z-index: 240; background: rgba(18, 10, 4, 0.34);
+  opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+@media (max-width: 900px) {
+  .nav-mobile-menu { padding: 0.4rem 1.5rem 1.2rem; border-radius: 0 0 22px 22px; border-bottom: 0;
+    -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 22px 44px rgba(18, 10, 4, 0.22); opacity: 0; translate: 0 -12px; pointer-events: none;
+    transition: opacity 0.2s ease, translate 0.42s var(--curva), display 0.42s allow-discrete; }
+  .nav-mobile-menu.open { opacity: 1; translate: 0 0; pointer-events: auto; }
+  @starting-style { .nav-mobile-menu.open { opacity: 0; translate: 0 -12px; } }
+  .nav-mobile-menu a { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0.3rem 0.15rem; font-size: 1.15rem; }
+  .nav-mobile-menu a::after { content: '›'; font-size: 1.7rem; line-height: 1; color: var(--gold); transition: translate 0.3s var(--curva); }
+  .nav-mobile-menu a:last-child { border-bottom: 0; }
+  .nav-mobile-menu a:active { color: var(--ember); }
+  .nav-mobile-menu a:active::after { translate: 3px 0; }
+  html.menu-abierto .menu-velo { opacity: 1; pointer-events: auto; }
+  html.menu-abierto, html.menu-abierto body { overflow: hidden; }
+}
+
+/* ── Botones de la portada y de contacto ── */
+.btn-primary { border-radius: 14px; }
+.btn-whatsapp, .btn-instagram { border-radius: 14px; min-height: 52px; justify-content: center; }
+
+/* ── Buscador de regalos y "¿Qué estás buscando?" ── */
+.gift-finder-trigger { border-radius: 16px; }
+.gift-trigger-cta { border-radius: 10px; }
+.cat-tile { border-radius: 16px; overflow: hidden; box-shadow: 0 1px 2px rgba(58, 36, 25, 0.05), 0 6px 16px rgba(58, 36, 25, 0.07); }
+@media (hover: hover) {
+  .cat-tile:hover { transform: none; translate: 0 -3px; }
+}
+
+/* ── Pestañas Todos / Mates / Combos / Accesorios: una sola pieza con una pastilla que se desliza (como en el iPhone) ── */
+.category-nav.seg { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; width: fit-content; max-width: 100%;
+  margin: 0 auto 1.6rem; padding: 3px; border: 0; border-radius: 14px; overflow: visible;
+  background: rgba(139, 107, 74, 0.13); box-shadow: inset 0 0 0 1px rgba(184, 150, 78, 0.3); }
+.category-nav.seg .cat-btn { position: relative; z-index: 1; min-width: auto; min-height: 42px; margin: 0;
+  padding: 0.6rem 1.6rem; border: 0 !important; border-radius: 11px; background: transparent; color: var(--brown-light);
+  font-weight: 700; letter-spacing: 0.14em; white-space: nowrap; }
+.category-nav.seg .cat-btn.active, .category-nav.seg .cat-btn:hover { background: transparent; }
+.category-nav.seg .cat-btn.active { color: var(--cream); }
+@media (hover: hover) { .category-nav.seg .cat-btn:not(.active):hover { color: var(--brown-dark); } }
+.seg-pastilla { position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 0; width: 0; border-radius: 11px; pointer-events: none;
+  background: var(--brown-dark); box-shadow: 0 3px 10px rgba(58, 36, 25, 0.24), 0 0 0 0.5px rgba(0, 0, 0, 0.05);
+  transition: transform 0.45s var(--curva), width 0.45s var(--curva), opacity 0.2s ease; }
+@media (max-width: 900px) {
+  .category-nav.seg { width: 100%; max-width: 560px; margin: 0 auto 1.8rem; }
+  .category-nav.seg .cat-btn { padding: 0.6rem 0.4rem; font-size: 0.76rem; letter-spacing: 0.1em; }
+}
+@media (max-width: 480px) {
+  .category-nav.seg { margin: 0 0 1.5rem; }
+  .category-nav.seg .cat-btn { padding: 0.55rem 0.15rem; font-size: 0.7rem; letter-spacing: 0.05em; }
+}
+.sub-nav { gap: 0.5rem; }
+.sub-btn { min-height: 38px; padding: 0.45rem 1.1rem; font-size: 0.85rem; font-weight: 600; }
+
+/* ── Ordenar y "Hasta $...": menú que aparece suave y regla con perilla grande ── */
+.sort-menu { display: block; visibility: hidden; opacity: 0; scale: 0.94; translate: 0 -6px; transform-origin: 0 0; pointer-events: none;
+  min-width: 230px; padding: 0.35rem; border: 0; border-radius: 16px;
+  background: rgba(247, 241, 228, 0.94); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 18px 50px rgba(61, 40, 23, 0.25), 0 0 0 1px rgba(58, 36, 25, 0.08);
+  transition: opacity 0.16s ease, scale 0.3s var(--curva), translate 0.3s var(--curva), visibility 0s linear 0.3s; }
+.sort-row.open .sort-menu { visibility: visible; opacity: 1; scale: 1; translate: 0 0; pointer-events: auto;
+  transition: opacity 0.18s ease, scale 0.38s var(--curva), translate 0.38s var(--curva), visibility 0s; }
+.sort-menu button { align-items: center; min-height: 44px; padding: 0.5rem 0.9rem; font-size: 1rem; border-radius: 11px; }
+.price-filter input[type="range"] { height: 30px; background: transparent; }
+.price-filter input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px;
+  background: linear-gradient(to right, var(--ember) var(--pct, 100%), rgba(139, 107, 74, 0.25) var(--pct, 100%)); }
+.price-filter input[type="range"]::-webkit-slider-thumb { width: 26px; height: 26px; margin-top: -11px; border: 0; border-radius: 50%;
+  background: #FBF7EE; box-shadow: 0 2px 7px rgba(58, 36, 25, 0.3), 0 0 0 0.5px rgba(58, 36, 25, 0.15); transition: scale 0.2s var(--curva); }
+.price-filter input[type="range"]:active::-webkit-slider-thumb { scale: 1.12; }
+.price-filter input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(139, 107, 74, 0.25); }
+.price-filter input[type="range"]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--ember); }
+.price-filter input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%;
+  background: #FBF7EE; box-shadow: 0 2px 7px rgba(58, 36, 25, 0.3), 0 0 0 0.5px rgba(58, 36, 25, 0.15); }
+
+/* ── Tarjetas de productos: esquinas redondeadas y botones grandes, iguales, fáciles de tocar ── */
+.product-card { border-radius: 18px; box-shadow: 0 1px 2px rgba(58, 36, 25, 0.05), 0 6px 18px rgba(58, 36, 25, 0.07); }
+@media (hover: hover) {
+  .product-card:hover { translate: 0 -5px; box-shadow: 0 2px 4px rgba(58, 36, 25, 0.06), 0 18px 40px rgba(58, 36, 25, 0.17); }
+}
+.product-badge, .soldout-badge { border-radius: 999px; }
+.product-card { container-type: inline-size; }
+.product-footer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.55rem; align-items: center; }
+.product-footer > :first-child { grid-column: 1 / -1; }
+.product-footer .product-action, .product-footer .add-to-cart-btn, .product-footer .notify-back-btn {
+  width: 100%; min-height: 46px; margin: 0; padding: 0.5rem 0.6rem; border-radius: 13px; text-align: center;
+  font-size: 0.78rem; letter-spacing: 0.12em; font-weight: 700; white-space: nowrap; }
+.product-footer .notify-back-btn { grid-column: 1 / -1; white-space: normal; line-height: 1.3; }
+.product-footer .product-action { display: flex; align-items: center; justify-content: center; color: var(--brown-dark);
+  border: 1.5px solid rgba(58, 36, 25, 0.22); background: rgba(255, 255, 255, 0.3); }
+@media (hover: hover) {
+  .product-footer .product-action:hover { color: var(--brown-dark); border-color: rgba(58, 36, 25, 0.45); background: rgba(255, 255, 255, 0.55); }
+}
+.product-footer .add-to-cart-btn { display: flex; align-items: center; justify-content: center; }
+.product-footer .add-to-cart-btn.btn-soldout { display: grid; place-items: center; }
+@container (max-width: 320px) {
+  .product-footer { gap: 0.45rem; }
+  .product-footer .product-action, .product-footer .add-to-cart-btn { padding-inline: 0.3rem; letter-spacing: 0.05em; }
+}
+@container (max-width: 260px) {
+  .product-footer { grid-template-columns: minmax(0, 1fr); }
+  .product-footer .product-action, .product-footer .add-to-cart-btn, .product-footer .notify-back-btn { letter-spacing: 0.08em; }
+}
+/* "✓ Agregado": el botón confirma que se sumó al carrito */
+.add-to-cart-btn, .gallery-detail-cart-btn { position: relative; overflow: hidden; }
+.add-to-cart-btn::after, .gallery-detail-cart-btn::after { content: '✓ Agregado'; position: absolute; inset: 0; display: flex;
+  align-items: center; justify-content: center; border-radius: inherit; background: var(--ember); color: var(--cream);
+  opacity: 0; scale: 0.9; pointer-events: none; transition: opacity 0.2s ease, scale 0.35s var(--resorte); }
+.add-to-cart-btn.agregado::after, .gallery-detail-cart-btn.agregado::after { opacity: 1; scale: 1; }
+.color-chip { min-height: 36px; }
+
+/* ── Ficha: los botones, con el mismo redondeo ── */
+.gallery-detail-wa, .gallery-detail-cart-btn, .gallery-detail-notify { border-radius: 14px; min-height: 52px; }
+
+/* ── Carrito y buscador de regalos: en el celular suben desde abajo como la ficha; en la compu aparecen al centro ── */
+#galleryModal { z-index: 510; }
+.hoja-agarre { display: none; }
+.cart-modal, .gift-modal { transition: none; }
+.cart-modal .cart-inner, .gift-modal .gift-inner { transform: none; opacity: 1; transition: none; }
+.cart-modal .cart-inner { background: linear-gradient(160deg, var(--cream) 0%, #EADBC0 100%); }
+.gift-modal .gift-inner { border: 0; }
+.cart-close, .gift-modal .gallery-close { position: absolute; top: 14px; right: 14px; z-index: 3; width: 32px; height: 32px; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(58, 36, 25, 0.09); color: var(--brown-dark); box-shadow: none; }
+.cart-close svg, .gift-modal .gallery-close svg { width: 14px; height: 14px; }
+.cart-close::after, .gift-modal .gallery-close::after { content: ''; position: absolute; inset: -8px; }
+.cart-close:hover, .gift-modal .gallery-close:hover { background: rgba(58, 36, 25, 0.16); transform: none; }
+@media (max-width: 600px) {
+  .cart-modal, .gift-modal { padding: 0; align-items: flex-end; justify-content: center; background: rgba(18, 10, 4, 0.6); overscroll-behavior: contain; }
+  .cart-modal .cart-inner, .gift-modal .gift-inner { width: 100%; max-width: none; max-height: calc(100% - 44px); margin: 0;
+    border-radius: 22px 22px 0 0; padding: 1.9rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; box-shadow: 0 -10px 34px rgba(18, 10, 4, 0.28); }
+  .cart-modal .cart-inner { border: 0; }
+  .hoja-agarre { display: block; position: absolute; top: 8px; left: 50%; width: 38px; height: 5px; margin-left: -19px;
+    border-radius: 3px; background: rgba(58, 36, 25, 0.22); pointer-events: none; }
+  html.hoja-abierta, html.hoja-abierta body { overflow: hidden; }
+}
+@media (min-width: 601px) {
+  .cart-modal, .gift-modal { background: rgba(18, 10, 4, 0.55); -webkit-backdrop-filter: blur(12px) saturate(120%); backdrop-filter: blur(12px) saturate(120%); }
+  .cart-modal .cart-inner, .gift-modal .gift-inner { border: 0; border-radius: 22px;
+    box-shadow: 0 40px 110px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.07); }
+  .cart-modal .cart-inner { padding: 2.2rem 2rem 2rem; }
+}
+.cart-title { padding-right: 2.6rem; }
+.cart-item img { border-radius: 12px; }
+.cart-item-qty { gap: 0.6rem; margin-top: 0.3rem; }
+.cart-qty-btn { width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 50%; font-size: 1.1rem;
+  border: 1px solid rgba(58, 36, 25, 0.16); background: rgba(255, 255, 255, 0.55); color: var(--brown-dark); }
+@media (hover: none) { .cart-qty-btn:hover { background: rgba(255, 255, 255, 0.55); color: var(--brown-dark); } }
+.cart-item-remove { padding: 0.45rem 0.35rem; margin: -0.45rem 0 -0.45rem 0.1rem; font-size: 0.85rem; }
+.cart-discount-row input { min-width: 0; width: 100%; min-height: 46px; padding: 0.6rem 0.9rem; border-radius: 12px; font-size: 1rem;
+  border: 1px solid rgba(58, 36, 25, 0.18); background: rgba(255, 255, 255, 0.55); }
+.cart-discount-row input:focus { outline: none; border-color: var(--ember); box-shadow: 0 0 0 3px rgba(196, 98, 45, 0.18); }
+.cart-discount-row input::placeholder { font-size: 0.86rem; letter-spacing: 0.04em; }
+@media (max-width: 380px) {
+  .cart-discount-row input { padding-inline: 0.7rem; }
+  .cart-discount-row input::placeholder { font-size: 0.78rem; letter-spacing: 0; }
+  .cart-discount-row button { padding-inline: 0.85rem; }
+}
+.cart-discount-row button { flex: none; min-height: 46px; padding: 0.6rem 1.1rem; border-radius: 12px; }
+.cart-checkout-btn { min-height: 54px; border-radius: 14px; font-size: 1rem; font-weight: 700; box-shadow: 0 6px 18px rgba(37, 211, 102, 0.25); }
+@media (max-width: 600px) { .cart-checkout-btn { font-size: 0.95rem; letter-spacing: 0.05em; padding-inline: 0.8rem; } }
+.gift-option-btn { min-height: 54px; border-radius: 14px; font-size: 1.05rem; }
+@media (hover: hover) { .gift-option-btn:hover { transform: none; } }
+#giftResults .gift-result-card { border-radius: 14px; }
+#giftResults .gift-result-card img { border-radius: 10px; }
+#giftResults .gift-restart { min-height: 52px; border-radius: 14px; }
+
+/* ── Botones flotantes: mismo tamaño, y al bajar se esconden para no tapar los productos; al subir vuelven (como Safari) ── */
+.float-btns, .chat-bubble { transition: bottom 0.45s var(--curva), transform 0.45s var(--curva), opacity 0.3s ease; }
+@media (max-width: 600px) {
+  .float-btns { gap: 0.65rem; }
+  .float-btn, .cart-fab { width: 50px; height: 50px; }
+  .chat-toggle { width: 52px; height: 52px; }
+}
+html.ui-oculta .float-btns, html.ui-oculta .chat-bubble { transform: translateY(calc(100% + 2.5rem)); opacity: 0; pointer-events: none; }
+html.ui-oculta .chat-bubble .chat-pill { opacity: 0; }
+html.ui-oculta .float-btns *, html.ui-oculta .chat-bubble * { pointer-events: none !important; }
+html.ui-oculta .envio-tira.abajo.show { transform: translate(-50%, calc(100% + 30px)); }
+.stock-toast { border-radius: 999px; }
+
+/* ── Vizcachita: la ventana se abre desde su botón, con burbujas redondeadas y sin agrandar la pantalla al escribir ── */
+.chat-window { border-radius: 20px; transform-origin: 0% 100%; opacity: 0; scale: 0.9; translate: 0 12px; pointer-events: none;
+  transition: opacity 0.2s ease, scale 0.4s var(--curva), translate 0.4s var(--curva), display 0.4s allow-discrete; }
+.chat-window.open { opacity: 1; scale: 1; translate: 0 0; pointer-events: auto; }
+@starting-style { .chat-window.open { opacity: 0; scale: 0.9; translate: 0 12px; } }
+.msg { border-radius: 18px; }
+.msg-bot { border-left: 0; border-bottom-left-radius: 6px; }
+.msg-user { border-right: 0; border-bottom-right-radius: 6px; }
+.msg-typing { border-left: 0; border-radius: 18px; border-bottom-left-radius: 6px; }
+.chat-suggestion { border-radius: 999px; min-height: 34px; }
+.chat-input { font-size: 1rem; }
+
+/* ── Ronda Fogonera: tarjetas redondeadas, pestañas de sorteos como las de productos y los dos avisos grandes ── */
+.ronda-card { border-radius: 16px; box-shadow: 0 1px 2px rgba(58, 36, 25, 0.05), 0 6px 16px rgba(58, 36, 25, 0.07); }
+@media (hover: hover) { .ronda-card:hover { transform: none; translate: 0 -5px; } }
+.ronda-how { border-radius: 20px; }
+.ronda-avisos { display: grid; gap: 0.55rem; justify-items: center; max-width: 440px; margin: 0 auto; }
+.ronda-avisos .ronda-how-btn { display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; min-height: 56px;
+  padding: 0.8rem 1.2rem; border-radius: 14px; font-size: 1.08rem; line-height: 1.25; box-shadow: 0 6px 18px rgba(37, 211, 102, 0.22); }
+.ronda-avisos .ronda-how-btn svg { width: 21px; height: 21px; flex-shrink: 0; }
+.ronda-avisos .ronda-how-btn-ig { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); color: #fff;
+  box-shadow: 0 6px 18px rgba(193, 53, 132, 0.28); }
+.ronda-avisos .ronda-how-btn-ig:hover { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); filter: brightness(1.06); }
+.ronda-avisos .ronda-how-alt { margin: 0.2rem 0 0; font-size: 1.08rem; font-style: italic; font-weight: 600; color: var(--brown); }
+.sorteo-tabs { padding: 3px; border: 0; border-radius: 14px; background: rgba(139, 107, 74, 0.13); box-shadow: inset 0 0 0 1px rgba(184, 150, 78, 0.3); }
+.sorteo-tab { position: relative; z-index: 1; min-height: 46px; border-radius: 11px; font-weight: 700; }
+.sorteo-tabs.seg .sorteo-tab, .sorteo-tabs.seg .sorteo-tab:hover, .sorteo-tabs.seg .sorteo-tab.active { background: transparent; }
+.sorteo-tabs.seg .sorteo-tab.active { color: var(--cream); }
+@media (hover: hover) { .sorteo-tabs.seg .sorteo-tab:not(.active):hover { color: var(--brown-dark); } }
+@media (hover: none) { .sorteo-tabs:not(.seg) .sorteo-tab:hover:not(.active) { background: none; color: var(--brown-light); } }
+
+/* ── Fotos que aparecen suaves cuando terminan de cargar (en vez de saltar) ── */
+.cat-tile-img img, .ronda-card img { transition: opacity 0.5s ease; }
+.product-img.img-espera, .cat-tile-img img.img-espera, .ronda-card img.img-espera { opacity: 0; }
+
+.footer-links a { display: inline-block; padding: 0.45rem 0.15rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .apretada, .product-card.apretada { scale: 1 !important; }
+  .seg-pastilla { transition: none; }
+  .chat-window, .nav-mobile-menu, .sort-menu { transition-duration: 0.01s !important; }
+  .float-btns, .chat-bubble { transition: opacity 0.2s ease; }
+}
 </style>
 </head>
 <body>
@@ -2157,7 +2449,7 @@ footer::before {
       <!-- MATE CRIOLLO CALABAZA -->
       <div class="product-card" data-cat="calabaza" data-price="17999">
         <div class="product-img-wrap has-gallery" data-gallery-key="criollo_calabaza" onclick="openProductDetail('criollo_calabaza')">
-          <img loading="lazy" decoding="async" class="product-img" src="Mate_Criollo_de_calabaza.jpeg" alt="Mate Criollo de calabaza" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="Mate_Criollo_de_calabaza.jpeg" alt="Mate Criollo de calabaza" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Criollo de calabaza</h3>
@@ -2172,7 +2464,7 @@ footer::before {
       <!-- MATE GALLETA -->
       <div class="product-card" data-cat="calabaza" data-price="23999">
         <div class="product-img-wrap has-gallery" data-gallery-key="mate_galleta" onclick="openProductDetail('mate_galleta')">
-          <img loading="lazy" decoding="async" class="product-img" src="mate-galleta-1.jpeg" alt="Mate galleta de calabaza con base de cuero" onerror="this.style.background='#D4C4A0'">
+          <img width="900" height="1200" loading="lazy" decoding="async" class="product-img" src="mate-galleta-1.jpeg" alt="Mate galleta de calabaza con base de cuero" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Mate galleta</h3>
@@ -2187,7 +2479,7 @@ footer::before {
       <!-- TORPEDO -->
       <div class="product-card" data-cat="calabaza" data-price="26999">
         <div class="product-img-wrap has-gallery" data-gallery-key="torpedo" onclick="openProductDetail('torpedo')">
-          <img loading="lazy" decoding="async" class="product-img" src="Torpedo_con_virola_de_acero.jpeg" alt="Torpedo con virola de Acero" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="Torpedo_con_virola_de_acero.jpeg" alt="Torpedo con virola de Acero" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Torpedo con virola de acero</h3>
@@ -2202,7 +2494,7 @@ footer::before {
       <!-- IMPERIAL DE CALABAZA -->
 <div class="product-card" data-cat="calabaza" data-price="30000">
   <div class="product-img-wrap has-gallery" data-gallery-key="imperial_calabaza" onclick="openProductDetail('imperial_calabaza')">
-    <img loading="lazy" decoding="async" class="product-img" src="Imperial_de_calabaza.jpeg" alt="Imperial de calabaza" onerror="this.style.background='#D4C4A0'">
+    <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="Imperial_de_calabaza.jpeg" alt="Imperial de calabaza" onerror="this.style.background='#D4C4A0'">
   </div>
   <div class="product-info">
     <h3 class="product-name">Imperial de calabaza</h3>
@@ -2217,7 +2509,7 @@ footer::before {
       <!-- IMPERIAL DE CUERO CRUDO CON BASE -->
       <div class="product-card" data-cat="calabaza" data-price="50000">
         <div class="product-img-wrap has-gallery" data-gallery-key="imperial_cuero_crudo" onclick="openProductDetail('imperial_cuero_crudo')">
-          <img loading="lazy" decoding="async" class="product-img" src="mate-imperial-cuero-crudo-con-base-1.jpeg" alt="Imperial de cuero crudo con base" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="mate-imperial-cuero-crudo-con-base-1.jpeg" alt="Imperial de cuero crudo con base" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Imperial de cuero crudo con base</h3>
@@ -2232,7 +2524,7 @@ footer::before {
       <!-- TORPEDO DE CUERO CRUDO -->
       <div class="product-card" data-cat="calabaza" data-price="48000">
         <div class="product-img-wrap has-gallery" data-gallery-key="torpedo_crudo" onclick="openProductDetail('torpedo_crudo')">
-          <img loading="lazy" decoding="async" class="product-img" src="mate-torpedo-cuero-crudo-1.jpeg" alt="Mate torpedo de calabaza forrado en cuero crudo con virola de acero" onerror="this.style.background='#D4C4A0'">
+          <img width="1200" height="1600" loading="lazy" decoding="async" class="product-img" src="mate-torpedo-cuero-crudo-1.jpeg" alt="Mate torpedo de calabaza forrado en cuero crudo con virola de acero" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Torpedo de cuero crudo</h3>
@@ -2247,7 +2539,7 @@ footer::before {
       <!-- IMPERIAL DE ALPACA -->
       <div class="product-card" data-cat="calabaza" data-price="37000">
         <div class="product-img-wrap has-gallery" data-gallery-key="imperial_alpaca" onclick="openProductDetail('imperial_alpaca')">
-          <img loading="lazy" decoding="async" class="product-img" src="mate-imperial-alpaca-1.jpeg" alt="Imperial de alpaca" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="mate-imperial-alpaca-1.jpeg" alt="Imperial de alpaca" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Imperial de alpaca</h3>
@@ -2262,7 +2554,7 @@ footer::before {
       <!-- CAMIONERO 4 PATAS -->
       <div class="product-card" id="camionero-4-patas" data-cat="calabaza" data-price="18500">
         <div class="product-img-wrap has-gallery" data-gallery-key="camionero_4_patas_negro" onclick="openProductDetail(this.dataset.galleryKey)">
-          <img loading="lazy" decoding="async" class="product-img" src="mate-camionero-4-patas-1.jpeg" alt="Camionero 4 patas negro" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="mate-camionero-4-patas-1.jpeg" alt="Camionero 4 patas negro" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Camionero 4 patas negro</h3>
@@ -2283,7 +2575,7 @@ footer::before {
       <!-- IMPERIAL PREMIUM -->
       <div class="product-card product-vertical" data-cat="algarrobo" data-price="27200">
         <div class="product-img-wrap has-gallery vertical-wrap" data-gallery-key="imperial_premium" onclick="openProductDetail('imperial_premium')">
-          <img loading="lazy" decoding="async" class="product-img product-img-vertical" src="Imperial_de_algarrobo_premium.jpeg" alt="Imperial de algarrobo" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img product-img-vertical" src="Imperial_de_algarrobo_premium.jpeg" alt="Imperial de algarrobo" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Imperial de algarrobo</h3>
@@ -2298,7 +2590,7 @@ footer::before {
       <!-- VAQUITA RANCHERO -->
       <div class="product-card" data-cat="algarrobo" data-price="39500">
         <div class="product-img-wrap has-gallery" data-gallery-key="vaquita_ranchero" onclick="openProductDetail('vaquita_ranchero')">
-          <img loading="lazy" decoding="async" class="product-img" src="matevaquita_ranchero.jpeg" alt="Mate Vaquita / Ranchero" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="matevaquita_ranchero.jpeg" alt="Mate Vaquita / Ranchero" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Mate vaquita🐄</h3>
@@ -2313,7 +2605,7 @@ footer::before {
       <!-- CAMIONERO CLASICO -->
       <div class="product-card" data-cat="algarrobo" data-price="21500">
         <div class="product-img-wrap has-gallery" data-gallery-key="camionero_clasico" onclick="openProductDetail('camionero_clasico')">
-          <img loading="lazy" decoding="async" class="product-img" src="mate-camionero-algarrobo-1.jpeg" alt="Camionero clásico de Algarrobo" onerror="this.style.background='#D4C4A0'">
+          <img width="1350" height="1800" loading="lazy" decoding="async" class="product-img" src="mate-camionero-algarrobo-1.jpeg" alt="Camionero clásico de Algarrobo" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Camionero clásico de algarrobo</h3>
@@ -2586,7 +2878,7 @@ footer::before {
       <!-- YERBERA -->
       <div class="product-card" data-cat="accesorios" data-price="16000">
         <div class="product-img-wrap has-gallery" data-gallery-key="yerbera" onclick="openProductDetail('yerbera')">
-          <img loading="lazy" decoding="async" class="product-img" src="yerbera.jpeg" alt="Yerbera" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="yerbera.jpeg" alt="Yerbera" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Yerbera Fogón</h3>
@@ -2601,7 +2893,7 @@ footer::before {
       <!-- CANASTA MATERA (dos colores: el selector cambia foto, nombre, stock y lo que va al carrito) -->
       <div class="product-card" id="canasta-matera" data-cat="accesorios" data-price="43000" data-canasta>
         <div class="product-img-wrap has-gallery" data-gallery-key="canasta_negra" onclick="openProductDetail(this.dataset.galleryKey)">
-          <img loading="lazy" decoding="async" class="product-img" src="canasta-matera-negra-1.jpg" alt="Canasta matera de cuero negra" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="canasta-matera-negra-1.jpg" alt="Canasta matera de cuero negra" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Canasta matera negra</h3>
@@ -2621,7 +2913,7 @@ footer::before {
       <!-- BOMBILLA -->
       <div class="product-card" data-cat="bombillas" data-price="6500">
         <div class="product-img-wrap has-gallery" data-gallery-key="bombilla" onclick="openProductDetail('bombilla')">
-          <img loading="lazy" decoding="async" class="product-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" alt="Bombilla pico de loro (Inoxidable)" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" alt="Bombilla pico de loro (Inoxidable)" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Bombilla pico de loro (inoxidable)</h3>
@@ -2681,8 +2973,11 @@ footer::before {
       <li><span class="ronda-step-num">2</span><span class="ronda-step-txt">Subila a tu historia de Instagram etiquetando a <strong>@fogonmates</strong>.</span></li>
       <li><span class="ronda-step-num">3</span><span class="ronda-step-txt">Avisanos que la subiste (no siempre nos llega la notificación).</span></li>
     </ol>
-    <a class="ronda-how-btn" href="https://wa.me/5491150998752?text=Hola%20Fog%C3%B3n!%20Sub%C3%AD%20mi%20historia%20mencionando%20a%20%40fogonmates%20para%20sumarme%20a%20la%20Ronda%20Fogonera%20%F0%9F%A7%89.%20Mi%20usuario%20es%3A%20" target="_blank" rel="noopener">Ya subí mi historia · Avisar por WhatsApp</a>
-    <p class="ronda-how-alt">o avisanos por <a href="https://ig.me/m/fogonmates" target="_blank" rel="noopener" class="ronda-disclaimer-link">DM de Instagram</a></p>
+    <div class="ronda-avisos">
+      <a class="ronda-how-btn" href="https://wa.me/5491150998752?text=Hola%20Fog%C3%B3n!%20Sub%C3%AD%20mi%20historia%20mencionando%20a%20%40fogonmates%20para%20sumarme%20a%20la%20Ronda%20Fogonera%20%F0%9F%A7%89.%20Mi%20usuario%20es%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Ya subí mi historia · Avisar por WhatsApp</a>
+      <p class="ronda-how-alt">o avisanos por</p>
+      <a class="ronda-how-btn ronda-how-btn-ig" href="https://ig.me/m/fogonmates" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>DM de Instagram</a>
+    </div>
   </div>
 
   <div class="ronda-counter">🔥 <span id="rondaCounterNum">8</span> fogoneros ya se sumaron a la ronda</div>
@@ -5263,26 +5558,45 @@ document.addEventListener('click', function (e) {
   }
   function frenar(lista) { if (lista) lista.forEach(a => { try { a.cancel(); } catch (e) {} }); }
 
-  // Atrás (botón o gesto) cierra primero el visor y después la ficha
+  // Atrás (botón o gesto) cierra primero el visor y después la ficha. El carrito y el buscador de regalos usan la misma pila.
   const pila = []; let ignorar = 0;
+  const enEspera = [], cerradores = {}; let tEspera = 0;
   // Al volver, el navegador no tiene que mover la página: queda donde la dejó el visor (la tarjeta de la foto que se estaba mirando)
   const restaurar = 'scrollRestoration' in history ? history.scrollRestoration : null;
-  function empujar(t) {
+  function empujarYa(t) {
     try {
       if (!pila.length && restaurar) history.scrollRestoration = 'manual';
       history.pushState({ fogonFicha: t, n: pila.length + 1 }, ''); pila.push(t);
     } catch (e) {}
   }
+  // Si el navegador todavía está volviendo atrás (se cerró el regalo y en el mismo toque se abre la ficha), espera a que termine
+  function empujar(t) {
+    if (ignorar > 0) {
+      enEspera.push(t);
+      clearTimeout(tEspera);
+      tEspera = setTimeout(() => { if (ignorar > 0) { ignorar = 0; vaciarEspera(); } }, 1000);
+      return;
+    }
+    empujarYa(t);
+  }
+  function vaciarEspera() { clearTimeout(tEspera); enEspera.splice(0).forEach(empujarYa); }
   function devolverScroll() {
     if (restaurar) setTimeout(() => { if (!pila.length) { try { history.scrollRestoration = restaurar; } catch (e) {} } }, 80);
   }
   function soltar(t) {
+    const k = enEspera.lastIndexOf(t);
+    if (k >= 0) { enEspera.splice(k); return; }
     const i = pila.lastIndexOf(t);
     if (i < 0) return;
     const n = pila.length - i;
-    pila.length = i; ignorar++;
+    pila.length = i; enEspera.length = 0; ignorar++;
     try { history.go(-n); } catch (e) { ignorar--; }
   }
+  window.fogonHistoria = {
+    abrir(t, cerrar) { cerradores[t] = cerrar; empujar(t); },
+    soltar,
+    esIOS
+  };
   // Un visor que todavía se está abriendo no acepta cerrarse: se cierra apenas termina de abrir
   function cerrarVisor(v, alInstante) {
     if (!v) return;
@@ -5290,13 +5604,15 @@ document.addEventListener('click', function (e) {
     if (v.opener && !v.opener.isOpen && v.opener.isOpening) v.on('openingAnimationEnd', ya); else ya();
   }
   window.addEventListener('popstate', e => {
-    if (ignorar > 0) { ignorar--; devolverScroll(); return; }
+    if (ignorar > 0) { ignorar--; devolverScroll(); if (!ignorar && enEspera.length) vaciarEspera(); return; }
     const quedan = e.state && e.state.fogonFicha ? e.state.n : 0;
     const fuera = pila.splice(quedan);
+    enEspera.length = 0;
     devolverScroll();
     if (fuera.indexOf('ronda') >= 0 && ronda) { rondaPorAtras = true; cerrarVisor(ronda, esIOS); }
     if (fuera.indexOf('visor') >= 0 && visor) { visorPorAtras = true; cerrarVisor(visor, esIOS); }
     if (fuera.indexOf('ficha') >= 0) cerrarFicha(true);
+    fuera.forEach(t => { if (cerradores[t]) { try { cerradores[t](esIOS); } catch (err) {} } });
   });
 
   // El visor se baja recién cuando hace falta: al abrir la primera ficha o al acercarse a la Ronda
@@ -5713,6 +6029,380 @@ document.addEventListener('click', function (e) {
       if (es.some(x => x.isIntersecting)) { io.disconnect(); cargarVisor().catch(() => {}); }
     }, { rootMargin: '700px 0px' });
     io.observe(grilla);
+  }
+})();
+</script>
+<script>
+// COMODIDAD TIPO IPHONE EN TODA LA PÁGINA (06/12): los botones se hunden al tocarlos; el carrito y el buscador de regalos suben
+// desde abajo en el celular (se cierran deslizándolos hacia abajo, con la X, con Esc o con Atrás); el menú se cierra tocando afuera;
+// las pestañas tienen una pastilla que se desliza; los botones flotantes se esconden al bajar y vuelven al subir (como Safari);
+// al agregar algo, el botón confirma "✓ Agregado"; las fotos aparecen suaves; Vizcachita no abre el teclado sola en el celular.
+(function () {
+  const raiz = document.documentElement;
+  const CURVA = 'cubic-bezier(0.32, 0.72, 0, 1)';
+  const FONDO = 'rgba(18, 10, 4, 0.6)', SIN_FONDO = 'rgba(18, 10, 4, 0)';
+  const esCel = window.matchMedia('(max-width: 600px)');
+  const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const hist = window.fogonHistoria || null;
+  const anima = typeof Element.prototype.animate === 'function';
+  const frenar = l => { if (l) l.forEach(a => { try { a.cancel(); } catch (e) {} }); };
+  const yDe = el => { try { const t = getComputedStyle(el).transform; return t && t !== 'none' ? new DOMMatrixReadOnly(t).m42 : 0; } catch (e) { return 0; } };
+  const fichaAbierta = () => { const g = document.getElementById('galleryModal'); return !!(g && g.classList.contains('open')); };
+
+  // 1) Tocar: el botón se hunde. Con el dedo quieto un instante (si se mueve para bajar la página, no pasa nada).
+  const PRESIONABLE = ['.btn-primary', '.btn-whatsapp', '.btn-instagram', '.ronda-how-btn', '.add-to-cart-btn', '.product-action',
+    '.notify-back-btn', '.gallery-detail-wa', '.gallery-detail-cart-btn', '.cart-checkout-btn', '.cart-discount-row button',
+    '.cart-qty-btn', '.cart-close', '.gift-option-btn', '.gift-restart', '.sub-btn', '.sorteo-tab', '.cat-btn', '.color-chip',
+    '.chat-suggestion', '.chat-send', '.chat-post-btn', '.chat-action-btn', '.sort-btn', '.sort-menu button', '.float-btn',
+    '.cart-fab', '.chat-toggle', '.gift-finder-trigger', '.cat-tile', '.gift-result-card', '.ronda-card', '.product-card',
+    '.nav-cta', '.gift-modal .gallery-close', '.chat-header-link'].join(',');
+  let apretado = null, tApretar = 0, yaHundido = false, x0 = 0, y0 = 0;
+  function soltarPresion(conToque) {
+    clearTimeout(tApretar);
+    const el = apretado; apretado = null;
+    if (!el) return;
+    if (conToque && !yaHundido) {
+      el.classList.add('apretada');
+      setTimeout(() => el.classList.remove('apretada'), 110);
+    } else el.classList.remove('apretada');
+  }
+  document.addEventListener('pointerdown', e => {
+    soltarPresion(false);
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const el = e.target && e.target.closest ? e.target.closest(PRESIONABLE) : null;
+    if (!el || el.disabled) return;
+    apretado = el; yaHundido = false; x0 = e.clientX; y0 = e.clientY;
+    tApretar = setTimeout(() => { if (apretado === el) { yaHundido = true; el.classList.add('apretada'); } }, e.pointerType === 'touch' ? 70 : 0);
+  }, { passive: true });
+  document.addEventListener('pointermove', e => {
+    if (apretado && Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 10) soltarPresion(false);
+  }, { passive: true });
+  document.addEventListener('pointerup', () => soltarPresion(true), { passive: true });
+  document.addEventListener('pointercancel', () => soltarPresion(false), { passive: true });
+  window.addEventListener('scroll', () => { if (apretado) soltarPresion(false); }, { passive: true });
+
+  // 2) Hojas: carrito y buscador de regalos
+  const abiertas = [];
+  const trabar = () => raiz.classList.toggle('hoja-abierta', abiertas.length > 0);
+  function hoja(id, nombreAbrir, nombreCerrar, token) {
+    const modal = document.getElementById(id);
+    const inner = modal && modal.firstElementChild;
+    const abrirAntes = window[nombreAbrir], cerrarAntes = window[nombreCerrar];
+    if (!modal || !inner || typeof abrirAntes !== 'function' || typeof cerrarAntes !== 'function') return null;
+    const agarre = document.createElement('span');
+    agarre.className = 'hoja-agarre'; agarre.setAttribute('aria-hidden', 'true');
+    inner.insertBefore(agarre, inner.firstChild);
+    modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true');
+    const h = { modal, inner, anims: null, cerrando: false, enCel: false, toque: null, modoCierre: null, tTerminar: 0 };
+    function entrar() {
+      if (!anima) return;
+      frenar(h.anims);
+      if (h.enCel) {
+        h.anims = quieto.matches
+          ? [inner.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' })]
+          : [inner.animate([{ transform: `translateY(${inner.offsetHeight + 30}px)` }, { transform: 'translateY(0px)' }], { duration: 540, easing: CURVA }),
+             modal.animate([{ backgroundColor: SIN_FONDO }, { backgroundColor: FONDO }], { duration: 400, easing: 'ease-out' })];
+      } else {
+        h.anims = quieto.matches
+          ? [modal.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' })]
+          : [inner.animate([{ opacity: 0, transform: 'translateY(24px) scale(0.965)' }, { opacity: 1, transform: 'translateY(0px) scale(1)' }], { duration: 500, easing: CURVA }),
+             modal.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' })];
+      }
+      const estas = h.anims;
+      estas[0].onfinish = () => { if (h.anims === estas) h.anims = null; };
+    }
+    function terminar() {
+      clearTimeout(h.tTerminar);
+      frenar(h.anims); h.anims = null;
+      h.cerrando = false; h.toque = null;
+      inner.style.transform = ''; modal.style.backgroundColor = '';
+      cerrarAntes();
+      const i = abiertas.indexOf(h);
+      if (i >= 0) abiertas.splice(i, 1);
+      trabar();
+    }
+    // modo: 'atras' (lo cerró el navegador), 'ya' (sin animación), 'debajo' (queda abajo de la ficha que sube y se va al final)
+    function cerrar(porAtras, modo) {
+      if (h.cerrando || !modal.classList.contains('open')) return;
+      h.cerrando = true;
+      if (!porAtras && hist) hist.soltar(token);
+      if (modo === 'debajo') { h.tTerminar = setTimeout(terminar, 650); return; }
+      if (!anima || modo === 'ya') { terminar(); return; }
+      if (!h.enCel) {
+        frenar(h.anims);
+        h.anims = quieto.matches
+          ? [modal.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-out', fill: 'forwards' })]
+          : [inner.animate([{ opacity: 1, transform: 'translateY(0px) scale(1)' }, { opacity: 0, transform: 'translateY(14px) scale(0.975)' }], { duration: 220, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }),
+             modal.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 270, easing: 'ease-in', fill: 'forwards' })];
+        h.anims[h.anims.length - 1].onfinish = terminar;
+        return;
+      }
+      const y = yDe(inner), bg = getComputedStyle(modal).backgroundColor, hh = inner.offsetHeight + 30;
+      frenar(h.anims);
+      inner.style.transform = ''; modal.style.backgroundColor = '';
+      const dur = quieto.matches ? 180 : Math.round(250 + 150 * Math.max(0, 1 - y / hh));
+      h.anims = quieto.matches
+        ? [inner.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur, easing: 'ease-out', fill: 'forwards' })]
+        : [inner.animate([{ transform: `translateY(${y}px)` }, { transform: `translateY(${hh}px)` }], { duration: dur, easing: CURVA, fill: 'forwards' }),
+           modal.animate([{ backgroundColor: bg }, { backgroundColor: SIN_FONDO }], { duration: dur, easing: 'ease-out', fill: 'forwards' })];
+      h.anims[0].onfinish = terminar;
+    }
+    window[nombreAbrir] = function () {
+      if (h.cerrando) terminar();
+      const ya = modal.classList.contains('open');
+      const r = abrirAntes.apply(this, arguments);
+      if (!ya && modal.classList.contains('open')) {
+        h.enCel = esCel.matches;
+        inner.scrollTop = 0;
+        abiertas.push(h); trabar();
+        entrar();
+        if (hist) hist.abrir(token, alInstante => cerrar(true, alInstante ? 'ya' : null));
+      }
+      return r;
+    };
+    window[nombreCerrar] = function () {
+      if (!modal.classList.contains('open')) return cerrarAntes.apply(this, arguments);
+      const modo = h.modoCierre; h.modoCierre = null;
+      cerrar(false, modo);
+    };
+    h.cerrar = () => window[nombreCerrar]();
+    // Celular: deslizar hacia abajo (estando arriba de todo) la cierra; si no llega, vuelve a su lugar
+    inner.addEventListener('touchstart', e => {
+      h.toque = null;
+      if (!h.enCel || h.cerrando || h.anims || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      h.toque = { x: t.clientX, y: t.clientY, y1: t.clientY, t1: performance.now(), v: 0, dy: 0, bajando: false, arriba: inner.scrollTop <= 0 };
+    }, { passive: true });
+    inner.addEventListener('touchmove', e => {
+      const tq = h.toque;
+      if (!tq) return;
+      const t = e.touches[0], dx = t.clientX - tq.x, dy = t.clientY - tq.y;
+      if (!tq.bajando) {
+        if (Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
+        if (!(tq.arriba && inner.scrollTop <= 0 && dy > 0 && dy > Math.abs(dx) * 1.2 && e.cancelable)) { h.toque = null; return; }
+        tq.bajando = true;
+      }
+      if (e.cancelable) e.preventDefault();
+      const ahora = performance.now();
+      tq.v = 0.6 * (t.clientY - tq.y1) / Math.max(1, ahora - tq.t1) + 0.4 * tq.v;
+      tq.y1 = t.clientY; tq.t1 = ahora;
+      tq.dy = Math.max(0, dy);
+      inner.style.transform = tq.dy ? `translateY(${tq.dy}px)` : '';
+      modal.style.backgroundColor = `rgba(18, 10, 4, ${(0.6 * Math.max(0, 1 - tq.dy / Math.max(1, inner.offsetHeight))).toFixed(3)})`;
+    }, { passive: false });
+    function soltarDedo(cancelado) {
+      const tq = h.toque; h.toque = null;
+      if (!tq || !tq.bajando) return;
+      if (!cancelado && (tq.dy > Math.min(140, inner.offsetHeight * 0.25) || (tq.v > 0.5 && tq.dy > 20))) { h.cerrar(); return; }
+      const bg = getComputedStyle(modal).backgroundColor;
+      inner.style.transform = ''; modal.style.backgroundColor = '';
+      if (anima && tq.dy) {
+        h.anims = [inner.animate([{ transform: `translateY(${tq.dy}px)` }, { transform: 'translateY(0px)' }], { duration: 450, easing: CURVA }),
+                   modal.animate([{ backgroundColor: bg }, { backgroundColor: FONDO }], { duration: 450, easing: 'ease-out' })];
+        const estas = h.anims;
+        estas[0].onfinish = () => { if (h.anims === estas) h.anims = null; };
+      }
+    }
+    inner.addEventListener('touchend', () => soltarDedo(false));
+    inner.addEventListener('touchcancel', () => soltarDedo(true));
+    return h;
+  }
+  hoja('cartModal', 'openCart', 'closeCart', 'carrito');
+  const regalo = hoja('giftModal', 'openGiftFinder', 'closeGiftFinder', 'regalo');
+  // Al elegir un regalo, la ficha sube por encima (en el celular el buscador se va recién cuando la ficha lo tapó)
+  const resultados = document.getElementById('giftResultsGrid');
+  if (regalo && resultados) resultados.addEventListener('click', () => {
+    regalo.modoCierre = esCel.matches ? 'debajo' : null;
+    setTimeout(() => { regalo.modoCierre = null; }, 0);
+  }, true);
+
+  // 3) Menú del celular: se pega justo debajo de la barra, oscurece la página y se cierra tocando afuera
+  const ham = document.getElementById('hamburger'), menu = document.getElementById('mobile-menu'), barra = document.getElementById('main-nav');
+  if (ham && menu && typeof window.closeMobile === 'function') {
+    const velo = document.createElement('div');
+    velo.className = 'menu-velo';
+    velo.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(velo);
+    ham.setAttribute('aria-controls', 'mobile-menu');
+    const pintarMenu = () => {
+      const abierto = menu.classList.contains('open');
+      raiz.classList.toggle('menu-abierto', abierto);
+      ham.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+      if (abierto && barra) {
+        const b = Math.max(0, Math.round(barra.getBoundingClientRect().bottom));
+        menu.style.top = b + 'px'; velo.style.top = b + 'px';
+        menu.style.maxHeight = Math.max(200, window.innerHeight - b) + 'px';
+      }
+    };
+    new MutationObserver(pintarMenu).observe(menu, { attributes: true, attributeFilter: ['class'] });
+    velo.addEventListener('click', () => window.closeMobile());
+    pintarMenu();
+  }
+
+  // 4) Pestañas con pastilla que se desliza: productos (Todos/Mates/Combos/Accesorios) y sorteos
+  function segmentar(caja, sel) {
+    if (!caja || caja.querySelectorAll(sel).length < 2) return;
+    const p = document.createElement('span');
+    p.className = 'seg-pastilla'; p.setAttribute('aria-hidden', 'true');
+    caja.insertBefore(p, caja.firstChild);
+    caja.classList.add('seg');
+    let primera = true;
+    const mover = () => {
+      const b = Array.prototype.find.call(caja.querySelectorAll(sel), x => x.classList.contains('active'));
+      if (!b || !b.offsetWidth) { p.style.opacity = '0'; return; }
+      if (primera) p.style.transition = 'none';
+      p.style.opacity = '';
+      p.style.width = b.offsetWidth + 'px';
+      p.style.transform = `translateX(${b.offsetLeft}px)`;
+      if (primera) { void p.offsetWidth; p.style.transition = ''; primera = false; }
+    };
+    new MutationObserver(mover).observe(caja, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    if ('ResizeObserver' in window) new ResizeObserver(mover).observe(caja);
+    window.addEventListener('resize', mover);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(mover).catch(() => {});
+    mover();
+  }
+  segmentar(document.querySelector('.category-nav'), '.cat-btn');
+  segmentar(document.querySelector('.sorteo-tabs'), '.sorteo-tab');
+
+  // 5) Esc cierra lo que esté arriba (la ficha y el visor se manejan solos)
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || fichaAbierta() || raiz.classList.contains('visor-abierto')) return;
+    const h = abiertas[abiertas.length - 1];
+    if (h) { h.cerrar(); return; }
+    if (menu && menu.classList.contains('open') && typeof window.closeMobile === 'function') { window.closeMobile(); return; }
+    const orden = document.querySelector('.sort-row.open');
+    if (orden) orden.classList.remove('open');
+  });
+
+  // 6) "Hasta $...": la regla se pinta hasta la perilla
+  const rango = document.getElementById('priceRange');
+  if (rango) {
+    const pintarRango = () => {
+      const a = Number(rango.min), b = Number(rango.max), v = Number(rango.value);
+      rango.style.setProperty('--pct', (b > a ? Math.min(100, Math.max(0, (v - a) / (b - a) * 100)) : 100) + '%');
+    };
+    rango.addEventListener('input', pintarRango);
+    rango.addEventListener('change', pintarRango);
+    pintarRango();
+  }
+
+  // 7) Botones flotantes: al bajar se esconden, al subir (o cerca de arriba y del final) vuelven
+  const chica = window.matchMedia('(max-width: 900px)');
+  const mostrar = () => raiz.classList.remove('ui-oculta');
+  let yAnt = window.pageYOffset, acum = 0;
+  window.addEventListener('scroll', () => {
+    const y = window.pageYOffset, d = y - yAnt;
+    yAnt = y;
+    if (!chica.matches) { mostrar(); return; }
+    if (raiz.classList.contains('hoja-abierta') || raiz.classList.contains('ficha-abierta') || raiz.classList.contains('menu-abierto')) return;
+    const chat = document.getElementById('chatWindow');
+    if (chat && chat.classList.contains('open')) { mostrar(); return; }
+    const alFinal = document.documentElement.scrollHeight - window.innerHeight - y < 90;
+    if (y < 160 || alFinal) { mostrar(); acum = 0; return; }
+    if ((d > 0 && acum < 0) || (d < 0 && acum > 0)) acum = 0;
+    acum += d;
+    if (acum > 28) raiz.classList.add('ui-oculta');
+    else if (acum < -28) mostrar();
+  }, { passive: true });
+
+  // 8) Al agregar: "✓ Agregado" en el botón, una vibración cortita (Android) y la foto vuela hasta donde queda el carrito
+  if (typeof window.flyToCart === 'function') {
+    window.flyToCart = function (originEl, img) {
+      if (originEl && originEl.classList && (originEl.classList.contains('add-to-cart-btn') || originEl.classList.contains('gallery-detail-cart-btn'))) {
+        originEl.classList.remove('agregado'); void originEl.offsetWidth; originEl.classList.add('agregado');
+        clearTimeout(originEl.fogonAgregado);
+        originEl.fogonAgregado = setTimeout(() => originEl.classList.remove('agregado'), 1300);
+      }
+      try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+      const cont = document.querySelector('.float-btns'), fab = document.getElementById('cartFab');
+      const dy = cont ? yDe(cont) : 0;
+      mostrar();
+      if (!fab) return;
+      const cr = fab.getBoundingClientRect();
+      const tx = cr.left + cr.width / 2, ty = cr.top + cr.height / 2 - dy;
+      let sx = tx, sy = ty;
+      if (originEl && originEl.getBoundingClientRect) { const r = originEl.getBoundingClientRect(); sx = r.left + r.width / 2; sy = r.top + r.height / 2; }
+      const vuela = document.createElement('img');
+      vuela.src = img; vuela.className = 'cart-flyer'; vuela.alt = '';
+      vuela.style.left = sx + 'px'; vuela.style.top = sy + 'px';
+      document.body.appendChild(vuela);
+      const mx = (sx + tx) / 2, my = Math.min(sy, ty) - 90;
+      const fin = () => {
+        vuela.remove();
+        fab.classList.remove('cart-fab-bump'); void fab.offsetWidth; fab.classList.add('cart-fab-bump');
+        setTimeout(() => fab.classList.remove('cart-fab-bump'), 350);
+      };
+      if (!anima || quieto.matches) { fin(); return; }
+      const a = vuela.animate([
+        { transform: 'translate(-50%, -50%) scale(1)', opacity: 1, offset: 0, easing: 'ease-in' },
+        { transform: `translate(${mx - sx}px, ${my - sy}px) translate(-50%, -50%) scale(0.75)`, opacity: 1, offset: 0.5, easing: 'ease-out' },
+        { transform: `translate(${tx - sx}px, ${ty - sy}px) translate(-50%, -50%) scale(0.15)`, opacity: 0.3, offset: 1 }
+      ], { duration: 650, fill: 'forwards' });
+      a.onfinish = fin;
+    };
+  }
+
+  // 9) Fotos de productos, categorías y Ronda: aparecen suaves cuando terminan de cargar
+  document.querySelectorAll('.product-img, .cat-tile-img img, .ronda-card img').forEach(im => {
+    if (im.complete) return;
+    im.classList.add('img-espera');
+    const listo = () => im.classList.remove('img-espera');
+    im.addEventListener('load', listo, { once: true });
+    im.addEventListener('error', listo, { once: true });
+  });
+
+  // 10) Los enlaces del menú (Productos, Nosotros, Ronda, Contacto) llegan justo a su sección: si en el camino se cargan fotos y la
+  // página se alarga, el navegador frenaba antes; acá se sigue hasta llegar (salvo que la persona toque o mueva la página)
+  document.addEventListener('click', e => {
+    const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a || e.defaultPrevented || e.button) return;
+    const dest = document.getElementById(a.getAttribute('href').slice(1));
+    if (!dest) return;
+    const destinoY = () => {
+      const m = parseFloat(getComputedStyle(dest).scrollMarginTop) || 0;
+      return Math.max(0, Math.min(document.documentElement.scrollHeight - window.innerHeight, dest.getBoundingClientRect().top + window.pageYOffset - m));
+    };
+    let vueltas = 0, ultimo = -1, quietos = 0, t = 0, lejos = Infinity;
+    const hasta = performance.now() + 4000;
+    const parar = () => { clearTimeout(t); ['touchstart', 'wheel', 'keydown'].forEach(ev => window.removeEventListener(ev, parar)); };
+    const mirar = () => {
+      const y = window.pageYOffset, d = Math.abs(destinoY() - y);
+      // si la página se fue para otro lado (otra cosa la movió), no se insiste
+      if (d > lejos + 60 || performance.now() > hasta) { parar(); return; }
+      lejos = Math.min(lejos, d);
+      quietos = Math.abs(y - ultimo) < 1 ? quietos + 1 : 0;
+      ultimo = y;
+      if (quietos < 2) { t = setTimeout(mirar, 120); return; }
+      if (Math.abs(destinoY() - y) > 4 && vueltas++ < 5) {
+        window.scrollTo({ top: destinoY(), behavior: quieto.matches ? 'auto' : 'smooth' });
+        quietos = 0; t = setTimeout(mirar, 160);
+      } else parar();
+    };
+    ['touchstart', 'wheel', 'keydown'].forEach(ev => window.addEventListener(ev, parar, { passive: true }));
+    t = setTimeout(mirar, 200);
+  });
+
+  // 11) Con "Ordenar" abierto, los botones flotantes se corren para no tapar las opciones
+  const filaOrden = document.querySelector('.sort-row');
+  let ordenAbierto = false;
+  if (filaOrden) new MutationObserver(() => {
+    const ahora = filaOrden.classList.contains('open');
+    if (ahora === ordenAbierto) return;
+    ordenAbierto = ahora;
+    if (!chica.matches) return;
+    if (ahora) raiz.classList.add('ui-oculta'); else mostrar();
+  }).observe(filaOrden, { attributes: true, attributeFilter: ['class'] });
+
+  // 12) Vizcachita: en el celular no abre el teclado sola al abrirse (se escribe tocando la cajita)
+  const charla = document.getElementById('chatInput'), boton = document.getElementById('chatToggle');
+  if (charla && boton && window.matchMedia('(pointer: coarse)').matches) {
+    let abriendo = false;
+    const enfocar = charla.focus;
+    charla.focus = function () { if (!abriendo) return enfocar.apply(this, arguments); };
+    document.addEventListener('click', e => {
+      if (e.target && e.target.closest && e.target.closest('#chatToggle, #chatPill')) { abriendo = true; setTimeout(() => { abriendo = false; }, 0); }
+    }, true);
   }
 })();
 </script>
