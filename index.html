@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F2EAD8">
 <meta name="google-site-verification" content="pQddaT3V3izqndNAbdZxaZxinTZEQPHYO6njQ4-djlQ" />
 <title>Fogón Mates — Mates de calabaza y algarrobo, combos y yerberas</title>
 <meta name="description" content="Mates y accesorios artesanales de calabaza y algarrobo, hechos a mano. Combos, bombillas y piezas únicas. Envíos a todo el país.">
@@ -2328,6 +2329,347 @@ html.ui-oculta .envio-tira.abajo.show { transform: translate(-50%, calc(100% + 3
 .sort-btn { position: relative; }
 .sort-btn::before { content: ''; position: absolute; inset: -8px -6px; }
 .footer-links a { padding: 0.9rem 0.5rem; margin: -0.45rem -0.35rem; }
+
+/* ══ NOCHE DE FOGÓN (06/12) ══ De "Nosotros" para abajo la página se hace de noche alrededor del fogón: marrones bien oscuros,
+   brillo de brasa, tarjetas de vidrio cálido y dorado. La frase más chica, la Ronda en grilla prolija, el mapa con la lista de
+   ciudades, los sorteos con podio y cuenta regresiva nuevos, y el cierre con el fuego abajo. */
+:root { --noche: #1C120B; --noche-2: #24170E; --noche-3: #2E1D12; --vidrio: rgba(242, 234, 216, 0.055); --vidrio-borde: rgba(212, 175, 112, 0.2);
+  --oro-texto: linear-gradient(180deg, #F3D29A 0%, #D4AF70 48%, #AC7A3F 100%); }
+
+/* Menú: Comunidad (y en el celular, Ronda Fogonera abajo) */
+.nav-mobile-menu a.menu-comunidad small { display: block; margin-top: 0.2rem; font-size: 0.66rem; letter-spacing: 0.24em; color: var(--gold); }
+
+/* La frase: más chica, sobre el marrón de la historia, con el fuego que empieza abajo */
+.quote-section { padding: 4.4rem 2rem 4.8rem;
+  background: radial-gradient(ellipse 60% 95% at 50% 125%, rgba(196, 98, 45, 0.24) 0%, transparent 70%),
+              linear-gradient(180deg, var(--brown-dark) 0%, var(--noche-3) 100%); }
+.quote-section::before { content: none; }
+.frase-adorno { display: flex; align-items: center; justify-content: center; gap: 0.9rem; margin: 0 auto 1.5rem; color: var(--gold-light); font-size: 0.55rem; line-height: 1; }
+.frase-adorno i { width: 46px; height: 1px; background: linear-gradient(90deg, transparent, rgba(212, 175, 112, 0.75)); }
+.frase-adorno i:last-child { transform: scaleX(-1); }
+.quote-section .quote-text { font-size: clamp(1.2rem, 2.1vw, 1.6rem); color: var(--cream); max-width: 33rem; margin: 0 auto 1.2rem; line-height: 1.55; }
+.quote-section .quote-attr { font-size: 0.66rem; letter-spacing: 0.38em; color: var(--gold-light); }
+
+/* Ronda Fogonera: de noche, con el brillo del fuego arriba */
+#ronda-fogonera.ronda-section { padding: 5.5rem 4rem 6rem; color: var(--cream);
+  background: radial-gradient(ellipse 75% 440px at 50% 0%, rgba(196, 98, 45, 0.22) 0%, transparent 72%),
+              radial-gradient(ellipse 40% 26% at 0% 58%, rgba(196, 98, 45, 0.07) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 26% at 100% 82%, rgba(196, 98, 45, 0.07) 0%, transparent 70%),
+              linear-gradient(180deg, var(--noche-3) 0%, var(--noche-2) 16%, var(--noche) 55%, var(--noche-2) 100%); }
+#ronda-fogonera.ronda-section::before { opacity: 0.06;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+.chispas { position: absolute; top: 0; left: 50%; width: min(820px, 100%); height: 460px; translate: -50% 0; pointer-events: none; z-index: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 62%, transparent 100%); }
+.chispas i { position: absolute; bottom: -8px; width: 3px; height: 3px; border-radius: 50%; background: #F2A766; opacity: 0;
+  box-shadow: 0 0 6px 2px rgba(238, 140, 70, 0.5); animation: chispa 11s linear infinite; }
+.chispas i:nth-child(1) { left: 14%; animation-delay: -1s; --dx: 26px; }
+.chispas i:nth-child(2) { left: 27%; animation-delay: -6s; animation-duration: 13s; --dx: -18px; width: 2px; height: 2px; }
+.chispas i:nth-child(3) { left: 38%; animation-delay: -3s; animation-duration: 10s; --dx: 34px; }
+.chispas i:nth-child(4) { left: 47%; animation-delay: -9s; animation-duration: 12s; --dx: -30px; width: 2px; height: 2px; }
+.chispas i:nth-child(5) { left: 56%; animation-delay: -4.5s; --dx: 22px; }
+.chispas i:nth-child(6) { left: 64%; animation-delay: -7.5s; animation-duration: 14s; --dx: -24px; width: 2px; height: 2px; }
+.chispas i:nth-child(7) { left: 73%; animation-delay: -2s; animation-duration: 12s; --dx: 18px; }
+.chispas i:nth-child(8) { left: 84%; animation-delay: -10s; animation-duration: 10s; --dx: -20px; width: 2px; height: 2px; }
+@keyframes chispa { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 0.85; } 65% { opacity: 0.45; } 100% { transform: translate(var(--dx, 20px), -470px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .chispas { display: none; } }
+#ronda-fogonera .section-eyebrow { color: var(--gold-light); }
+#ronda-fogonera .section-title { color: var(--cream); font-size: clamp(2.3rem, 4.6vw, 3.4rem); }
+#ronda-fogonera .section-title em { font-style: italic; color: var(--gold-light); }
+#ronda-fogonera .section-rule { width: 4.5rem; background: linear-gradient(90deg, transparent, var(--gold-light), transparent); }
+#ronda-fogonera .section-subtitle { color: rgba(242, 234, 216, 0.68); }
+#ronda-fogonera .ronda-welcome { border-radius: 20px; background: rgba(212, 175, 112, 0.12); border: 1px solid rgba(212, 175, 112, 0.35); }
+#ronda-fogonera .ronda-how { max-width: 640px; padding: 2.2rem 2.2rem 1.9rem; border-radius: 26px; border: 1px solid var(--vidrio-borde); background: var(--vidrio);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 26px 60px rgba(0, 0, 0, 0.3); }
+#ronda-fogonera .ronda-how-intro { color: rgba(242, 234, 216, 0.86); }
+#ronda-fogonera .ronda-how-intro strong, #ronda-fogonera .ronda-step-txt strong { color: var(--gold-light); }
+#ronda-fogonera .ronda-step-num { background: linear-gradient(145deg, #D8834C, #9A4A22); color: var(--cream);
+  box-shadow: 0 0 0 4px rgba(196, 98, 45, 0.14), 0 6px 14px rgba(0, 0, 0, 0.3); }
+#ronda-fogonera .ronda-step-txt { color: rgba(242, 234, 216, 0.88); }
+#ronda-fogonera .ronda-avisos .ronda-how-alt { color: rgba(242, 234, 216, 0.72); }
+#ronda-fogonera .ronda-avisos .ronda-how-btn { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3); }
+/* el número de fogoneros, grande y dorado */
+#ronda-fogonera .ronda-counter { margin: 0 auto 2.6rem; font-family: 'Cormorant Garamond', serif; font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.32em; text-transform: uppercase; color: rgba(242, 234, 216, 0.7); }
+#ronda-fogonera .ronda-counter span { display: block; margin-bottom: 0.45rem; font-family: 'Playfair Display', serif; font-size: clamp(3.4rem, 7vw, 4.6rem);
+  font-weight: 900; letter-spacing: 0; line-height: 1; color: var(--gold-light); background: var(--oro-texto); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 20px rgba(196, 98, 45, 0.35)); }
+/* las fotos de los fogoneros: grilla pareja, con el nombre sobre la foto */
+#ronda-fogonera .ronda-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; max-width: 1060px; margin: 0 auto 5.5rem; }
+#ronda-fogonera .ronda-card { position: relative; flex: 0 0 calc((100% - 3 * 1.25rem) / 4); min-width: 0; border: 0; border-radius: 20px; background: #170E08;
+  box-shadow: 0 0 0 1px rgba(212, 175, 112, 0.16), 0 18px 40px rgba(0, 0, 0, 0.38); }
+#ronda-fogonera .ronda-card img { width: 100%; height: auto; aspect-ratio: 4 / 5; filter: none; transition: opacity 0.5s ease, transform 0.7s var(--curva); }
+@media (hover: hover) {
+  #ronda-fogonera .ronda-card:hover { box-shadow: 0 0 0 1px rgba(212, 175, 112, 0.35), 0 24px 50px rgba(0, 0, 0, 0.45); }
+  #ronda-fogonera .ronda-card:hover img { transform: scale(1.04); }
+}
+#ronda-fogonera .ronda-card-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.8rem 1rem 0.9rem; pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(20, 12, 7, 0.5) 42%, rgba(20, 12, 7, 0.88) 100%); }
+#ronda-fogonera .ronda-card-user { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--cream); font-size: 0.95rem;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45); }
+#ronda-fogonera .ronda-card-caption { display: none; }
+/* mapa: tarjeta de vidrio con la lista de ciudades al lado */
+#ronda-fogonera .mapa-card { position: relative; z-index: 1; display: grid; max-width: 860px; margin: 0 auto 5.5rem; padding: 2.6rem 3.2rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 250px); grid-template-rows: 1fr auto auto auto auto 1fr; column-gap: 3.5rem;
+  grid-template-areas: ". mapa" "titulo mapa" "lista mapa" "afuera mapa" "nota mapa" ". mapa";
+  border-radius: 28px; border: 1px solid var(--vidrio-borde); background: var(--vidrio);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 26px 60px rgba(0, 0, 0, 0.3); }
+#ronda-fogonera .mapa-card .ronda-map-title { grid-area: titulo; margin: 0 0 1.1rem; text-align: left; color: var(--cream); font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 900; }
+#ronda-fogonera .mapa-card .ronda-map-wrap { grid-area: mapa; width: 100%; max-width: 250px; margin: 0; }
+#ronda-fogonera .mapa-card .ronda-map-afuera { grid-area: afuera; margin: 0.9rem 0 0; text-align: left; color: rgba(242, 234, 216, 0.78); }
+#ronda-fogonera .mapa-card .ronda-map-legend { display: none; }
+#ronda-fogonera .mapa-card .ronda-map-note { grid-area: nota; max-width: none; margin: 1.4rem 0 0; text-align: left; color: rgba(242, 234, 216, 0.5); line-height: 1.55; }
+.mapa-lista { grid-area: lista; list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(212, 175, 112, 0.16); }
+.mapa-lista li { display: flex; align-items: center; gap: 0.8rem; padding: 0.75rem 0; border-bottom: 1px solid rgba(212, 175, 112, 0.16); font-size: 1.12rem; color: rgba(242, 234, 216, 0.92); }
+.mapa-punto { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #F2A766; box-shadow: 0 0 0 3px rgba(242, 167, 102, 0.16), 0 0 12px rgba(238, 140, 70, 0.75); }
+.mapa-lugar { flex: 1; min-width: 0; }
+.mapa-n { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--gold-light); white-space: nowrap; }
+.mapa-n small { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.06em; color: rgba(242, 234, 216, 0.55); }
+#ronda-fogonera .ronda-map-svg { filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5)); }
+#ronda-fogonera .map-country { stroke: rgba(212, 175, 112, 0.6); stroke-width: 1; }
+#ronda-fogonera .map-pin-shadow { fill: #000; opacity: 0.35; }
+#ronda-fogonera .map-tooltip { border-radius: 10px; border: 1px solid rgba(212, 175, 112, 0.35); background: rgba(24, 15, 9, 0.94); color: var(--cream);
+  font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; letter-spacing: 0.02em; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4); }
+#ronda-fogonera .map-tooltip::after { border-top-color: rgba(24, 15, 9, 0.94); }
+/* sorteos: pestañas de vidrio, cuenta regresiva en cajitas y podio */
+#ronda-fogonera .ronda-sorteo-title { margin-bottom: 1.6rem; color: var(--cream); font-size: clamp(1.8rem, 3.4vw, 2.4rem); font-weight: 900; }
+#ronda-fogonera .sorteo-tabs { background: rgba(242, 234, 216, 0.06); box-shadow: inset 0 0 0 1px rgba(212, 175, 112, 0.22); }
+#ronda-fogonera .sorteo-tab { color: rgba(242, 234, 216, 0.62); }
+#ronda-fogonera .sorteo-tabs:not(.seg) .sorteo-tab.active { background: var(--gold-light); color: var(--brown-dark); }
+#ronda-fogonera .sorteo-tabs.seg .sorteo-tab.active { color: var(--brown-dark); }
+#ronda-fogonera .sorteo-tabs .seg-pastilla { background: linear-gradient(180deg, #E8CB92, #C9A462); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32); }
+@media (hover: hover) { #ronda-fogonera .sorteo-tabs.seg .sorteo-tab:not(.active):hover { color: var(--cream); } }
+@media (hover: none) { #ronda-fogonera .sorteo-tabs:not(.seg) .sorteo-tab:hover:not(.active) { color: rgba(242, 234, 216, 0.62); } }
+.sorteo-cuando { margin: 0 0 0.75rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; color: rgba(242, 234, 216, 0.55); }
+#ronda-fogonera .sorteo-countdown { display: flex; justify-content: center; gap: 0.6rem; margin: 0 auto 2.4rem; padding: 0; background: none; box-shadow: none; }
+.sorteo-countdown .cd { display: grid; justify-items: center; min-width: 76px; padding: 0.75rem 0.6rem 0.65rem; border-radius: 16px;
+  border: 1px solid var(--vidrio-borde); background: var(--vidrio); }
+.sorteo-countdown .cd b { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 900; line-height: 1; color: var(--gold-light); font-variant-numeric: tabular-nums; }
+.sorteo-countdown .cd i { margin-top: 0.4rem; font-style: normal; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(242, 234, 216, 0.6); }
+#ronda-fogonera .podium { display: grid; grid-template-columns: repeat(3, minmax(0, 170px)); justify-content: center; align-items: end; gap: 0.9rem;
+  padding: 0 0 1px; background: linear-gradient(90deg, transparent, rgba(212, 175, 112, 0.55), transparent) bottom / 100% 1px no-repeat; }
+#ronda-fogonera .podium-card { min-width: 0; justify-content: flex-start; gap: 0.35rem; padding: 1.4rem 0.8rem 1.2rem; border: 1px solid rgba(212, 175, 112, 0.22);
+  border-bottom: 0; border-radius: 18px 18px 4px 4px; color: var(--cream); box-shadow: none;
+  background: linear-gradient(180deg, rgba(242, 234, 216, 0.09) 0%, rgba(242, 234, 216, 0.02) 100%); }
+#ronda-fogonera .podium-card.silver { order: 1; min-height: 205px; }
+#ronda-fogonera .podium-card.gold { order: 2; min-height: 255px; padding-top: 1.6rem; border-color: rgba(212, 175, 112, 0.5);
+  background: linear-gradient(180deg, rgba(212, 175, 112, 0.2) 0%, rgba(212, 175, 112, 0.03) 100%); box-shadow: 0 0 60px rgba(212, 175, 112, 0.14); }
+#ronda-fogonera .podium-card.bronze { order: 3; min-height: 172px; }
+@media (hover: hover) { #ronda-fogonera .podium-card:hover { transform: translateY(-6px); } }
+#ronda-fogonera .podium-medal { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 0.45rem; border-radius: 50%; animation: none;
+  font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 900; line-height: 1; color: #2A1A10;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 16px rgba(0, 0, 0, 0.35); }
+#ronda-fogonera .gold .podium-medal { background: radial-gradient(circle at 35% 30%, #FBE7B8, #D4AF70 55%, #9A7436); }
+#ronda-fogonera .silver .podium-medal { background: radial-gradient(circle at 35% 30%, #FFFFFF, #D8D1C4 55%, #9D968A); }
+#ronda-fogonera .bronze .podium-medal { background: radial-gradient(circle at 35% 30%, #F1C59C, #BF8050 55%, #7D4A26); }
+#ronda-fogonera .podium-code { font-family: 'Cormorant Garamond', serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(242, 234, 216, 0.72); }
+#ronda-fogonera .podium-pct { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 900; line-height: 1.1; color: var(--cream); }
+#ronda-fogonera .gold .podium-pct { font-size: 1.9rem; color: var(--gold-light); }
+#ronda-fogonera .podium-min { font-size: 0.8rem; color: rgba(242, 234, 216, 0.55); }
+#ronda-fogonera .sorteo-prize-card { max-width: 250px; padding: 0.9rem 0.9rem 1.2rem; border-radius: 24px; border: 1px solid var(--vidrio-borde); background: var(--vidrio);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.35); }
+.sorteo-prize-foto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+#ronda-fogonera .sorteo-prize-name { margin-top: 0.3rem; font-size: 1.2rem; }
+#ronda-fogonera .sorteo-panel-desc { color: rgba(242, 234, 216, 0.62); }
+/* franja de envíos */
+.envios-banner { gap: 2.4rem; padding: 1.15rem 2rem; background: var(--noche); border-color: rgba(212, 175, 112, 0.16); }
+.envios-item { display: inline-flex; align-items: center; gap: 0.6rem; color: rgba(242, 234, 216, 0.86); }
+.envios-item svg { flex: none; width: 19px; height: 19px; color: var(--gold-light); }
+.envios-sep { display: none; }
+/* cierre: el fuego abajo */
+.cta-section { padding: 6rem 2rem 6.6rem;
+  background: radial-gradient(ellipse 62% 72% at 50% 118%, rgba(226, 122, 62, 0.4) 0%, rgba(196, 98, 45, 0.13) 46%, transparent 72%),
+              linear-gradient(180deg, var(--noche) 0%, #26170D 100%); }
+.cta-logo { display: block; width: 76px; height: 76px; margin: 0 auto 1.6rem; border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(212, 175, 112, 0.35), 0 0 46px rgba(226, 122, 62, 0.38); }
+.cta-section .cta-title { color: var(--cream); font-size: clamp(2.2rem, 4.4vw, 3rem); }
+.cta-section .cta-body { color: rgba(242, 234, 216, 0.72); }
+.cta-section .btn-whatsapp, .cta-section .btn-instagram { border-radius: 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+footer { background: #160E08; }
+
+/* tablet */
+@media (max-width: 900px) {
+  #ronda-fogonera .ronda-card { flex-basis: calc((100% - 2 * 1.1rem) / 3); }
+  #ronda-fogonera .ronda-grid { gap: 1.1rem; }
+}
+@media (max-width: 720px) {
+  #ronda-fogonera.ronda-section { padding: 4rem 1.2rem 4.5rem; }
+  #ronda-fogonera .mapa-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "titulo" "mapa" "lista" "afuera" "nota";
+    padding: 2rem 1.4rem 1.6rem; margin-bottom: 4.2rem; }
+  #ronda-fogonera .mapa-card .ronda-map-title { text-align: center; }
+  #ronda-fogonera .mapa-card .ronda-map-wrap { max-width: 210px; margin: 0.4rem auto 1.6rem; }
+  #ronda-fogonera .mapa-card .ronda-map-afuera, #ronda-fogonera .mapa-card .ronda-map-note { text-align: center; }
+}
+/* celular */
+@media (max-width: 600px) {
+  .quote-section { padding: 3.3rem 1.6rem 3.6rem; }
+  .quote-section .quote-text { font-size: 1.2rem; }
+  #ronda-fogonera .ronda-how { padding: 1.6rem 1.15rem 1.3rem; border-radius: 22px; }
+  #ronda-fogonera .ronda-grid { gap: 0.7rem; margin-bottom: 4.2rem; }
+  #ronda-fogonera .ronda-card { flex-basis: calc((100% - 0.7rem) / 2); border-radius: 16px; }
+  #ronda-fogonera .ronda-card-info { padding: 2.2rem 0.75rem 0.7rem; }
+  #ronda-fogonera .ronda-card-user { font-size: 0.84rem; }
+  #ronda-fogonera .podium { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  #ronda-fogonera .podium-card { padding: 1.1rem 0.35rem 1rem; }
+  #ronda-fogonera .podium-card.gold { min-height: 215px; padding-top: 1.2rem; }
+  #ronda-fogonera .podium-card.silver { min-height: 180px; }
+  #ronda-fogonera .podium-card.bronze { min-height: 152px; }
+  #ronda-fogonera .podium-medal { width: 38px; height: 38px; font-size: 1.05rem; }
+  #ronda-fogonera .podium-code { font-size: 0.6rem; letter-spacing: 0.16em; }
+  #ronda-fogonera .podium-pct { font-size: 1.25rem; }
+  #ronda-fogonera .gold .podium-pct { font-size: 1.5rem; }
+  #ronda-fogonera .podium-min { font-size: 0.7rem; }
+  .sorteo-countdown .cd { min-width: 68px; }
+  .envios-banner { gap: 0.65rem; padding: 1.15rem 1.2rem; }
+  .envios-item { width: min(300px, 100%); text-align: left; line-height: 1.35; }
+  #ronda-fogonera .ronda-counter { letter-spacing: 0.22em; text-wrap: balance; }
+  .footer-links { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: 0.95rem 2.2rem; }
+  .footer-links li { text-align: center; }
+  .cta-section { padding: 4.4rem 1.4rem 5rem; }
+}
+@media (max-width: 360px) {
+  #ronda-fogonera .podium-pct { font-size: 1.08rem; }
+  #ronda-fogonera .gold .podium-pct { font-size: 1.28rem; }
+  .sorteo-countdown .cd { min-width: 62px; }
+}
+
+/* ══ PATCH42 (06/12) ══ La frase entra en Comunidad, letras más grandes en la Ronda, mapa con provincias reales y brasas en cada
+   ciudad, WhatsApp arriba (sin botones flotantes de Instagram y WhatsApp), barra de arriba lisa para el iPhone, animación del
+   carrito con aviso y, en la compu y la tablet, la ficha con los costados de la foto agrandados con IA (la foto real queda entera). */
+
+/* Barra de arriba lisa y del mismo color que la página: el iPhone la usa para pintar la franja de la hora */
+html { background: #F2EAD8; }
+nav, nav.scrolled { background: #F2EAD8; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* WhatsApp arriba: en la compu, en el menú; en el celular, un botón verde redondo al lado de las tres rayitas */
+.nav-wa-link svg { display: inline-block; width: 15px; height: 15px; margin-right: 0.45rem; vertical-align: -2px; fill: var(--whatsapp); }
+.nav-brand { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1180px) {
+  nav, nav.scrolled { padding-left: 1.6rem; padding-right: 1.6rem; }
+  .nav-links { gap: 1.45rem; }
+  .nav-links a { letter-spacing: 0.14em; }
+}
+.nav-wa { display: none; }
+@media (max-width: 900px) {
+  .nav-wa { display: grid; place-items: center; flex: none; width: 38px; height: 38px; margin: 0 1.05rem 0 auto; border-radius: 50%;
+    background: var(--whatsapp); box-shadow: 0 3px 10px rgba(37, 211, 102, 0.28); -webkit-tap-highlight-color: transparent;
+    transition: transform 0.2s ease; }
+  .nav-wa:active { transform: scale(0.9); }
+  .nav-wa svg { width: 20px; height: 20px; fill: #fff; }
+  .nav-mobile-menu a.menu-wa span { display: inline-flex; align-items: center; gap: 0.6rem; }
+  .nav-mobile-menu a.menu-wa svg { width: 18px; height: 18px; fill: var(--whatsapp); }
+}
+
+/* La frase, ahora dentro de Comunidad */
+#ronda-fogonera .ronda-frase { margin: 1.1rem auto 2.3rem; max-width: 35rem; padding: 0 0.5rem; }
+#ronda-fogonera .ronda-frase blockquote { margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400;
+  font-size: clamp(1.28rem, 2.3vw, 1.7rem); line-height: 1.5; color: var(--cream); text-wrap: balance; }
+#ronda-fogonera .ronda-frase figcaption { display: inline-flex; align-items: center; gap: 0.75rem; margin-top: 0.95rem;
+  font-family: 'Cormorant Garamond', serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.36em; text-transform: uppercase; color: var(--gold-light); }
+#ronda-fogonera .ronda-frase figcaption::before { content: ''; width: 30px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-light)); }
+#ronda-fogonera.ronda-section {
+  background: radial-gradient(ellipse 75% 440px at 50% 0%, rgba(196, 98, 45, 0.22) 0%, transparent 72%),
+              radial-gradient(ellipse 40% 26% at 0% 58%, rgba(196, 98, 45, 0.07) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 26% at 100% 82%, rgba(196, 98, 45, 0.07) 0%, transparent 70%),
+              linear-gradient(180deg, var(--brown-dark) 0%, var(--noche-3) 7%, var(--noche-2) 18%, var(--noche) 55%, var(--noche-2) 100%); }
+
+/* Letras más grandes: del "Los fogoneros que ya se sumaron" hasta el paso 3 */
+#ronda-fogonera .section-subtitle { font-size: 1.34rem; max-width: 560px; text-wrap: balance; }
+#ronda-fogonera .ronda-how-intro { font-size: 1.24rem; line-height: 1.62; }
+#ronda-fogonera .ronda-steps { max-width: 540px; gap: 1rem; }
+#ronda-fogonera .ronda-step-txt { font-size: 1.2rem; }
+#ronda-fogonera .ronda-step-num { width: 2.4rem; height: 2.4rem; font-size: 1.18rem; }
+@media (max-width: 600px) {
+  #ronda-fogonera .section-subtitle { font-size: 1.24rem; }
+  #ronda-fogonera .ronda-how-intro { font-size: 1.16rem; }
+  #ronda-fogonera .ronda-step-txt { font-size: 1.14rem; }
+  #ronda-fogonera .ronda-step-num { width: 2.25rem; height: 2.25rem; font-size: 1.1rem; }
+}
+
+/* Mapa: provincias reales en cuero; las que tienen fogoneros se encienden, con una brasa en cada ciudad y su nombre */
+#ronda-fogonera .mapa-card { max-width: 920px; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); }
+#ronda-fogonera .mapa-card .ronda-map-wrap { max-width: 300px; animation: none; }
+#ronda-fogonera .ronda-map-svg.mapa-nuevo { overflow: visible; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45)); }
+.mapa-nuevo .mapa-pais { fill: url(#mapaCuero); }
+.mapa-nuevo .mapa-prov { fill: transparent; stroke: none; transition: fill 0.6s ease; }
+.mapa-nuevo .mapa-prov.on { fill: rgba(255, 158, 82, 0.36); stroke: rgba(255, 206, 150, 0.55); stroke-width: 0.5; }
+.mapa-nuevo .mapa-bordes { fill: none; stroke: rgba(43, 26, 15, 0.42); stroke-width: 0.45; stroke-linejoin: round; pointer-events: none; }
+.mapa-nuevo .mapa-brillo { fill: url(#mapaBrillo); pointer-events: none; }
+.mapa-nuevo .mapa-costa { fill: none; stroke: rgba(222, 186, 122, 0.75); stroke-width: 0.8; stroke-linejoin: round; pointer-events: none; }
+.mapa-nuevo .mapa-arco { fill: none; stroke: rgba(243, 205, 140, 0.8); stroke-width: 0.8; stroke-dasharray: 1.6 2.2; stroke-linecap: round;
+  pointer-events: none; animation: mapaArco 1.4s linear infinite; }
+@keyframes mapaArco { to { stroke-dashoffset: -7.6; } }
+.mapa-nuevo .map-pin-group.mapa-fogon { animation: none; outline: none; }
+.mapa-nuevo .mapa-halo { fill: url(#mapaHalo); transform-box: fill-box; transform-origin: center; animation: fogonLate 2.8s ease-in-out infinite; pointer-events: none; }
+@keyframes fogonLate { 0%, 100% { opacity: 0.72; transform: scale(0.88); } 50% { opacity: 1; transform: scale(1.12); } }
+.mapa-nuevo .mapa-brasa { fill: url(#mapaBrasa); stroke: rgba(255, 236, 205, 0.9); stroke-width: 0.6; transform-box: fill-box; transform-origin: center;
+  transition: transform 0.3s var(--curva, ease), stroke-width 0.3s ease; pointer-events: none; }
+.mapa-nuevo .mapa-toque { fill: transparent; }
+.mapa-nuevo .mapa-fogon.activo .mapa-brasa, .mapa-nuevo .mapa-fogon:focus-visible .mapa-brasa { transform: scale(1.35); stroke: #FFF6E6; stroke-width: 0.9; }
+.mapa-nuevo .mapa-nombre { font-family: 'Playfair Display', serif; font-weight: 700; fill: #F6EBD7; letter-spacing: 0.02em; paint-order: stroke;
+  stroke: rgba(30, 18, 10, 0.85); stroke-width: 2.2px; stroke-linejoin: round; pointer-events: none; }
+.mapa-lista li { font-size: 1.2rem; transition: background-color 0.25s ease; border-radius: 10px; }
+.mapa-lista li.activo { background: rgba(242, 234, 216, 0.06); }
+.mapa-lista li.activo .mapa-punto { transform: scale(1.3); }
+.mapa-punto { transition: transform 0.25s ease; }
+#ronda-fogonera .mapa-card .ronda-map-note { font-size: 0.92rem; }
+#ronda-fogonera .mapa-card .ronda-map-afuera { font-size: 1rem; }
+@media (max-width: 860px) {
+  #ronda-fogonera .mapa-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "titulo" "mapa" "lista" "afuera" "nota";
+    max-width: 560px; padding: 2.2rem 1.8rem 1.8rem; }
+  #ronda-fogonera .mapa-card .ronda-map-title { text-align: center; }
+  #ronda-fogonera .mapa-card .ronda-map-wrap { max-width: 260px; margin: 0.4rem auto 1.6rem; }
+  #ronda-fogonera .mapa-card .ronda-map-afuera, #ronda-fogonera .mapa-card .ronda-map-note { text-align: center; }
+}
+@media (max-width: 720px) {
+  #ronda-fogonera .mapa-card { padding: 2rem 1.4rem 1.6rem; }
+  #ronda-fogonera .mapa-card .ronda-map-wrap { max-width: 240px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mapa-nuevo .mapa-arco, .mapa-nuevo .mapa-halo { animation: none; }
+}
+
+/* Carrito: la foto se levanta y vuela, el carrito la recibe con un rebote y aparece el aviso */
+.float-btns.cart-arriba { z-index: 950; }
+.cart-volador { position: fixed; z-index: 960; left: 0; top: 0; object-fit: cover; border-radius: 10%; pointer-events: none;
+  border: 2px solid rgba(242, 234, 216, 0.95); box-shadow: 0 14px 34px rgba(20, 12, 6, 0.38); will-change: transform; background: #D4C4A0; }
+.cart-onda { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--gold-light); pointer-events: none; }
+.cart-aviso { position: fixed; z-index: 970; top: calc(74px + env(safe-area-inset-top, 0px)); left: 12px; right: 12px; margin: 0 auto; max-width: 420px;
+  display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.65rem 0.65rem 0.75rem; border-radius: 18px;
+  color: var(--cream); background: rgba(36, 23, 14, 0.84); border: 1px solid rgba(212, 175, 112, 0.28);
+  -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
+  box-shadow: 0 18px 44px rgba(18, 10, 4, 0.32); opacity: 0; transform: translateY(-14px) scale(0.96); pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.45s var(--curva, cubic-bezier(0.32, 0.72, 0, 1)); touch-action: none; }
+.cart-aviso.show { opacity: 1; transform: none; pointer-events: auto; }
+.cart-aviso-ic { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(145deg, #D8834C, #9A4A22); box-shadow: 0 0 0 4px rgba(196, 98, 45, 0.16); }
+.cart-aviso-ic svg { width: 17px; height: 17px; fill: none; stroke: var(--cream); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.cart-aviso-txt { flex: 1; min-width: 0; display: grid; gap: 0.08rem; line-height: 1.25; }
+.cart-aviso-txt b { font-family: 'Playfair Display', serif; font-size: 0.98rem; font-weight: 700; }
+.cart-aviso-txt small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: 'Cormorant Garamond', serif; font-size: 0.95rem;
+  color: rgba(242, 234, 216, 0.72); }
+.cart-aviso-ver { flex: none; min-height: 44px; padding: 0 1rem; border: 0; border-radius: 999px; cursor: pointer;
+  font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700; color: var(--brown-dark);
+  background: linear-gradient(180deg, #E8CB92, #C9A462); -webkit-tap-highlight-color: transparent; transition: transform 0.2s ease; }
+.cart-aviso-ver:active { transform: scale(0.94); }
+html.ficha-abierta .cart-aviso-ver { display: none; }
+@media (min-width: 901px) {
+  .cart-aviso { top: 86px; left: auto; right: 24px; width: 360px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cart-aviso { transition: opacity 0.2s ease; transform: none; }
+}
+
+/* Ficha en la compu y la tablet: encima de la foto real, la misma foto con los costados agrandados con IA (aparece suave) */
+.ficha-slide img.ficha-ia { pointer-events: none; opacity: 0; transition: opacity 0.5s ease; }
+.ficha-slide img.ficha-ia.lista { opacity: 1; }
+.ficha-slide img.ficha-ia.ya { transition: none; }
+.ficha-slide img.ficha-ia[hidden] { display: none; }
+@media (max-width: 600px) { .ficha-slide img.ficha-ia { display: none; } }
+/* En compus anchas y bajitas (1366 × 768) la ficha se angosta un poco para que el recuadro de la foto no quede más ancho que alto */
+@media (min-width: 901px) {
+  #galleryModal .gallery-inner { width: min(1240px, calc(100% - 80px), calc((100vh - 80px) * 1.62)); }
+}
+@media (prefers-reduced-motion: reduce) { .ficha-slide img.ficha-ia { transition: none; } }
 </style>
 </head>
 <body>
@@ -2341,10 +2683,12 @@ html.ui-oculta .envio-tira.abajo.show { transform: translate(-50%, calc(100% + 3
   <ul class="nav-links">
     <li><a href="#productos">Productos</a></li>
     <li><a href="#nosotros">Nosotros</a></li>
-    <li><a href="#ronda-fogonera">Ronda Fogonera</a></li>
+    <li><a href="#ronda-fogonera" title="Ronda Fogonera">Comunidad</a></li>
     <li><a href="#contacto">Contacto</a></li>
+    <li><a href="https://wa.me/5491150998752?text=Hola%20Fog%C3%B3n!%20Quiero%20consultar%20por%20los%20productos%20y%20combos%20que%20vi%20en%20la%20web." target="_blank" rel="noopener" class="nav-wa-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a></li>
     <li><a href="https://www.instagram.com/fogonmates/" target="_blank" rel="noopener" class="nav-cta">Instagram</a></li>
   </ul>
+  <a href="https://wa.me/5491150998752?text=Hola%20Fog%C3%B3n!%20Quiero%20consultar%20por%20los%20productos%20y%20combos%20que%20vi%20en%20la%20web." target="_blank" rel="noopener" class="nav-wa" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
   <button class="nav-hamburger" id="hamburger" aria-label="Menú">
     <span></span><span></span><span></span>
   </button>
@@ -2354,8 +2698,9 @@ html.ui-oculta .envio-tira.abajo.show { transform: translate(-50%, calc(100% + 3
 <div class="nav-mobile-menu" id="mobile-menu">
   <a href="#productos" onclick="closeMobile()">Productos</a>
   <a href="#nosotros" onclick="closeMobile()">Nosotros</a>
-  <a href="#ronda-fogonera" onclick="closeMobile()">Ronda Fogonera</a>
+  <a href="#ronda-fogonera" onclick="closeMobile()" class="menu-comunidad"><span>Comunidad<small>Ronda Fogonera</small></span></a>
   <a href="#contacto" onclick="closeMobile()">Contacto</a>
+  <a href="https://wa.me/5491150998752?text=Hola%20Fog%C3%B3n!%20Quiero%20consultar%20por%20los%20productos%20y%20combos%20que%20vi%20en%20la%20web." target="_blank" rel="noopener" class="menu-wa" onclick="closeMobile()"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</span></a>
   <a href="https://www.instagram.com/fogonmates/" target="_blank" rel="noopener">Instagram</a>
 </div>
 
@@ -2976,20 +3321,15 @@ html.ui-oculta .envio-tira.abajo.show { transform: translate(-50%, calc(100% + 3
   </div>
 </section>
 
-<!-- QUOTE -->
-<section class="quote-section">
-  <p class="quote-text">"El mate no es solo una bebida. Es el tiempo que le regalás a alguien."</p>
-  <span class="ornament">◆ · ◆ · ◆</span>
-  <span class="quote-attr">— Fogón Mates</span>
-</section>
-
 <!-- RONDA FOGONERA -->
 <section id="ronda-fogonera" class="ronda-section">
+  <div class="chispas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="section-header" style="padding-top:0; position:relative; z-index:1;">
-    <p class="section-eyebrow">— Comunidad —</p>
-    <h2 class="section-title">Ronda Fogonera</h2>
+    <p class="section-eyebrow">◆ Comunidad</p>
+    <figure class="ronda-frase"><blockquote>“El mate no es solo una bebida. Es el tiempo que le regalás a alguien.”</blockquote><figcaption>Fogón Mates</figcaption></figure>
+    <h2 class="section-title">Ronda <em>Fogonera</em></h2>
     <div class="section-rule"></div>
-    <p class="section-subtitle">Los fogoneros que ya se sumaron con su mate 🧉🔥</p>
+    <p class="section-subtitle">Los fogoneros que ya se sumaron con su mate</p>
   </div>
 
   <div class="ronda-welcome" id="rondaWelcome">
@@ -3011,7 +3351,7 @@ html.ui-oculta .envio-tira.abajo.show { transform: translate(-50%, calc(100% + 3
     </div>
   </div>
 
-  <div class="ronda-counter">🔥 <span id="rondaCounterNum">8</span> fogoneros ya se sumaron a la ronda</div>
+  <div class="ronda-counter"><span id="rondaCounterNum">8</span> fogoneros ya se sumaron a la ronda</div>
 
   <div class="ronda-grid">
     <div class="ronda-card" onclick="openRondaLightbox(0)">
@@ -3091,96 +3431,96 @@ html.ui-oculta .envio-tira.abajo.show { transform: translate(-50%, calc(100% + 3
     </div>
   </div>
 
-  <p class="ronda-map-title">🗺️ Mapa de fogoneros</p>
+  <div class="mapa-card">
+  <p class="ronda-map-title">Mapa de fogoneros</p>
+  <ul class="mapa-lista" id="rondaMapLista" aria-label="Fogoneros por ciudad"></ul>
   <div class="ronda-map-wrap" id="rondaMapWrap">
-    <svg class="ronda-map-svg" viewBox="0 0 200 418" xmlns="http://www.w3.org/2000/svg">
+    <svg class="ronda-map-svg mapa-nuevo" viewBox="0 0 200 418" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Mapa de Argentina con las ciudades de los fogoneros">
       <defs>
-        <linearGradient id="mapGradient" x1="10%" y1="0%" x2="90%" y2="100%">
-          <stop offset="0%" stop-color="#C89A5E"/>
-          <stop offset="50%" stop-color="#8B6B4A"/>
-          <stop offset="100%" stop-color="#4A2F1F"/>
-        </linearGradient>
-        <radialGradient id="mapSheen" cx="30%" cy="15%" r="80%">
-          <stop offset="0%" stop-color="#F2D9A8" stop-opacity="0.5"/>
-          <stop offset="45%" stop-color="#F2D9A8" stop-opacity="0.1"/>
-          <stop offset="100%" stop-color="#F2D9A8" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="pinGlow" cx="50%" cy="35%" r="65%">
-          <stop offset="0%" stop-color="#F4A15C"/>
-          <stop offset="100%" stop-color="#C4622D"/>
-        </radialGradient>
-        <filter id="mapSoftGlow" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="3" result="blur"/>
-          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
+        <path id="mapaContorno" d="M149.3 161.9l7.6 4.3 2.7 2.8 1.1 2.4-2.1 3.4-0.2 3.2 1.2 2.2 2.9 2.6 1.7-0.5 0-0.5 0.7 1.1 0.2 6.1-3.7 6.2-4.1 5.1-0.7 3.5-7.4 4.5-14.3 4.2-10.1 1.7-6.2 0.4-4.9-0.9-1.3-1.6-2.1-0.1 0.1 1.2 0.9 0.7-0.8 1.8 1 1.8-0.7 0 2.9 1.4-0.3 0.5-1.3-1.2-0.9 0 2.2 1.7-0.6 4.5-0.4 0.4-1.4-0.5-0.5 4.6-1.3 1.4 0.8 1.8 1.4 1.1 0 1-0.8-0.4 0.2 0.8 1.4-0.5-1.5 3-3.8 2.1-3.5 1.3-6.5 0.1-2.7-1.4 0-0.6-1.1 0.2-4.5-2-2.6-0.3 1.6-0.3-0.5-0.9-1.4-0.2-0.5 0.3 0.8 0.5-1-0.1-1.1 0.9-0.4 1.6 0.2 2.5 1.5 4.2-0.4 1.7 0.3 1.6-0.7 1.8 0.7 1.8 1.4 1.2 3.5 0.6 0.3 0.4-1.3 1.8 1.8 0.2 2.7-0.1 0.7-0.7-0.1-1.3-2.6-0.4 5.5-1.9 1.6 2.7-0.2 5.4-1.1 0.9-3.6 0.7-1.4-1.3 0.6-1.6-2.3-1.6-2 0.2-2.9 1.5-0.5 1.7 3.3 1.6 2.1 0.6 1.1-0.3 0.2 0.4-6.2 3.1-0.9 0.7 0 1.2-2.8 3.3 0.5 3.6 0.9 0.9-0.5 0.5 0.2 0.7-0.9 0.8 0.9 2-1.1 1.1 0.5 0.7-0.9 0 0.1 0.7-1 0-1.7 1.1-0.8 1.7 0.1 0.7 1.8 0.8-1.6 1.6-1.4-0.7-0.9 0.5-2.6-0.7-0.8 0.8-2 0.4-0.3 0.5 0.5 0.5-1.1-0.4 0.6 0.9-3.9 0.6-3.8 4.3-0.3 2.1-0.9 0.4-1.2 2.1-0.4 2 1.9 4.9 2.8 1.7 3.3 3.6 5.6 1 2.1-0.2 2.3 1.6 0.1 3.7-1.1 2.8-1.8 0-2.3 1.4-1.1 0.1 4.7-1.1 1.3 2.1-1.6-0.1-0.4 1.3 0.5 0.8-1.8 0.1-2 1.7-0.2 1.1-3 1-2.1 1.9-2.4 1-0.8 1.7-3.4 2.4-0.7 1.4 0.2 0.6-1.2 1.1 0.2 0.6-1.1 0.7 1.3 0 0.5-1.6 0.3 1-1.2 5.5-1.5 2.6-2.7 1.4-1.6 0.1-3-4.4-0.9-0.3 0.8 0.4 0.8 2-4.2 0.9 4.3-0.4 0.7 1.3 1.4 0.8-5.1 2.2-1.9 2.8-0.7 2.2 0.1 2-2.6 2.1 2.3-1.2 2 7-1.5 0.6-2.5-0.6-2.3 0.8 3-0.4 1.4 0.5-0.4 0.6 2.2-0.8 2.8 4.7 3 3.7-0.5 0.9-0.5-1.1-7.1-1.9-2.6-0.1-4.5-1.5-19.3-0.4-0.2-1.5-3-1.9-0.3-1.1-1.2-0.6 1-0.9 0.9-2.8-1.4-1.7 1.2-1.2 0.1-2-0.8-1.3 0.4-1-1.9-0.6-1.5 0.8-1.1-0.5-3.5 1.8-1.1-2.4-0.4-3.4-2.4-2.2 0.7-1.3-0.9-0.9 1-1.8-1.2-2.9 0.4-1.2 0.8-0.7 0-1 3.5-0.4-0.8-0.7 1.6-2.6 2.3-0.8 1.8-1.7 0.1-4.1 2.7-1.4-0.4-3.2-2-1.9 1.9-3.8-0.1-1.8 1.8-0.5 1.3-1.5 0.1-1.1 1.4 0.3 0.1-0.9-1.3-1 0.9-0.8-0.6-0.6 0.2-1.6 2.6-1.5-0.8-5.4-1.4-1.1 1.4-0.5 1.5-1.7-0.5-1.1-0.9-0.4-0.3-2.4 0.4-1.2 2.4-0.6-0.1-1.1 1.1-0.5 0.7-1.2-2.6-3.5-4.7-0.9-0.1-1.5 5.7-0.5 1.9 0.7 0.6-0.6 0.2-1.7 0.9-0.7-0.9-1.5-6.2-0.6 0.5-0.7-0.5-2.6 1.9-2.1-1-1.3 0.1-0.6-0.6 0 1-1.1 0-1-1.5-0.8 0-0.9-0.8-0.2 0.5-1.5 1.3-0.1 0.2-1.5-2.5-0.8-1.2-1-0.2-5.4 1-1.2-0.8-2.5 0.9-1.7 0.6-0.3 0.5 0.7 1.8-1.1-1.8-5.3 0.7-1-0.5-2.4 0.5-5.2-1-2.6 1-1.3 0.5-2.5 0.7 0 0.5-1-1.5-1.4 0.1-1.4 1.3 0 0.6-2.3-0.6-0.9-0.3-2.8 0.2-0.4 0.9 0.6 0.9-0.2-0.3-0.8 1.2-2.6 0.1-4.9 5.1-2.7 0.3-1.5-1.3-1.7-0.3-4.3-1.8-5 0.7-2.3-0.8-2.1 1.1-2.3-1.1-1.6 0.7-0.3-0.6-1.3 0.5-1.8 0.8 0 0.1-2.5 1.1-0.2 0.2-0.8 1.9 0.2 0-1.8 1.3-1.5 1.2 0.1 0.7-1.3-0.4-2.1 0.6-1.1-1.1-4.9 0.4-0.2-1.4-1.2 1.8-1.1 1.1-4.5-0.4-0.6 2.4-4 0.1-1.5 1.4-0.1 0.8-0.6-0.8-5.6 0.5-0.6-0.2-2 0.9-1.9-0.3-1.4-0.8-0.6-1.1 0.7-0.8-1.3-0.1-1.8 1-2-1.5-1.6 0-3.1-1.5-2.5-0.7-2.7 1-0.1 0.4-1.2-2.1-1.3-1.2-3.5 0.5-4.6 0.7-1 0.4 0.8 0.8-1.3 0.7-0.1-0.7-1.2 1.2-5.1 0.7-0.9-0.3-1 1.4 0.4 0.9-0.4 0.9-2.4-1.4-1.1 0.7-3.2-1.2-6.1 1.2-1.9 1-0.6 0.5-5.1 0.8-1.3 0.2-2 1.5-2.5 0.8 0.1 1-2.5 1.1-0.5 1.7-6 0.8-0.8 1-3.1 1-0.4 1.3 0.7 0.7-1 1.8-0.4 0.2-1.8-2.8-5.3 0.2-1.9 1.6-1.9-1.9-8.1 0.9-3.5 1.4-0.8-2-3.8 0.7-2.4 0.5 0.2 0.5-1.5 0.7 0 0.8-1.4 8.5-4.3 3.3-12.4-1.7-2.2 1.6-2.2-0.1-1.4 2.4-1.2 0.5-2.4 4.1-1.8 0.8-3.5 2.8 1.9 1.5 1.9 7.2-0.1 4.1 1.3 2.6 8.1 0.7-4 3-6.5 1.2 0 0.7 0.5 1-0.6 8 0.1 0.2 1.5 1.5 1.4 0 0.7 3.7 2.9-0.1 0.7 2.9 5.3 2.6 2.9 1.6 0.8 0.1 0.8 3.7 2.3 1.1 2.5 3.7 1.1 2.8 1.5 2.8-0.2 5.5 4.2 1.2 1.6 5.1 3.6 3.4 1 1.1 1.5 1.1-0.6 2.3 1.6 1.1 0.2 2.9 4.1 0 1.4-2 1.9 0.3 0.3-0.7 0.7 0.1 0.6-1 1.7 0.4 0.4-2.2 1.6-0.2 0.8-0.3-0.3 0.4 0.7-0.6 0.4-0.4 1.8 0.3 2.8-0.5 0-0.2 1.4-0.8 0.5 0.2 0.8-1.5 0.8-0.3 1.4-0.4-0.2-0.2 1-0.8 0.4 0.5 2 5.5-0.7 4.9 1.8 1.7 0 1.4 0.9 2.8-0.8 1.2 1.1 2.2-0.6 1.4 1.5 1-1.2 0.2-1.1 1.5-1.1 2.2 0.4 1.3 1.3 1.6-1.4-0.1-1.9 1.3-0.9 0.5-1.4 1.3-0.6 1.3 0.3 0.1-1.1 1.5-0.9 0.5-1.4 1.2-0.4 1.5-5.4-0.2-2.6 0.5-0.4 0.2-1.6-0.5-1.5 0.5-0.5-0.1-0.9 1 0.5 0.5 0.9 0.5-1.3 1.9 0-0.2-0.6 0.9-0.5 0.1 1.2 0.3-0.5 0.8 0.3 0.3 0.9 0.6-0.1 0.7 3.9 1.6 3.6-1.1 5.5 0.6 2.3-1.1 3-0.5-0.4-0.3 0.6-0.5-0.2-1.2 1.6-0.9-0.5-1 2.2-0.6-0.4-0.2 0.8-0.7-0.6-0.1 0.6-0.9 0.3-0.4-0.4-1 1.2-0.8 0.1-0.3-0.4-0.9 1.2-0.1 1.3-0.7 0.6-0.9 0 0.5 0.8-2.8 0.8-1.2 2-0.6 0-0.6 0.8-0.4-0.3-1.6 1.3 1 0.9-0.2 1.2-1.4-0.7-0.6 0.4 0 1-1.1 0.5-0.2 1.3-2.4 2.1-1.4 3.5-1.8 1.1-0.7 2-3.8 5.1-1.9 0.8-0.4 2-1.7 2-1.2 0.5-0.2 1.7-2.2 2.3 0.8 4.3-1.1 0.9 0.5 1.4-0.4 2.2-1.7 2.8 0.9 0.9 0 1.1-0.7 2-1.4 1.1 0.6 1.4-0.5 1.7 0.9 1.5-1.2 3.1 0.7 6.3-0.5 0.4-2.2 0.2 0.2 2.3-1.2 2.4-0.1 2.6 1 3.7 0.5 0.4 0.1 1.7-0.6 0.9-1.2 0.3 1.1 1-0.6 0.8 0.4 1.1 1.5 1.6zM50.1 406.7l0.1-1.1 0.4 0.5 0.3 0.5-0.8 0.1zM91.5 404.6l1.4 0.4 0.9-0.4 0.3 0.4 2.3-0.4-1.3 1.2-0.2-0.7-2.6 1-0.1-0.8-4.1 1.5 0.2-0.4-0.8-0.4 0.7-0.8 1.5 0.2-0.2-0.8 1.3 0.3 0.3 0.5 0.4-0.8zM53.8 383.6l0.3 1.7-0.5-1.3-0.6 0-1.6 1.3-0.3 1.4 0.9 0.8 3.3 0.5 1.2 3.1 2.6 2.5 1.5 0.4-0.1 0.8 4.1 2.6 3.6 1.6 2.7 2.6 6 2.2 6.7-0.1-1.8 3.4-1.1-0.4-2 1-0.4-0.8-2.4 0-0.3 0.8-5.2 1-2.6-1.4-2.2-0.4-8.6-0.5-3.6-0.9-0.2 0.6-2.3 0-0.7-0.7 0.1-25.9 3.5 4.1zM113.6 232.4l-0.7 1-1.1-0.9 0.5-1.4 0.8 0 0.5 1.3zM113.8 230.5l-1.1-1.8 0.1-0.6 1 0.6 0 1.8zM114.7 216.3l0.6 0.9-0.6 0-1.2-0.7-0.5-1 1.7 0.8zM113.9 214.6l0.1 0.6-0.9-0.5 0.8-0.1zM149.6 156.6l0 0.5-0.5-0.5 0-1 0.5 1z"/>
+        <path id="mapaMalvinas" d="M144.2 362.9l1.5 0.7 2.6 0 0.4 0.6-0.2 0.5-1.1 0.1 0.1 0.7 2.2 1.1 0.2-1.9 3.2-0.2 1.1 1.4-1.5 0.8 1.6 0.6-0.4 0.9-3 0.7-0.6 0.7-4.5 1.4 0.3 1.9-5.2-1 1.2 1.9-2.6 0.3-0.5 1.4-1.4-0.9-1.1-1.2 0-0.7 1.1-1.3-0.3-0.6 2.9-2.2 2-0.7-0.4-2.3 2-1.6-0.2-1.1 0.6 0zM130.4 365.2l1.4 0.3 2.1-1.2 1.3 0.7 3.1-0.4 0.7-0.6 1.2 0.8-6.3 6.6-3.1 0.2-1 1.8-1.5 0.7-1.8-0.1-2.6-1.6 1.9-1.3 1.7 0 3.4-2.1-0.4-0.7-2.2 0.5-0.8-0.5 3.3-0.9-2.5-1.9-0.6-1.5 2.7 1.2zM123.4 369.2l1.3 0.1-0.6 1.8-0.9-0.1-1-1.2 1.2-0.6zM136.2 374.6l-0.8 0.1-0.2-1.1 1 0.3 0 0.7z"/>
+        <linearGradient id="mapaCuero" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="180" y2="418"><stop offset="0" stop-color="#C99B5F"/><stop offset=".5" stop-color="#8E6B48"/><stop offset="1" stop-color="#4C301F"/></linearGradient>
+        <radialGradient id="mapaBrillo" cx="30%" cy="15%" r="80%"><stop offset="0" stop-color="#F2D9A8" stop-opacity=".45"/><stop offset=".45" stop-color="#F2D9A8" stop-opacity=".08"/><stop offset="1" stop-color="#F2D9A8" stop-opacity="0"/></radialGradient>
+        <radialGradient id="mapaHalo"><stop offset="0" stop-color="#FFB26B" stop-opacity=".8"/><stop offset=".45" stop-color="#E8803F" stop-opacity=".3"/><stop offset="1" stop-color="#E8803F" stop-opacity="0"/></radialGradient>
+        <radialGradient id="mapaBrasa" cx="40%" cy="35%"><stop offset="0" stop-color="#FFF3DC"/><stop offset=".55" stop-color="#FFC27F"/><stop offset="1" stop-color="#E26E2E"/></radialGradient>
+        <filter id="mapaGlow" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
-
-      <!-- Territorio continental (contorno real, simplificado) -->
-      <path id="argShape" class="map-country" filter="url(#mapSoftGlow)" d="M86.29,8.96 L91.88,17.73 L95.58,7.96 L106.42,8.46 L107.95,11.06 L125.42,30.88 L133.19,32.73 L144.8,41.7 L154.58,46.45 L155.94,51.81 L146.59,70.27 L156.17,73.58 L166.84,75.43 L174.36,73.48 L182.97,64.17 L184.53,53.45 L189.23,51.13 L194.0,58.14 L193.81,67.84 L185.81,74.53 L179.43,79.48 L168.7,91.27 L156.03,107.83 L153.65,117.55 L151.11,130.04 L151.2,142.14 L149.14,144.84 L148.41,152.69 L147.76,159.03 L159.82,169.44 L158.52,177.81 L164.46,183.1 L163.98,189.04 L154.85,204.61 L140.76,211.12 L121.7,213.65 L111.27,212.43 L113.26,219.67 L111.32,228.77 L113.07,234.89 L107.37,239.16 L97.64,240.84 L88.5,236.42 L84.83,239.6 L86.16,251.67 L92.57,255.32 L97.78,251.49 L100.61,257.8 L91.86,261.57 L84.23,269.13 L82.83,281.34 L80.59,287.85 L71.61,287.88 L64.16,294.1 L61.44,303.21 L70.78,312.11 L79.87,314.56 L76.6,325.46 L65.38,332.31 L59.2,346.55 L50.53,351.34 L46.64,357.03 L49.7,369.64 L56.03,376.68 L52.02,376.06 L43.22,374.16 L20.26,372.53 L16.32,365.45 L16.5,356.36 L10.18,357.14 L6.83,352.73 L6.0,339.85 L13.29,334.51 L16.3,326.81 L15.2,320.66 L20.23,310.29 L23.7,294.21 L22.69,287.08 L26.83,284.78 L25.82,280.2 L21.41,277.77 L24.54,272.67 L20.25,268.07 L18.03,254.06 L21.85,251.59 L20.25,236.78 L22.48,224.34 L25.02,213.5 L30.71,209.09 L27.82,197.24 L27.79,186.08 L34.98,178.15 L34.76,168.0 L40.19,156.14 L40.21,144.97 L37.74,142.75 L33.37,121.79 L39.22,109.29 L38.32,97.53 L41.72,86.49 L47.94,75.1 L54.64,67.55 L51.8,62.78 L53.79,58.87 L53.48,38.63 L63.83,32.64 L67.09,20.02 L65.94,16.98 L73.86,6.0 L86.29,8.96 Z"/>
-      <!-- Tierra del Fuego -->
-      <path class="map-country map-country-tdf" filter="url(#mapSoftGlow)" d="M81.21,411.29 L72.18,411.9 L67.33,407.61 L61.61,407.28 L51.44,407.28 L51.43,380.15 L55.08,385.79 L59.83,394.89 L72.18,402.18 L85.48,405.22 L81.21,411.29 Z"/>
-      <!-- brillo superior -->
-      <use href="#argShape" fill="url(#mapSheen)" stroke="none" class="map-sheen"/>
-
-      <!-- línea que conecta las ciudades -->
-      <line class="map-route" x1="148.7" y1="161.2" x2="141.7" y2="194.1"/>
-
-      <!-- pin Buenos Aires -->
-      <g class="map-pin-group" tabindex="0" onmouseenter="showMapTooltip(event,'Buenos Aires',46)" onmouseleave="hideMapTooltip()" onclick="showMapTooltip(event,'Buenos Aires',46)" style="animation-delay:0.1s;">
-        <ellipse class="map-pin-shadow" cx="148.7" cy="163" rx="9" ry="3.2"/>
-        <circle class="map-pin-pulse" cx="148.7" cy="161.2" r="6"/>
-        <path class="map-pin-marker" d="M148.7,148 C143,148 139,152.4 139,158.3 C139,165.4 148.7,175 148.7,175 C148.7,175 158.4,165.4 158.4,158.3 C158.4,152.4 154.4,148 148.7,148 Z"/>
-        <circle class="map-pin-center" cx="148.7" cy="158" r="3.4"/>
+      <g filter="url(#mapaGlow)"><use href="#mapaContorno" class="mapa-pais"/><use href="#mapaMalvinas" class="mapa-pais"/></g>
+      <g class="mapa-provs">
+      <path class="mapa-prov" data-prov="SC" d="M60.4 299.1l-0.4 2 1.9 4.9 2.8 1.7 3.3 3.6 5.6 1 2.1-0.2 2.3 1.6 0.1 3.7-1.1 2.8-1.8 0-2.3 1.4-1.1 0.1 4.7-1.1 1.3 2.1-1.6-0.1-0.4 1.3 0.5 0.8-1.8 0.1-2 1.7-0.2 1.1-3 1-2.1 1.9-2.4 1-0.8 1.7-3.4 2.4-0.7 1.4 0.2 0.6-1.2 1.1 0.2 0.6-1.1 0.7 1.3 0 0.5-1.6 0.3 1-1.2 5.5-1.5 2.6-2.7 1.4-1.6 0.1-3-4.4-0.9-0.3 0.8 0.4 0.8 2-4.2 0.9 4.3-0.4 0.7 1.3 1.4 0.8-5.1 2.2-1.9 2.8-0.7 2.2 0.1 2-2.6 2.1 2.3-1.2 2.1 6.8-1.6 0.8-2.5-0.6-2.3 0.8 3-0.4 1.4 0.5-0.4 0.6 2.2-0.8 2.8 4.7 3 3.7-0.6 1-0.4-1.2-7.1-1.9-2.6-0.1-4.5-1.5-19.3-0.4-0.2-1.5-3-1.9-0.3-1.1-1.2-0.6 1-0.9 0.9-2.8-1.4-1.7 1.2-1.2 0.1-2-0.8-1.3 0.4-1-1.9-0.6-1.5 0.8-0.9-0.6-2.9 1.7-1.2-0.1-1.1-5.5-2.4-2.2 0.7-1.3-0.9-0.9 1-1.8-1.2-3.1 1.2-2.7 3.5-0.4-0.8-0.7 1.6-2.6 2.3-0.8 1.8-1.7 0.1-4.1 2.6-1.2-0.3-3.4-2-1.9 1.9-3.8-0.1-1.8 1.8-0.5 1.3-1.5 0.1-1.1 1.1 0.5 0.5-0.5-0.3-0.9-1.1-0.7 0.9-0.8-0.6-0.6 0.2-1.6 2.6-1.5 0-1.8-0.8-3.6-1.3-1.3 1.3-0.3 1.1-1.4 39.1 0z"/>
+      <path class="mapa-prov" data-prov="TF" d="M50.1 406.7l0.1-1.1 0.4 0.5 0.3 0.5-0.8 0.1zM91.5 404.6l1.4 0.4 0.9-0.4 0.3 0.4 2.3-0.4-1.3 1.2-0.2-0.7-2.6 1-0.1-0.8-4.1 1.5 0.2-0.4-0.8-0.4 0.7-0.8 1.5 0.2-0.2-0.8 1.3 0.3 0.3 0.5 0.4-0.8zM53.8 383.6l0.3 1.7-0.5-1.3-0.6 0-1.6 1.3-0.3 1.4 0.9 0.8 3.3 0.5 1.2 3.1 2.6 2.5 1.5 0.4-0.1 0.8 4.1 2.6 3.6 1.6 2.7 2.6 6 2.2 6.7-0.1-1.8 3.4-1.1-0.4-2 1-0.4-0.8-2.4 0-0.3 0.8-5.2 1-2.6-1.4-2.2-0.4-8.6-0.5-3.6-0.9-0.2 0.6-2.3 0-0.7-0.7 0.1-25.9 3.5 4.1z"/>
+      <path class="mapa-prov" data-prov="SJ" d="M68.5 128.3l-6.1-0.3-0.2 4.9-1-0.6-3.2 0.3-2.2-2.1-3.2 1.1-2.9 2.2-1.9 0-0.3-3.2-1 0.1-1.5-1.5-1 1.2-1.6 0-1.4 0.7-0.7 1.8-3 0.5-3.1-0.2-0.8-3 1 0.1 0.4-1.2-2.2-1.5-1.1-3.1 0.2-3.2 0.8-2.5 0.6 0.7 0.8-1.3 0.7-0.1-0.7-1.2 1.2-5.1 0.7-0.9-0.3-1 1.4 0.4 1.2-1 0.6-1.8-1.4-1.1 0.7-3.2-1.2-6.1 1.2-1.9 1-0.6 0.5-5.1 0.8-1.3 0.2-2 3 1 1.7 1.6 0.6 1.9 1.8 2.9-0.9 1.6 0.6 2.1-0.8 3.5 3.1-0.1 3.5 1.1 6.7 6.7 0.8 1.7 3.5 4 1.1 2.2-0.2 5.5 0.5 2.1 1.8 1.3 0.2 1.4 1 1.6z"/>
+      <path class="mapa-prov" data-prov="CH" d="M84.6 250.9l1.9 2.2 3.6 0.7-1.1 2.1 1.5 0.2 3.2-0.2 0.5-0.6-0.1-1.3-2.6-0.4 5.5-1.9 1.6 2.7 0.2 3.5-0.9 2.6-4.2 0.9-1.4-1.3 0.6-1.6-1.9-1.5-2.1 0-3.2 1.6-0.5 1.7 3.3 1.6 2.1 0.6 1.1-0.3 0.2 0.4-6.2 3.1-0.9 0.7 0 1.2-2.8 3.3 0.5 3.6 0.9 0.9-0.5 0.5 0.2 0.7-0.9 0.8 0.9 2-1.1 1.1 0.5 0.7-0.9 0 0.1 0.7-1 0-2.1 1.7-0.3 1.8 1.8 0.8-1.6 1.6-1.4-0.7-0.9 0.5-2.6-0.7-0.8 0.8-2 0.4-0.3 0.5 0.5 0.5-1.1-0.4 0.6 0.9-3.9 0.6-3.8 4.3-0.3 2.1-0.9 0.4-1.2 2.1-39.1 0 0.2-0.8-1.2-1-0.4-1.3 0.3-2 2.6-0.9-0.1-1.1 1.1-0.5 0.7-1.2-2.6-3.5-4.7-0.9-0.1-1.5 5.7-0.5 1.9 0.7 1.7-3.3-0.9-1.2-6.2-0.6 0.5-0.7-0.5-2.6 1.9-2.1-1-1.3 0.1-0.6-0.6 0 1-1.1 0-1-1.5-0.8 0-0.9-0.8-0.2 0.5-1.5 1.3-0.1 0.2-1.5-3-1-0.9-1.3 0.1-5.3 1-1-0.9-2.3 1.2-2 0.8 0.7 1.7-0.9-0.2-1.3 64.4 0.2z"/>
+      <path class="mapa-prov" data-prov="MZ" d="M62.2 132.9l1.9 6.1-0.3 1.8 0.7 6.2 2 4.8 1.9 2.9-0.1 1.5-0.6 0.5 0 1.9 0.8 2.8 1.8 3.7 0.4 5.1-1.1 7.9-16 0.3 0.4 18.6-1.7-0.3-0.8-1.1-2.4-0.8-2.2-0.2-1.2-2-1.8-0.5-2.7 0.2-1.2-0.7-1.1-1.4 0.3-1.6-2.7-3.1-1-0.5-0.8-2.4-1.1-0.2 0.1-1.9-0.7-0.8 0.5-1-0.3-1.7 0.5-1.1-1.1-5.1 0.4-0.4-1.4-1.2 1.8-1.1 1.1-4.5-0.4-0.6 2.4-4 0.1-1.5 2.1-0.6-0.7-5.7 0.5-0.6-0.2-2 0.9-1.9-0.5-1.7-1-0.2-0.7 0.6-0.8-1.3-0.1-1.8 1-2-1.5-1.6-0.2-1.8 0.4-0.3-1.1-3.1 5.6-0.6 0.7-1.8 1.4-0.7 1.6 0 1-1.2 1.5 1.5 1-0.1 0.3 3.2 1.9 0 2.9-2.2 3.2-1.1 2.2 2.1 3.2-0.3 1 0.6z"/>
+      <path class="mapa-prov" data-prov="NQ" d="M54 197l-0.1 13.3 2.4 3.9-2.4 0.2-0.6-0.4-2.7 2-3.5 4.4-2.7 1.1-2.6 2.9-1.6 0-2.5 1.5-1.6 6.1-0.7 0.2-0.5 1-2 0.2-0.9-0.6-1.4 0.9-2.8 0.6-1.5 1.7 1 1.5-1.2 1.8-1.4 0.5-5.5-1-0.8-3.5 1-1.3 0.5-2.5 0.7 0.1 0.4-0.9 0-0.6-0.6 0-0.8-1 0.1-1.4 1.3 0 0.6-2.3-0.6-0.9-0.3-2.8 0.2-0.4 0.9 0.6 0.9-0.2-0.3-0.8 1.2-2.6 0-2.7 0.1-2.2 1.6-1.3 2.8-0.7 1-2-1.3-1.9-0.3-4.3-1.7-4.4 0.6-2.9-0.8-2.1 1.1-2.3-1.1-1.6 0.7-0.3-0.6-1.2 0.5-1.9 0.8 0 0.1-2.5 1.1-0.2 0.2-0.8 1.9 0.2 0-1.8 1.3-1.5 1 0.2 0.4-0.4 0.6 0.5 0.2 2.4 0.9 0 0.8 2.4 1 0.5 2.7 3.1-0.3 1.6 1.1 1.4 1.2 0.7 2.7-0.2 1.8 0.5 1.2 2 2.2 0.2 2.4 0.8 0.8 1.1 1.7 0.3z"/>
+      <path class="mapa-prov" data-prov="BA" d="M113.6 232.4l-0.7 1-1.1-0.9 0.5-1.4 0.8 0 0.5 1.3zM113.8 230.5l-1.1-1.8 0.1-0.6 1 0.6 0 1.8zM114.7 216.3l0.6 0.9-0.6 0-1.2-0.7-0.5-1 1.7 0.8zM113.9 214.6l0.1 0.6-0.9-0.5 0.8-0.1zM149.6 156.6l0 0.5-0.5-0.5 0-1 0.5 1zM148.1 154l0.5 0.3 0.1 1.9-0.6 0.9-1.2 0.3 1.1 1-0.6 0.8 0.4 1.1-0.6 0.5-0.1 1.8 1 0.7 1.2-1.4 4.3 2.1 3.3 2.2 2.7 2.8 1.1 2.4-2.1 3.4-0.2 3.2 1.2 2.2 2.9 2.6 1.9-0.8 0.7 3.4-0.1 4-3.6 5.8-4.1 5.1-0.7 3.5-5.7 3.8-8.8 3.1-17.3 3.5-6.2 0.4-3.1-0.4-2.2-0.7-0.9-1.4-1.9-0.2-0.1 1.3 0.9 0.7-0.8 1.8 1 1.8-0.7 0 2.9 1.4-0.3 0.5-1.1-0.9-1.1-0.3 0.1 0.3 2.2 1.7-0.7 4.4-1.8-0.3-0.5 4.6-1.3 1.4 0.8 1.8 1.4 1.1 0 1-0.8-0.4 0.2 0.8 1.4-0.5-1.2 2.7-4.5 2.4-3.1-3.5-2.8-0.6 0.2-76.2 0.3-0.4 15.6 0 7.2-8.5 0.5-1.3 2.4 0.1 1.1 0.8 0.7-0.3 1.9-3.7-0.2-0.6 6.3 5 1.2-0.2 1.2 1 1.2-0.2 0.2 0.8 2 0.5 3.8 2.6 1.9-0.5z"/>
+      <path class="mapa-prov" data-prov="LP" d="M100.7 166.1l-0.1 52.3-1.2-0.3-4.8-3.7-4.4-1.7-4.8-0.6-3.8 0.4-1.9-0.8-1.2 0.5-2.6-0.9-4.1-0.1-1.6-0.4-0.6-1.4-1-0.6-3.3-1.4-1.1-2.4-3.9 0.3-1.4-2.1-1.1-0.2-0.2-0.6 0.2-1.2 1.2-1.1-0.2-1.8-1-0.8-3.8-0.5-0.4-18.6 30.6-0.2 0.1-12.1 16.4 0z"/>
+      <path class="mapa-prov" data-prov="RN" d="M100.6 218.4l0 16.7 2.8 0.6 2.3 2.2 0.6 1.3-2.9 1.3-6.5 0.1-2.7-1.4 0-0.6-1.1 0.2-4.5-2-2.6-0.3 1.5-0.2-0.2-0.8-2-0.2 0.7 0.6-1-0.1-1 0.8-0.5 1.7 0.6 4.3 1.1 2.4-0.6 5.9-64.4-0.2-1.5-4.2 0.7-1-0.5-2.4 0.3-4.3 6.3 0.8 1.7-1.8-0.9-1.8 1.5-1.7 2.8-0.6 1.2-0.9 1.1 0.6 1.1-0.2 0.9 0 1.3-1.3 1.5-6 2.5-1.5 1.6 0 2.6-2.9 2.7-1.1 3.5-4.4 2.7-2 0.6 0.4 2.4-0.2-2.4-3.9 0.1-13.3 3.8 0.5 1 0.8 0.2 1.8-1.2 1.1-0.2 1.2 0.2 0.6 1.1 0.2 1.4 2.1 3.9-0.3 1.1 2.4 4 1.7 0.9 1.7 5.7 0.5 2.6 0.9 1.2-0.5 1.9 0.8 3.8-0.4 4.8 0.6 4.4 1.7 4.8 3.7 1.2 0.3z"/>
+      <path class="mapa-prov" data-prov="SL" d="M68.5 128.3l3.4 0.6 3.1-0.7 4 0.3 3.7 2.6 0.6 2.5 2.6-0.2 0.5 3-1.6 6.8-0.9 1.1 0.4 33.8-14.7 0 1.1-9.1-0.6-4.8-1.6-2.8-0.8-2.8 0-1.9 0.6-0.5 0.1-1.5-3.8-7.4-0.8-6.5 0.3-1.8-1.9-5.6 0.2-5.4 6.1 0.3z"/>
+      <path class="mapa-prov" data-prov="CB" d="M113.1 107.4l-0.4 3.7 2.6 3.3-2.5 10.6-1.1 1.4 0.5 2.8-0.4 2.2 3 3.9 0.2 2.4 1.5 1.9-0.3 2.2-1.5 1.4-9 15.4-4.6-0.1-0.3 0.4-0.1 7.2-16.4 0-0.4-21.8 0.9-1.1 0.7-3.7 0.9-3-0.5-3.1-2.6 0.3-1.1-3.2-2.7-1.8-1.6-0.4-0.1-9.5 3.5-11.6 2.5-0.9 2-2.4-0.2-3.5 6.7-1.8 2 0.6 0 0.7 2.2 1.4 3.4 0 0.8 1.5 10.5 0.1 1.9 4.5z"/>
+      <path class="mapa-prov" data-prov="CT" d="M75 60.2l-1 3.3 2.8 2.1 0 2.4-3.1 5.1 2 0.9 0.6 3.3 0.8 1.6 1.3 0.2 1.3 2.9 2.1-2.3 1.2 0.7 0.5-0.2 1 6.3-1.1 2.6 0.9 1 0.5 6.9 1.5 3.2-0.8 0.6 0.3 3.1-1.1 1.4-1.4 1.3-2 0.6-3.2-7.7-0.6-3-3.1-3.4-2.3-1.3 0.2-1.5-1.2-1.3-0.4-1.8-0.8-1-3.7-1.6-2 1.1-5-0.2-1.2 0.4-1-3-1 0.1-0.5 0.2-3.4-1.8-0.1-3.2-3.8 0.6-2.7-0.2 3-7.9 0.9-0.2 1.3 0.7 0.7-1 1.8-0.5 0.2-1.7-2.8-5.3 0.2-1.9 1.6-1.9-1.9-8.1 1.1-3.8 6.6 1.5 12-0.2 0.8 2.5-0.2 1.6-0.8 0.7-1.6 0.1-0.6 0.7 0 1.5 3.7 6.3 0.5 0 1.5-2.6 1.5 1.1z"/>
+      <path class="mapa-prov" data-prov="JY" d="M83.3 9.9l-1.5 6 0.8 0.4 0.4 4 2 0.9-0.2 2.8 0.8 0.6 0.8 2.3 2-0.6 2.1 2 0.7-1.3 1.7 0.1 0.3 8.2-1.3 2.5-2 1-1 1.5-2.1-1.9-1 1.8-2.2-1.8-1.1 0.6-2.8-1-1.8-2.9 0-1.2-0.8-0.5-1.5-1.2 0-4.9-3.3-2-0.6 1.8 0.6 2.5-0.1 3.9-1.2 2.1-1.9-0.3-3.9-4.4-1.4-0.8-0.2-0.5 2.2-8.7-1.7-2.2 1.6-2.2-0.1-1.4 2.4-1.2 0.5-2.4 4.1-1.8 0.8-3.5 2.8 1.9 1.5 1.9 5.6-0.1z"/>
+      <path class="mapa-prov" data-prov="LR" d="M81.3 107.2l-3.5 11.6 0.1 9.5-2.9-0.1-3.1 0.7-3.4-0.6-1-1.6-0.2-1.4-1.8-1.3-0.5-2.1 0.2-5.5-1.1-2.2-3.5-4-0.8-1.7-6.7-6.7-3.5-1.1-3.1 0.1 0.8-3.5-0.6-2.1 0.9-1.5-0.8-1.5-1.9-3.7-2.7-2-1.7-0.3 1.5-2.5 0.8 0.1 1-2.5 1.1-0.5 0.6-2.2 2.7 0.2 3.9-0.6 0 3.2 3.4 1.8 1.5-0.4 1 3.1 1.2-0.4 5 0.2 2-1.1 3.7 1.6 0.8 1 0.4 1.8 1.2 1.3-0.2 1.5 2.3 1.3 3.1 3.4 0.6 3 3.2 7.7z"/>
+      <path class="mapa-prov" data-prov="SA" d="M110.7 14.5l0 23.3-10.2 15.2-5-0.1-2.6-0.8-2.8 7.7-3-0.1-1.4 0.8-3.1-1.4-0.5-1-1 0.5-2.3-0.5-0.6 2.7-3.2-0.6-1.5-1.1-1.8 2.7-4-6.9 0.7-1.7 1.6-0.1 0.8-0.7 0.2-1.6-0.8-2.4-12 0.1-6.6-1.5 1.2-0.5-2-3.8 0.8-2.5 0.4 0.3 0.5-1.5 0.7 0 0.8-1.4 8.5-4.3 1-3.6 5.6 5.6 1.9 0.3 1.2-2.1 0.1-3.9-0.6-2.5 0.6-1.8 3.3 2-0.1 4.7 0.4 0.9 0.6-0.2 1.4 1.2 0 1.2 1.8 2.9 2.8 1 1.1-0.6 2.2 1.8 1-1.8 2.1 1.9 1-1.5 2-1 1.1-1.9-0.1-8.8-1.7-0.1-0.7 1.3-2.1-2-2 0.6-0.8-2.3-0.8-0.6 0.2-2.8-2-0.9-0.4-4-0.8-0.4 1.5-6 1.6 0 4.2 1.4 2.5 8 0.7-4 3.3-6.6 1.6 0.6 1-0.6 8 0.1 0.2 1.5 1.5 1.4 0 0.7 2.8 2.1z"/>
+      <path class="mapa-prov" data-prov="SE" d="M100.5 53l15.8 0.1 0.3 0.9 0.1 27.4-3.6 26-1.9-4.5-10.5-0.1-0.8-1.5-3.4 0-2.2-1.4 0-0.7-2-0.6-6 1.6-1.5-3.2-0.5-6.9-0.9-1 1.1-2.6-0.7-6.4 0.6 0 0.8-1.4-0.7-2.2 0.9-1.1-0.9-0.4 1.8-2 2-6.1 0.5-0.2 0.4-1.4 0.7 0 0.3-5.9 2.5-7.1 2.8 0.6 5 0.1z"/>
+      <path class="mapa-prov" data-prov="TM" d="M90.1 59.8l-0.2 5.5-0.7 0-0.4 1.4-0.5 0.2-2 6.1-1.8 2 0.9 0.6-0.9 0.9 0.7 2.2-0.7 1.2-1.5 0.5-1.2-0.7-2.1 2.3-1.3-2.9-1.3-0.2-1-2.4-0.4-2.5-2-0.9 3.1-5.1 0-2.4-2.8-2.1 1-3.3 3.2 0.6 0.6-2.7 2.1 0.5 1.2-0.5 0.5 1 3.1 1.4 1.4-0.8 3 0.1z"/>
+      <path class="mapa-prov" data-prov="CC" d="M149 67.9l-1.2 0.6-0.3 1.4-0.4-0.2-0.2 1-0.8 0.4 0.5 2-2.8 1.9 0.7 2.9-0.5 3.4-27.3 0.1-0.4-28.3-15.8-0.1 10.2-15.2 0-3.4 5.4 2.7 3.2 3.4 2.2 0.5 1.3 2.8 5.6 3.8 1.4 2.5 1.1 0.9 0.5 2.1 1.4 0.4 3.5 3.8 0.1 1.4 2.3 0.7 0.7 1.9 1.9-0.6 1.9 1.3 5.8 5.9z"/>
+      <path class="mapa-prov" data-prov="FM" d="M149 67.9l-5.8-5.9-1.9-1.3-1.9 0.6-0.7-1.9-2.3-0.7-0.1-1.4-3.5-3.8-1.4-0.4-0.5-2.1-2.5-3.4-5.5-3.8-1.4-2.8-2.2-0.5-3.2-3.4-5.4-2.7 0-19.9 0.5 0.4 3.2 6.4 2.6 2.9 1.6 0.8 0.1 0.8 3.7 2.3 1.1 2.5 3.7 1.1 2.8 1.5 2.8-0.2 5.5 4.2 1.2 1.6 5.1 3.6 3.4 1 1.1 1.5 1.1-0.6 2.3 1.6 1.1 0.2 1.1 1.1 1.9 3.2-0.1 1.2-2 1.9 0.3 0.3-0.7 0.7 0.1 0.6-1 1.7 0.4 0.4-2.2 1.6-0.2 0.8-0.3-0.3 0.4 0.7-0.6 0.4-0.4 1.8 0.3 2.8-0.5 0-0.1 1.3-0.9 0.6-0.1 1z"/>
+      <path class="mapa-prov" data-prov="CN" d="M171.9 73.3l-0.5 1.4 1.5 3.6 0.2 1.9 2.1 2.9-1.5 1 1 0.9-0.1 1-1.5-0.5-0.6 0.4 0 1-1.1 0.5-0.2 1.3-2.4 2.1-1.4 3.5-1.5 0.7-1 2.4-3.2 4.3-0.8 1-1.5 0.3-0.6 2.3-1.7 2-1.3 0.6-0.1 1.6-2.3 2.7 0.8 2.4-1.7-1.8-0.8-2.2-1.9-2.3-3.5-0.9-2.4 0.9-1.2-0.3-1.3 0.9-1 0.8-1.4-0.4-2.6 0.3 0.6-3.4-0.7-2.5 1.2-7.1 3.4-2.9 1-4.8 0-5.4 1.9-1.3 0.5-1.9 0.2-2.4-0.7-2.9 3.7-2.4 4.6-0.2 4.9 1.8 1.7 0 1.4 0.9 2.8-0.8 1.2 1.1 2.2-0.6 1.4 1.5 1-1.2 0.2-1.1 1.2-1 1.8 0.3z"/>
+      <path class="mapa-prov" data-prov="ER" d="M154.2 114.6l0 1.9-1 0.5 0.5 1.4-0.4 2.2-1.7 2.8 0.9 0.9 0 1.1-0.7 2-1.4 1.1 0.6 1.4-0.5 1.7 0.9 1.5-1.2 3.1 0.7 6.3-0.5 0.4-2.2 0.2 0.2 2.3-1.2 2.4-0.1 2.6 1 3.6-1.9 0.5-3.8-2.6-2-0.5-0.2-0.8-1.2 0.2-1.2-1-1.2 0.2-4.6-3.4-3.6-3.3-1.7-3.3-0.9-3.5 1-5.9-0.6-1.8 0.7-2.5 2.3-0.5 2.3-2.7 4.3-7.5 1-3.1-0.4-2.9 2.6-0.3 1.4 0.4 2.3-1.7 1.2 0.3 2.7-0.9 3.5 1.2 1.6 2 0.8 2.2 1.7 1.8z"/>
+      <path class="mapa-prov" data-prov="SF" d="M136.4 109.6l0.4 2.9-1 3.1-4.3 7.5-2.3 2.7-2.3 0.5-0.7 2.5 0.6 1.8-1 6.1 2 5.9 2.7 2.8-1.9 3.9-0.7 0.3-1.1-0.8-2.4-0.1-0.5 1.3-7.2 8.5-11 0.1 6.9-11.7 2.1-3.7 1.4-1 0.4-2.4-0.9-1.9-0.6-0.2-0.2-2.4-3-3.9 0.4-2.2-0.5-2.8 1.1-1.4 2.5-10.6-2.6-3.8 4-29.2 27.3-0.1-0.5 1.2-1.6 1 0 5.4-1 4.8-3.4 2.9-1.2 7.1 0.7 2.5-0.6 3.4z"/>
+      <path class="mapa-prov" data-prov="MN" d="M175.2 83.1l-2-2.7-0.3-2.1-1.5-3.6 0.2-1.2 1-0.2 1.3 1.3 1.6-1.4-0.1-1.9 1.3-0.9 0.5-1.4 1.3-0.6 1.3 0.3 0.1-1.1 1.5-0.9 0.5-1.4 1.2-0.4 1.5-5.4-0.2-2.6 0.5-0.4 0.2-1.6-0.5-1.5 0.5-0.5-0.1-0.9 1 0.5 0.5 0.9 0.5-1.3 1.9 0-0.2-0.6 0.9-0.5 0.1 1.2 0.3-0.5 0.8 0.3 0.3 0.9 0.6-0.1 0.6 1.8 0.1 2.1 1.6 3.6-1.1 5.5 0.6 2.3-1.1 3-0.5-0.4-0.3 0.6-0.5-0.2-1.2 1.6-0.9-0.5-1 2.2-0.6-0.4-0.2 0.8-0.7-0.6-0.1 0.6-0.9 0.3-0.4-0.4-1 1.2-0.8 0.1-0.3-0.4-0.9 1.2-0.1 1.3-0.7 0.6-0.9 0 0.5 0.8-2.8 0.8-1.2 2-1.7 0.8z"/>
+      <path class="mapa-prov" data-prov="DF" d="M149.3 161.9l-1.2 1.4-1-0.7 0.1-1.8 0.6-0.5 1.5 1.6z"/>
       </g>
-      <!-- pin Tandil -->
-      <g class="map-pin-group" tabindex="0" onmouseenter="showMapTooltip(event,'Tandil',1)" onmouseleave="hideMapTooltip()" onclick="showMapTooltip(event,'Tandil',1)" style="animation-delay:0.5s;">
-        <ellipse class="map-pin-shadow" cx="141.7" cy="196" rx="7.5" ry="2.6"/>
-        <circle class="map-pin-pulse" cx="141.7" cy="194.1" r="5"/>
-        <path class="map-pin-marker" d="M141.7,183 C137,183 133.6,186.6 133.6,191.5 C133.6,197.4 141.7,206 141.7,206 C141.7,206 149.8,197.4 149.8,191.5 C149.8,186.6 146.4,183 141.7,183 Z"/>
-        <circle class="map-pin-center" cx="141.7" cy="191.3" r="2.8"/>
-      </g>
+      <path class="mapa-bordes" d="M21.3 299.1l39.1 0M40.5 86.2l1.7 0.3 2.7 2 2.7 5-0.9 1.7 0.6 2.1-0.7 3.6 3-0.2 3.6 1.1 6.6 6.7 0.8 1.7 3.5 4 1.1 2.2-0.2 5.5 0.5 2.1 1.8 1.3 0.2 1.4 1 1.6-6.1-0.3-0.2 4.9-1-0.6-3.2 0.3-2.2-2.1-3.2 1.1-2.9 2.2-1.9 0-0.3-3.2-1 0.1-1.5-1.5-1 1.2-1.6 0-1.4 0.7-0.7 1.8-5.6 0.6M20.2 250.7l64.4 0.2M62.2 132.9l1.9 6.1-0.3 1.8 0.7 6.2 2 4.8 1.9 2.9-0.1 1.5-0.6 0.5 0 1.9 0.8 2.8 1.8 3.7 0.4 5.1-1.1 7.9-16 0.3 0.4 18.6-1.7-0.3-0.8-1.1-2.4-0.8-2.2-0.2-1.2-2-1.8-0.5-2.7 0.2-1.2-0.7-1.1-1.4 0.3-1.6-2.7-3.1-1-0.5-0.8-2.4-0.9 0-0.1-2.1-0.7-0.8M100.6 218.4l-1.2-0.3-4.8-3.7-4.4-1.7-4.8-0.6-3.8 0.4-1.9-0.8-1.2 0.5-2.6-0.9-5.7-0.5-0.9-1.7-4-1.7-1.1-2.4-3.9 0.3-1.4-2.1-1.1-0.2-0.2-0.6 0.2-1.2 1.2-1.1-0.2-1.8-1-0.8-3.8-0.5-0.1 13.3 2.4 3.9-2.4 0.2-0.6-0.4-2.7 2-3.5 4.4-2.7 1.1-2.6 2.9-1.6 0-2.5 1.5-1.6 6.1-0.7 0.2-0.5 1-2 0.2-0.9-0.6-1.4 0.9-2.8 0.6-1.5 1.7 1 1.5-1.2 1.8-1.4 0.5-5.5-1M147.8 160.3l-0.6 0.5-0.1 1.8 1 0.7 1.2-1.4M106.3 239.2l-0.6-1.3-2.3-2.2-2.8-0.6 0.2-76.2 0.3-0.4 15.6 0 7.2-8.5 0.5-1.3 2.4 0.1 1.1 0.8 0.7-0.3 1.9-3.7-0.2-0.6 6.3 5 1.2-0.2 1.2 1 1.2-0.2 0.2 0.8 2 0.5 3.8 2.6 1.9-0.5M69.6 178.1l14.7 0 0-12 16.4 0M68.5 128.3l3.4 0.6 3.1-0.7 4 0.3 3.7 2.6 0.6 2.5 2.6-0.2 0.4 3.8-1.5 6-0.9 1.1 0.4 21.8M77.9 128.3l0-10.2 3.4-10.9 2.5-0.9 2-2.4-0.2-3.5 6.7-1.8 2 0.6 0 0.7 2.2 1.4 3.4 0 0.8 1.5 10.9 0.4 1.5 4.2-0.4 3.7 2.6 3.3-2.5 10.6-1.1 1.4 0.5 2.8-0.4 2.2 3 3.9 0.2 2.4 0.6 0.2 0.9 1.9-0.4 2.4-1.4 1-9 15.4M51.6 47l6.6 1.5 12.1 0 0.7 2.3-0.2 1.6-0.8 0.7-1.6 0.1-0.6 0.7 0 1.5 3.7 6.3 0.5 0 1.5-2.6 1.5 1.1-1 3.3 2.8 2.1 0 2.4-3.1 5.1 2 0.9 0.5 3.2 0.9 1.7 1.2 0.1 1.5 3 2-2.3 1.2 0.7 0.5-0.2 1 6.3-1.1 2.6 0.9 1 0.5 6.9 1.5 3.2M81.3 107.2l-3.2-7.7-0.6-3-3.1-3.4-2.3-1.3 0.2-1.5-1.2-1.3-0.4-1.8-0.8-1-3.7-1.6-2 1.1-5-0.2-1.2 0.4-1-3.1-1.5 0.4-3.4-1.8 0.1-3.1-4 0.5-2.7-0.2M83.3 9.9l-1.5 6 0.8 0.4 0.4 4 2 1-0.2 2.8 0.8 0.5 0.8 2.3 2-0.6 2.1 2 0.7-1.3 1.8 0.2 0.2 7.9-1.3 2.7-2 1-1.1 1.6-2-2-1 1.8-2.2-1.8-1.1 0.6-2.5-0.8-2.1-3.1 0-1.2-2.3-1.7 0-4.9-3.3-2-0.6 1.8 0.6 2.5-0.1 3.9-1.2 2.1-1.9-0.3-5.6-5.6M110.7 14.5l0 23.3-10.2 15.2-5-0.1-2.6-0.8-2.8 7.7-3-0.1-1.4 0.8-3.1-1.4-0.5-1-1 0.5-2.3-0.5-0.6 2.7-3.2-0.6M100.5 53l15.8 0.1 0.3 0.9 0.1 27.4-3.6 26M83.5 80.2l0.9-0.1 0.8-1.4-0.7-2.2 0.9-1.1-0.9-0.4 1.8-2 2-6.1 0.5-0.2 0.4-1.4 0.7 0 0.2-5.5M146.6 73.1l-2.8 1.9 0.7 2.9-0.5 3.4-27.3 0.1M110.7 34.4l5.4 2.7 3.2 3.4 2.2 0.5 1.4 2.8 5.5 3.8 2.5 3.4 0.5 2.1 1.4 0.4 3.5 3.8 0.1 1.4 2.3 0.7 0.7 1.9 1.9-0.6 1.9 1.3 5.8 5.9M171.9 73.3l-0.5 1.4 1.5 3.6 0.2 1.9 2.1 2.9M154.2 114.6l-1.7-1.8-0.8-2.2-1.6-2-3.5-1.2-2.7 0.9-1.2-0.3-2.3 1.7-1.4-0.4-2.6 0.3 0.6-3.4-0.7-2.5 1.2-7.1 3.4-2.9 1-4.8 0-5.4 1.6-1 0.5-1.2M130.3 145l-2.5-2.4-2-5.9 1-6.1-0.6-1.8 0.7-2.5 2.3-0.5 2.3-2.7 4.3-7.5 1-3.1-0.4-2.9"/>
+      <use href="#mapaContorno" class="mapa-brillo"/>
+      <use href="#mapaContorno" class="mapa-costa"/><use href="#mapaMalvinas" class="mapa-costa"/>
+      <g id="mapaCapa"></g>
     </svg>
     <div class="map-tooltip" id="rondaMapTooltip"></div>
   </div>
   <p class="ronda-map-afuera" id="rondaMapAfuera" hidden></p>
   <div class="ronda-map-legend"><span><span class="dot"></span>Tocá o pasá el mouse sobre un pin para ver la ciudad</span></div>
   <p class="ronda-map-note">Solo mostramos la ciudad y la cantidad de fogoneros — nunca decimos qué foto le corresponde a cada ciudad, para cuidar la privacidad de todos.</p>
+  </div>
 
-  <p class="ronda-sorteo-title">🎉 Sorteos Fogoneros</p>
+  <p class="ronda-sorteo-title">Sorteos Fogoneros</p>
   <div class="sorteo-tabs">
-    <button class="sorteo-tab active" id="tabCupones" onclick="switchSorteoTab('cupones')">🎟️ Cupones · Mensual</button>
-    <button class="sorteo-tab" id="tabProducto" onclick="switchSorteoTab('producto')">🎁 Producto · Trimestral</button>
+    <button class="sorteo-tab active" id="tabCupones" onclick="switchSorteoTab('cupones')">Cupones · Mensual</button>
+    <button class="sorteo-tab" id="tabProducto" onclick="switchSorteoTab('producto')">Producto · Trimestral</button>
   </div>
 
   <div class="sorteo-panel" id="panelCupones">
-    <div class="sorteo-countdown" id="countdownCupones">⏳ cargando...</div>
+    <p class="sorteo-cuando">Próximo sorteo</p>
+    <div class="sorteo-countdown" id="countdownCupones"></div>
     <div class="podium">
       <div class="podium-card gold">
-        <span class="podium-medal">🥇</span>
+        <span class="podium-medal">1</span>
         <span class="podium-code">1° puesto</span>
         <span class="podium-pct">30% OFF</span>
         <span class="podium-min">Mínimo $35.000</span>
       </div>
       <div class="podium-card silver">
-        <span class="podium-medal">🥈</span>
+        <span class="podium-medal">2</span>
         <span class="podium-code">2° puesto</span>
         <span class="podium-pct">25% OFF</span>
         <span class="podium-min">Mínimo $20.000</span>
       </div>
       <div class="podium-card bronze">
-        <span class="podium-medal">🥉</span>
+        <span class="podium-medal">3</span>
         <span class="podium-code">3° puesto</span>
         <span class="podium-pct">20% OFF</span>
         <span class="podium-min">Sin mínimo</span>
       </div>
     </div>
-    <p class="sorteo-panel-desc">Cada mes sorteamos estos 3 cupones de descuento entre todos los fogoneros que aparecieron en la Ronda ese mes. El código de cada cupón se entrega en privado a cada ganador, junto con sus condiciones de uso. ¡Subí tu historia mencionando a @fogonmates para entrar! 🔥</p>
+    <p class="sorteo-panel-desc">Cada mes sorteamos estos 3 cupones de descuento entre todos los fogoneros que aparecieron en la Ronda ese mes. El código de cada cupón se entrega en privado a cada ganador, junto con sus condiciones de uso. ¡Subí tu historia mencionando a @fogonmates para entrar!</p>
   </div>
 
   <div class="sorteo-panel" id="panelProducto" style="display:none;">
-    <div class="sorteo-countdown" id="countdownProducto">⏳ cargando...</div>
+    <p class="sorteo-cuando">Próximo sorteo</p>
+    <div class="sorteo-countdown" id="countdownProducto"></div>
     <div class="sorteo-prize-card">
-      <span class="sorteo-prize-icon">🧉</span>
+      <img class="sorteo-prize-foto" src="yerbera.jpeg" width="1536" height="2048" loading="lazy" decoding="async" alt="Yerbera Fogón">
       <span class="sorteo-prize-name">Yerbera Fogón</span>
     </div>
     <p class="sorteo-panel-desc">Cada 3 meses sorteamos un producto entre todos los fogoneros que aparecieron en la Ronda durante el período. ¡El primer sorteo es esta Yerbera Fogón!</p>
@@ -3189,16 +3529,17 @@ html.ui-oculta .envio-tira.abajo.show { transform: translate(-50%, calc(100% + 3
 
 <!-- BANNER ENVÍOS -->
 <div class="envios-banner">
-  <span class="envios-item">📦 Envío gratis a sucursal de Correo Argentino desde $50.000</span>
+  <span class="envios-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7.5 12 3 3 7.5l9 4.5 9-4.5Z"/><path d="M3 7.5v9L12 21l9-4.5v-9"/><path d="M12 12v9"/></svg>Envío gratis a sucursal de Correo Argentino desde $50.000</span>
   <span class="envios-sep">·</span>
-  <span class="envios-item">🚚 A todo el país</span>
+  <span class="envios-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5h11.5v9.5H2z"/><path d="M13.5 9.5h4.2l3.3 3.4V16h-7.5"/><circle cx="6" cy="17.6" r="1.9"/><circle cx="17.3" cy="17.6" r="1.9"/></svg>A todo el país</span>
   <span class="envios-sep">·</span>
-  <span class="envios-item">📬 Coordinamos por WhatsApp</span>
+  <span class="envios-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.5-4.5a8.4 8.4 0 1 1 15.5-4.4Z"/></svg>Coordinamos por WhatsApp</span>
 </div>
 
 <!-- CONTACTO / CTA -->
 <section id="contacto" class="cta-section">
   <div class="cta-inner">
+    <img class="cta-logo" src="logo1.png" width="76" height="76" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <h2 class="cta-title">¿Te gustó algo?</h2>
     <p class="cta-body">Escribinos por WhatsApp o seguinos en Instagram para ver novedades, piezas exclusivas y coordinar tu compra.</p>
     <div class="cta-buttons">
@@ -3223,6 +3564,7 @@ html.ui-oculta .envio-tira.abajo.show { transform: translate(-50%, calc(100% + 3
   <ul class="footer-links">
     <li><a href="#productos">Productos</a></li>
     <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#ronda-fogonera">Comunidad</a></li>
     <li><a href="#contacto">Contacto</a></li>
   </ul>
   <span class="footer-copy">© 2026 Fogón Mates · Hecho a mano</span>
@@ -3234,12 +3576,6 @@ html.ui-oculta .envio-tira.abajo.show { transform: translate(-50%, calc(100% + 3
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
     <span class="cart-fab-badge" id="cartFabBadge" style="display:none;">0</span>
   </button>
-  <a href="https://www.instagram.com/fogonmates/" target="_blank" rel="noopener" class="float-btn float-btn-ig" title="Instagram">
-    <svg viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-  </a>
-  <a href="https://wa.me/5491150998752?text=Hola%20Fog%C3%B3n!%20Quiero%20consultar%20por%20los%20productos%20y%20combos%20que%20vi%20en%20la%20web." target="_blank" rel="noopener" class="float-btn float-btn-wa" title="WhatsApp">
-    <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-  </a>
 </div>
 
 <div class="cart-modal" id="cartModal" onclick="if(event.target===this) closeCart()">
@@ -3360,60 +3696,6 @@ html.ui-oculta .envio-tira.abajo.show { transform: translate(-50%, calc(100% + 3
       <p class="gift-note" id="giftNote" style="display:none;"></p>
       <div class="gift-results-grid" id="giftResultsGrid"></div>
       <button class="gift-restart" onclick="restartGiftFinder()">↺ Empezar de nuevo</button>
-    </div>
-  </div>
-</div>
-
-<!-- CHATBOT VIZCACHITA -->
-<div class="chat-bubble" id="chatBubble">
-  <button class="chat-toggle" id="chatToggle" aria-label="Hablar con Vizcachita">
-    <img class="chat-toggle-avatar" src="Vizcahita.png" alt="Vizcachita" onerror="this.style.display='none'; document.getElementById('vizcachitaIconFallback').style.display='block'">
-    <svg id="vizcachitaIconFallback" class="chat-toggle-icon" style="display:none" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-  </button>
-  <div class="chat-notif" id="chatNotif"></div>
-
-  <!-- PILL VIZCACHITA -->
-  <div class="chat-pill" id="chatPill" onclick="chatToggle.click(); hidePill()">
-    <img class="chat-pill-avatar" loading="lazy" src="Vizcahita.png" alt="Vizcachita" onerror="this.style.display='none'">
-    <span class="chat-pill-text">¡Hablá con Vizcachita! 🤎</span>
-  </div>
-  <div class="chat-window" id="chatWindow">
-    <div class="chat-header">
-      <div class="chat-header-avatar">
-        <img src="Vizcahita.png" alt="Vizcachita" onerror="this.style.display='none'">
-      </div>
-      <div class="chat-header-info">
-        <div class="chat-header-name">Vizcachita 🔥</div>
-        <div class="chat-header-status">● En línea</div>
-        <div class="chat-header-links">
-          <a href="https://www.instagram.com/fogonmates/" target="_blank" rel="noopener" class="chat-header-link chat-header-link-ig">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-            @fogonmates
-          </a>
-          <a href="https://wa.me/5491150998752?text=Hola%20Fog%C3%B3n!%20Quiero%20consultar%20por%20los%20productos%20y%20combos%20que%20vi%20en%20la%20web." target="_blank" rel="noopener" class="chat-header-link chat-header-link-wa">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-            +54 9 11 5099-8752
-          </a>
-        </div>
-      </div>
-      <button class="chat-close" id="chatClose">✕</button>
-    </div>
-    <div class="chat-messages" id="chatMessages"></div>
-    <div class="chat-suggestions" id="chatSuggestions">
-      <button class="chat-suggestion" onclick="sendSuggestion('¿Qué combos tienen?')">🤎 Ver combos</button>
-      <button class="chat-suggestion" onclick="sendSuggestion('ver todos los precios')">💰 Ver todos los precios</button>
-      <button class="chat-suggestion" onclick="sendSuggestion('precios por categoría')">📋 Precios por categoría</button>
-      <button class="chat-suggestion" onclick="sendSuggestion('¿Cómo curar el mate?')">🔥 Curar el mate</button>
-      <button class="chat-suggestion" onclick="sendSuggestion('¿Hacen envíos?')">📦 Envíos</button>
-      <button class="chat-suggestion" onclick="sendSuggestion('¿Cómo compro?')">🛍️ ¿Cómo compro?</button>
-      <button class="chat-suggestion" onclick="sendSuggestion('Quiero hacer un regalo')">🎁 Regalar un mate</button>
-      <button class="chat-suggestion" onclick="sendSuggestion('¿Qué hay en stock?')">📦 ¿Qué hay en stock?</button>
-      <a href="https://www.instagram.com/fogonmates/" target="_blank" rel="noopener" class="chat-suggestion chat-sug-ig">📸 Instagram</a>
-      <a href="https://wa.me/5491150998752?text=Hola%20Fog%C3%B3n!%20Quiero%20consultar%20por%20los%20productos%20y%20combos%20que%20vi%20en%20la%20web." target="_blank" rel="noopener" class="chat-suggestion chat-sug-wa">💬 WhatsApp</a>
-    </div>
-    <div class="chat-input-area">
-      <input class="chat-input" id="chatInput" type="text" placeholder="Escribí tu consulta..." autocomplete="off" enterkeyhint="send">
-      <button class="chat-send" id="chatSend">➤</button>
     </div>
   </div>
 </div>
@@ -4188,7 +4470,7 @@ function showMapTooltip(evt, city, count) {
   const tooltip = document.getElementById('rondaMapTooltip');
   const pinRect = evt.currentTarget.getBoundingClientRect();
   const wrapRect = wrap.getBoundingClientRect();
-  tooltip.textContent = `📍 ${city} — ${count} fogonero${count === 1 ? '' : 's'}`;
+  tooltip.textContent = `${city} · ${count} fogonero${count === 1 ? '' : 's'}`;
   tooltip.style.left = (pinRect.left - wrapRect.left + pinRect.width / 2) + 'px';
   tooltip.style.top = (pinRect.top - wrapRect.top) + 'px';
   tooltip.classList.add('visible');
@@ -4226,33 +4508,11 @@ function fogonMapa(rows) {
   }
   if (!lugares || !lugares.length) return;
   lugares.sort((a, b) => b.n - a.n);
-  const svg = document.querySelector('#rondaMapWrap svg');
-  if (!svg) return;
-  svg.querySelectorAll('.map-pin-group, .map-route').forEach(e => e.remove());
-  const xy = ([lat, lon]) => [148.7 + (lon + 58.38) * 9.6, 161.2 + (-34.60 - lat) * 12.1];
-  const ns = 'http://www.w3.org/2000/svg', f = v => v.toFixed(1);
   const enMapa = lugares.filter(l => MAPA_LUGARES[norm(l.nombre)]), afuera = lugares.filter(l => !MAPA_LUGARES[norm(l.nombre)]);
-  const pts = enMapa.map(l => ({ l, p: xy(MAPA_LUGARES[norm(l.nombre)]) }));
-  pts.slice(1).forEach(({ p }) => {
-    const ln = document.createElementNS(ns, 'line'); ln.setAttribute('class', 'map-route');
-    ln.setAttribute('x1', f(pts[0].p[0])); ln.setAttribute('y1', f(pts[0].p[1])); ln.setAttribute('x2', f(p[0])); ln.setAttribute('y2', f(p[1]));
-    svg.appendChild(ln);
-  });
-  pts.slice().reverse().forEach(({ l, p }, i) => {
-    const grande = l === pts[0].l, [x, y] = p, w = grande ? 9.7 : 8.1, top = grande ? 13.2 : 11.1, tip = grande ? 13.8 : 11.9;
-    const g = document.createElementNS(ns, 'g');
-    g.setAttribute('class', 'map-pin-group'); g.setAttribute('tabindex', '0');
-    g.style.animationDelay = (0.1 + 0.2 * (pts.length - 1 - i)) + 's';
-    const ver = e => showMapTooltip(e, l.nombre, l.n);
-    g.addEventListener('mouseenter', ver); g.addEventListener('click', ver); g.addEventListener('mouseleave', hideMapTooltip);
-    g.innerHTML = `<ellipse class="map-pin-shadow" cx="${f(x)}" cy="${f(y + 1.9)}" rx="${grande ? 9 : 7.5}" ry="${grande ? 3.2 : 2.6}"/>` +
-      `<circle class="map-pin-pulse" cx="${f(x)}" cy="${f(y)}" r="${grande ? 6 : 5}"/>` +
-      `<path class="map-pin-marker" d="M${f(x)},${f(y - top)} C${f(x - w * 0.59)},${f(y - top)} ${f(x - w)},${f(y - top + 4.4)} ${f(x - w)},${f(y - top + 10.3)} C${f(x - w)},${f(y - top + 17.4)} ${f(x)},${f(y + tip)} ${f(x)},${f(y + tip)} C${f(x)},${f(y + tip)} ${f(x + w)},${f(y - top + 17.4)} ${f(x + w)},${f(y - top + 10.3)} C${f(x + w)},${f(y - top + 4.4)} ${f(x + w * 0.59)},${f(y - top)} ${f(x)},${f(y - top)} Z"/>` +
-      `<circle class="map-pin-center" cx="${f(x)}" cy="${f(y - top + 10)}" r="${grande ? 3.4 : 2.8}"/>`;
-    svg.appendChild(g);
-  });
+  window.fogonLugares = enMapa.map(l => ({ nombre: l.nombre, n: l.n }));
+  try { document.dispatchEvent(new Event('fogonlugares')); } catch (e) {}
   const af = document.getElementById('rondaMapAfuera');
-  if (af) { af.hidden = !afuera.length; af.textContent = afuera.length ? '🌎 También en ' + afuera.map(l => `${l.nombre} (${l.n})`).join(', ') : ''; }
+  if (af) { af.hidden = !afuera.length; af.textContent = afuera.length ? 'También en ' + afuera.map(l => `${l.nombre} (${l.n})`).join(', ') : ''; }
 }
 function hideMapTooltip() {
   document.getElementById('rondaMapTooltip').classList.remove('visible');
@@ -4312,11 +4572,12 @@ function formatCountdown(target) {
   const days = Math.floor(diff / 86400000);
   const hours = Math.floor((diff / 3600000) % 24);
   const mins = Math.floor((diff / 60000) % 60);
-  return `<span class="num">${days}</span>d <span class="num">${hours}</span>h <span class="num">${mins}</span>m`;
+  return `<span class="cd"><b>${days}</b><i>${days === 1 ? 'día' : 'días'}</i></span>` +
+    `<span class="cd"><b>${hours}</b><i>${hours === 1 ? 'hora' : 'horas'}</i></span><span class="cd"><b>${mins}</b><i>min</i></span>`;
 }
 function updateCountdowns() {
-  document.getElementById('countdownCupones').innerHTML = '⏳ ' + formatCountdown(getNextCouponDate());
-  document.getElementById('countdownProducto').innerHTML = '⏳ ' + formatCountdown(getNextProductDate());
+  document.getElementById('countdownCupones').innerHTML = formatCountdown(getNextCouponDate());
+  document.getElementById('countdownProducto').innerHTML = formatCountdown(getNextProductDate());
 }
 updateCountdowns();
 setInterval(updateCountdowns, 60000);
@@ -4330,168 +4591,6 @@ document.querySelectorAll('.product-card, .stat-item, .feature-text, .feature-li
   observer.observe(el);
 });
 
-/* ── CHATBOT VIZCACHITA ── */
-const chatToggle = document.getElementById('chatToggle');
-const chatWindow = document.getElementById('chatWindow');
-const chatClose  = document.getElementById('chatClose');
-const chatInput  = document.getElementById('chatInput');
-const chatSend   = document.getElementById('chatSend');
-const chatMsgs   = document.getElementById('chatMessages');
-const chatNotif  = document.getElementById('chatNotif');
-const WA_LINK = 'https://wa.me/5491150998752?text=Hola%20Fog%C3%B3n!%20Quiero%20consultar%20por%20los%20productos%20y%20combos%20que%20vi%20en%20la%20web.';
-const IG_LINK = 'https://www.instagram.com/fogonmates/';
-let chatOpen = false;
-
-const KB = [
-  { keys: ['hola','buenas','buen dia','hey','hi','que tal','como estas'], resp: ['¡Hola! 🤎 ¿Cómo andás? Soy Vizcachita, la asistente de Fogón Mates. ¿Qué andás buscando?','¡Buenas! 🔥 Bienvenido/a a Fogón Mates. ¿Te ayudo con algo?'] },
-  { keys: ['combo','combos','kit'], resp: ['¡Los combos son lo más completo! 🤎 Combo criollo + bombilla — <b>$21.999</b> (antes $24.499), Combo camionero + bombilla — <b>$25.499</b> (antes $28.000) y Combo camionero 4 patas + bombilla — <b>$22.499</b> (antes $25.000). Todos listos para usar. ¿Cuál te interesa?'], link: { text: '💬 Consultar por WhatsApp', url: WA_LINK } },
-  { keys: ['ver todos los precios','todos los precios','lista de precios','que tienen','catalogo'], resp: ['¡Acá va el catálogo completo! 📋\n\n<b>🤝 COMBOS</b>\n🤎 Combo criollo + bombilla — <b>$21.999</b>\n🌳 Combo camionero + bombilla — <b>$25.499</b>\nCombo camionero 4 patas + bombilla — <b>$22.499</b>\n\n<b>🧉 CALABAZA</b>\nCriollo de calabaza — <b>$17.999</b>\nTorpedo con virola — <b>$26.999</b>\nImperial de calabaza — <b>$30.000</b>\nImperial de cuero crudo con base — <b>$50.000</b>\nTorpedo de cuero crudo — <b>$48.000</b>\nImperial de alpaca — <b>$37.000</b>\nCamionero 4 patas — <b>$18.500</b>\n\n<b>🪵 ALGARROBO</b>\nCamionero clásico — <b>$21.500</b>\nImperial de algarrobo — <b>$27.200</b>\nMate vaquita — <b>$39.500</b>\n\n<b>👜 ACCESORIOS</b>\nYerbera Fogón — <b>$16.000</b>\nBombilla pico de loro — <b>$6.500</b>'], link: { text: '💬 Consultar por WhatsApp', url: WA_LINK } },
-  { keys: ['precios por categoría','precios por categoria','categorias','separado por tipo'], resp: ['¡Te los separo! 🧉\n\n<b>🤝 Combos</b>: $21.999 / $25.499 / $22.499\n<b>🧉 Calabaza</b>: $17.999 / $26.999 / $30.000 / $50.000 / $48.000 / $37.000 / $18.500\n<b>🪵 Algarrobo</b>: $21.500 / $27.200 / $39.500\n<b>👜 Accesorios</b>: $16.000\n<b>🥄 Bombillas</b>: $6.500\n\n¿Alguna categoría te interesa?'], link: { text: '💬 Consultar por WhatsApp', url: WA_LINK } },
-  { keys: ['precio','precios','cuanto sale','cuanto cuesta','valores'], resp: ['Los precios van desde $6.500 (bombilla) hasta $50.000 (Imperial de cuero crudo con base). ¿Querés ver todos juntos, por categoría, o el más barato?'] },
-  { keys: ['barato','económico','mas barato','accesible','poco presupuesto'], resp: ['Las opciones más accesibles: 🥄 Bombilla — $6.500 / 👜 Yerbera Fogón — $16.000 / 🧉 Criollo de calabaza — $17.999 / 🤎 <b>Combo criollo + bombilla — $21.999</b> ⭐ (el favorito precio-calidad!)'], link: { text: '💬 Consultar por WhatsApp', url: WA_LINK } },
-  {
-    keys: ['curar','curado','como curar','cómo curar','curo','curarlo','primer uso','estrenar','preparar'],
-    resp: ['¡Buenísima pregunta! 🔥 Curar bien el mate es clave para sacarle todo el sabor. El proceso varía un poco según el material. ¿Tu mate es de <b>calabaza</b> o de <b>algarrobo</b>?'],
-    followUp: 'curar_tipo',
-    postButtons: [
-      { label: '🧉 Es de calabaza', msg: 'Es de calabaza' },
-      { label: '🪵 Es de algarrobo', msg: 'Es de algarrobo' },
-    ]
-  },
-  {
-    keys: ['calabaza','criollo de calabaza','es de calabaza','curar calabaza'],
-    resp: ['¡Perfecto! Para los mates de <b>calabaza</b> el curado es fundamental — si no lo hacés bien puede lagar sabores amargos. Subimos un video paso a paso en Instagram, miralo antes de estrenar 🧉'],
-    link: { text: '▶️ Video: curar mate de calabaza', url: 'https://www.instagram.com/p/DYxT6NKuyF9/', ig: true }
-  },
-  {
-    keys: ['algarrobo','de algarrobo','curar algarrobo','es de algarrobo','madera'],
-    resp: ['¡Genial! Para los mates de <b>algarrobo</b> el proceso es distinto al de calabaza. Subimos un video específico en Instagram con todos los pasos para que quede perfecto 🪵'],
-    link: { text: '▶️ Video: curar mate de algarrobo', url: 'https://www.instagram.com/p/DYs0_3_TwBE/', ig: true }
-  },
-  { keys: ['instagram','insta','ig','redes','fotos','novedades'], resp: ['¡En nuestro Instagram vas a encontrar todo! 📸 Fotos, videos del proceso artesanal y novedades. Seguinos en @fogonmates 🔥'], link: { text: '📸 Ver @fogonmates', url: IG_LINK, ig: true } },
-  { keys: ['whatsapp','wsp','contacto','contactar','telefono','hablar'], resp: ['¡Podés escribirnos al +54 9 11 5099-8752! 📲 Te atendemos para confirmar stock, envío y cerrar la compra.'], link: { text: '💬 Abrir WhatsApp', url: WA_LINK } },
-  { keys: ['envio','envíos','mandan','llega','correo','todo el pais'], resp: ['¡Sí, enviamos a todo el país! 📦 Desde $50.000 el envío a sucursal de Correo Argentino es gratis (no se combina con cupones de la Ronda). Si no, escribinos con tu código postal y te calculamos al toque.'], link: { text: '💬 Consultar envío', url: WA_LINK } },
-  { keys: ['pago','pagar','transferencia','efectivo','como pago'], resp: ['Aceptamos transferencia bancaria y efectivo 💸 Se coordina por WhatsApp al confirmar el pedido. ¡Simple y directo!'], link: { text: '💬 Coordinar compra', url: WA_LINK } },
-  { keys: ['regalo','regalar','cumpleaños','dia del padre','dia de la madre'], resp: ['¡Un mate artesanal es el regalo perfecto! 🎁 Los combos son los más elegidos: Combo criollo + bombilla ($21.999) o Combo camionero + bombilla ($25.499). Si tenés un presupuesto en mente, probá el buscador de regalos 🎁 de la web: te muestra solo lo que entra en tu presupuesto y tiene stock. ¿Para quién es?'], link: { text: '💬 Armar regalo', url: WA_LINK } },
-  { keys: ['como compro','quiero comprar','quiero uno','proceso de compra'], resp: ['¡Muy fácil! 1️⃣ Elegís el mate 2️⃣ Nos escribís por WhatsApp 3️⃣ Te calculamos el envío 4️⃣ Coordinamos el pago 5️⃣ ¡Lo despachamos! 📦'], link: { text: '💬 Empezar por WhatsApp', url: WA_LINK } },
-  { keys: ['gracias','genial','copado','perfecto','ok','dale','listo'], resp: ['¡De nada! 🤎 Si necesitás algo más, acá estoy. ¡Que disfrutes el mate!','¡Buenísimo! 🔥 Seguinos en @fogonmates para novedades. ¡Y que arda el fogón!'] },
-];
-
-function normalize(txt) { return txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' '); }
-function getResponse(input) {
-  const q = normalize(input);
-  let best = null, bestScore = 0;
-  for (const entry of KB) {
-    let score = 0;
-    for (const k of entry.keys) { if (q.includes(normalize(k))) score += k.split(' ').length; }
-    if (score > bestScore) { bestScore = score; best = entry; }
-  }
-  if (!best || bestScore === 0) return { text: 'No tengo esa info, pero escribinos por WhatsApp y te respondemos al toque 📲', link: { text: '💬 Escribir por WhatsApp', url: WA_LINK } };
-  const t = Array.isArray(best.resp) ? best.resp[Math.floor(Math.random() * best.resp.length)] : best.resp;
-  return { text: t, link: best.link || null, postButtons: best.postButtons || null };
-}
-
-function addCustomButtons(buttons) {
-  document.querySelectorAll('.chat-post-actions').forEach(el => el.remove());
-  const wrap = document.createElement('div');
-  wrap.className = 'chat-post-actions';
-  buttons.forEach(b => {
-    const btn = document.createElement('button');
-    btn.className = 'chat-post-btn';
-    btn.innerHTML = b.label;
-    btn.onclick = () => { wrap.remove(); sendMessage(b.msg); };
-    wrap.appendChild(btn);
-  });
-  chatMsgs.appendChild(wrap);
-  chatMsgs.scrollTop = chatMsgs.scrollHeight;
-}
-
-function addMsg(html, role) {
-  const div = document.createElement('div');
-  div.className = 'msg ' + (role === 'user' ? 'msg-user' : 'msg-bot');
-  if (role === 'bot') div.innerHTML = html; else div.textContent = html;
-  chatMsgs.appendChild(div);
-  setTimeout(() => { div.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
-  return div;
-}
-function addLink(linkObj) {
-  const a = document.createElement('a');
-  a.href = linkObj.url; a.target = '_blank'; a.rel = 'noopener';
-  a.className = linkObj.ig ? 'chat-action-btn chat-action-ig' : 'chat-action-btn';
-  a.textContent = linkObj.text;
-  chatMsgs.appendChild(a); chatMsgs.scrollTop = chatMsgs.scrollHeight;
-}
-function addPostActions() {
-  document.querySelectorAll('.chat-post-actions').forEach(el => el.remove());
-  const wrap = document.createElement('div'); wrap.className = 'chat-post-actions';
-  const btnOtra = document.createElement('button'); btnOtra.className = 'chat-post-btn';
-  btnOtra.innerHTML = '🧉 ¡Otra pregunta!';
-  btnOtra.onclick = () => { wrap.remove(); document.getElementById('chatSuggestions').style.display = 'flex'; chatInput.focus(); };
-  const btnWa = document.createElement('a'); btnWa.className = 'chat-post-btn chat-post-btn-wa';
-  btnWa.href = WA_LINK; btnWa.target = '_blank'; btnWa.rel = 'noopener';
-  btnWa.innerHTML = '💬 ¡Quiero comprar!';
-  wrap.appendChild(btnOtra); wrap.appendChild(btnWa);
-  chatMsgs.appendChild(wrap); chatMsgs.scrollTop = chatMsgs.scrollHeight;
-}
-function showTyping() {
-  const div = document.createElement('div'); div.className = 'msg-typing'; div.id = 'typingIndicator';
-  div.innerHTML = '<span></span><span></span><span></span>';
-  chatMsgs.appendChild(div); chatMsgs.scrollTop = chatMsgs.scrollHeight;
-}
-function removeTyping() { const t = document.getElementById('typingIndicator'); if (t) t.remove(); }
-function sendMessage(text) {
-  if (!text.trim()) return;
-  chatInput.value = '';
-  document.getElementById('chatSuggestions').style.display = 'none';
-  document.querySelectorAll('.chat-post-actions').forEach(el => el.remove());
-  addMsg(text, 'user'); showTyping();
-  setTimeout(() => {
-    removeTyping();
-    const { text: reply, link, postButtons } = getResponse(text);
-    addMsg(reply, 'bot');
-    if (link) addLink(link);
-    // Botones personalizados (ej: calabaza/algarrobo) o botones estándar
-    if (postButtons && postButtons.length) {
-      addCustomButtons(postButtons);
-    } else {
-      addPostActions();
-    }
-  }, 600 + Math.random() * 600);
-}
-function sendSuggestion(text) { sendMessage(text); }
-chatToggle.addEventListener('click', () => {
-  chatOpen = !chatOpen; chatWindow.classList.toggle('open', chatOpen);
-  if (chatOpen) {
-    chatNotif.style.display = 'none';
-    if (chatMsgs.children.length === 0) {
-      setTimeout(() => {
-        addMsg('¡Hola! 🤎 Soy <b>Vizcachita</b>, la asistente virtual de Fogón Mates. Estoy acá para ayudarte a elegir el mate perfecto, contarte sobre los productos, precios, envíos y todo lo que necesites saber. ¿Por dónde empezamos?', 'bot');
-      }, 400);
-    }
-    chatInput.focus();
-  }
-});
-chatClose.addEventListener('click', () => { chatOpen = false; chatWindow.classList.remove('open'); });
-chatSend.addEventListener('click', () => sendMessage(chatInput.value));
-chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(chatInput.value); });
-setTimeout(() => { if (!chatOpen) chatNotif.style.display = 'block'; }, 3000);
-
-// ── PILL ──
-function hidePill() {
-  const pill = document.getElementById('chatPill');
-  if (pill) { pill.classList.remove('visible'); pill.classList.add('hidden'); }
-}
-// Mostrar pill a los 4 segundos si el chat no está abierto
-setTimeout(() => {
-  if (!chatOpen) {
-    const pill = document.getElementById('chatPill');
-    if (pill) pill.classList.add('visible');
-    // Se oculta solo a los 7 segundos
-    setTimeout(() => hidePill(), 7000);
-  }
-}, 4000);
-// Ocultar pill cuando se abre el chat
-chatToggle.addEventListener('click', hidePill);
 </script>
 <script>
 /* =====================================================================
@@ -4927,240 +5026,6 @@ addToCart = function (key, name, price, img, originEl) {
 loadPrices();
 setInterval(() => { if (!document.hidden) loadPrices(); }, STOCK_REFRESH_MS);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) loadPrices(); });
-</script>
-<script>
-/* =====================================================================
-   VIZCACHITA EN VIVO — responde con el catálogo y precios de la web
-   y con el stock real del Google Sheet (el mismo que usan las tarjetas).
-   Si agregás o cambiás un producto en la web, Vizcachita lo toma solo.
-   ===================================================================== */
-const VIZ_CAT_ORDER = [
-  ['combos', '🤝 COMBOS'], ['calabaza', '🧉 CALABAZA'], ['algarrobo', '🪵 ALGARROBO'],
-  ['accesorios', '👜 ACCESORIOS'], ['bombillas', '🥄 BOMBILLAS']
-];
-// Formas en que la gente nombra cada producto (la más larga gana)
-const VIZ_ALIASES = {
-  vaquita_ranchero: ['vaquita', 'ranchero'],
-  torpedo_crudo: ['torpedo de cuero crudo', 'torpedo crudo', 'torpedo de cuero'],
-  torpedo: ['torpedo con virola', 'torpedo'],
-  imperial_alpaca: ['imperial de alpaca', 'alpaca'],
-  imperial_cuero_crudo: ['imperial de cuero crudo', 'imperial crudo', 'cuero crudo'],
-  imperial_calabaza: ['imperial de calabaza', 'imperial calabaza'],
-  imperial_premium: ['imperial de algarrobo', 'imperial algarrobo'],
-  camionero_4_patas: ['camionero 4 patas', '4 patas', 'cuatro patas'],
-  camionero_clasico: ['camionero clasico', 'camionero de algarrobo', 'camionero'],
-  criollo_calabaza: ['criollo de calabaza', 'criollo'],
-  mate_galleta: ['mate galleta', 'galleta', 'galletas'],
-  yerbera: ['yerbera', 'yerberas'],
-  bombilla: ['bombilla', 'bombillas', 'pico de loro']
-};
-function vizFmt(n) { return '$' + Number(n).toLocaleString('es-AR', { maximumFractionDigits: 2 }); }
-function vizProducts() {
-  return [...document.querySelectorAll('.product-card')].map(card => {
-    const key = cardKey(card);
-    const oldEl = card.querySelector('.product-price-old');
-    return {
-      key, cat: card.getAttribute('data-cat'),
-      name: GIFT_NOMBRE_CLARO[key] || ((card.querySelector('.product-name') || {}).textContent || '').trim(),
-      price: parseFloat(card.getAttribute('data-price')),
-      old: oldEl ? oldEl.textContent.trim() : '',
-      stock: key ? stockFor(key) : null
-    };
-  }).filter(p => p.key && p.name && !isNaN(p.price));
-}
-function vizTag(p) {
-  if (p.stock === 0) return ' — <i>agotado</i>';
-  if (p.stock === 1) return ' — <i>¡última unidad!</i>';
-  if (p.stock === 2) return ' — <i>quedan 2</i>';
-  if (p.stock === 3) return ' — <i>últimas unidades</i>';
-  return '';
-}
-function vizLine(p) { return `${p.name} — <b>${vizFmt(p.price)}</b>${vizTag(p)}`; }
-const vizDisponibles = () => vizProducts().filter(p => p.stock !== 0);
-
-const VIZ_LIVE = {
-  catalogo() {
-    const ps = vizProducts();
-    const bloques = VIZ_CAT_ORDER.map(([cat, titulo]) => {
-      const items = ps.filter(p => p.cat === cat);
-      return items.length ? `<b>${titulo}</b><br>` + items.map(vizLine).join('<br>') : '';
-    }).filter(Boolean);
-    return '¡Acá va el catálogo completo! 📋<br><br>' + bloques.join('<br><br>');
-  },
-  categorias() {
-    const ps = vizProducts();
-    const lineas = VIZ_CAT_ORDER.map(([cat, titulo]) => {
-      const items = ps.filter(p => p.cat === cat);
-      return items.length ? `<b>${titulo}</b>: ` + items.map(p => vizFmt(p.price) + (p.stock === 0 ? ' (agotado)' : '')).join(' / ') : '';
-    }).filter(Boolean);
-    return '¡Te los separo! 🧉<br><br>' + lineas.join('<br>') + '<br><br>¿Alguna categoría te interesa?';
-  },
-  combos() {
-    const cs = vizProducts().filter(p => p.cat === 'combos');
-    if (!cs.length) return 'Por ahora no tenemos combos publicados. Escribinos y te armamos uno 🤎';
-    return '¡Los combos son lo más completo! 🤎<br>' + cs.map(p => `${p.name} — <b>${vizFmt(p.price)}</b>${p.old ? ` (antes ${p.old})` : ''}${vizTag(p)}`).join('<br>') + '<br>¿Cuál te interesa?';
-  },
-  precio() {
-    const ps = vizDisponibles().sort((a, b) => a.price - b.price);
-    if (!ps.length) return 'Escribinos por WhatsApp y te pasamos precios y disponibilidad 📲';
-    const a = ps[0], z = ps[ps.length - 1];
-    return `Los precios van desde ${vizFmt(a.price)} (${a.name}) hasta ${vizFmt(z.price)} (${z.name}). ¿Querés ver todos juntos, por categoría, o el más barato?`;
-  },
-  barato() {
-    const ps = vizDisponibles().sort((a, b) => a.price - b.price).slice(0, 4);
-    return 'Las opciones más accesibles que tenemos disponibles:<br>' + ps.map(vizLine).join('<br>');
-  },
-  regalo() {
-    const cs = vizDisponibles().filter(p => p.cat === 'combos').sort((a, b) => a.price - b.price).slice(0, 2);
-    const txt = cs.length ? ' Los combos son los más elegidos: ' + cs.map(p => `${p.name} (<b>${vizFmt(p.price)}</b>)`).join(' o ') + '.' : '';
-    return `¡Un mate artesanal es el regalo perfecto! 🎁${txt} Si tenés un presupuesto en mente, probá el <b>buscador de regalos</b> 🎁 de la web: te muestra solo lo que entra en tu presupuesto y tiene stock. ¿Para quién es?`;
-  },
-  stock() {
-    const ps = vizProducts();
-    if (!ps.some(p => p.stock !== null)) return 'Ahora no puedo ver el stock, pero escribinos por WhatsApp y te lo confirmamos al toque 📲';
-    const agotados = ps.filter(p => p.stock === 0);
-    const pocos = ps.filter(p => p.stock > 0 && p.stock <= 3);
-    let t = '📦 Así está el stock ahora:<br>';
-    if (agotados.length) t += '<br><b>Agotados</b><br>' + agotados.map(p => p.name).join('<br>') + '<br>';
-    if (pocos.length) t += '<br><b>Quedan pocas unidades</b><br>' + pocos.map(p => `${p.name} — ${p.stock === 1 ? '1 unidad' : p.stock + ' unidades'}`).join('<br>') + '<br>';
-    t += '<br>Todo lo demás está disponible 🤎';
-    return t;
-  }
-};
-const VIZ_KB_MAP = { 'combo': 'combos', 'ver todos los precios': 'catalogo', 'precios por categoría': 'categorias', 'precio': 'precio', 'barato': 'barato', 'regalo': 'regalo' };
-const VIZ_STOCK_KEYS = ['stock', 'disponible', 'disponibles', 'disponibilidad', 'agotado', 'agotados', 'quedan', 'queda', 'hay en stock', 'les queda'];
-
-// ---- Regalos, presupuesto y material: usa el mismo motor que el buscador de regalos ----
-let vizEsperaCurado = false; // después de "¿es de calabaza o algarrobo?" la respuesta es sobre curado
-function vizParseBudget(raw) {
-  const t = String(raw || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .replace(/(\d+)\s*(y|a|al|-)\s*(\d+)\s*(mil\b|k\b|lucas?\b)/g, '$1 $4 $2 $3 $4'); // "entre 20 y 30 mil" 
-  const re = /(\$\s*)?(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(mil\b|k\b|lucas?\b)?/g;
-  const nums = []; let m;
-  while ((m = re.exec(t))) {
-    const s = m[2]; let v;
-    const sep = /^\d{1,3}([.,]\d{3})+$/.test(s);
-    v = sep ? parseInt(s.replace(/[.,]/g, ''), 10) : parseFloat(s.replace(',', '.'));
-    if (m[3]) v *= 1000;
-    const claro = m[1] || m[3] || sep;
-    if (!claro && (v < 3000 || (v >= 1900 && v <= 2100))) continue; // edades, años, cantidades
-    if (v >= 1000 && v < 10000000) nums.push({ v, i: m.index });
-  }
-  if (!nums.length) return null;
-  const antes = i => t.slice(Math.max(0, i - 22), i);
-  if (nums.length >= 2 && /entre|desde|de\s*$/.test(antes(nums[0].i) + ' ')) {
-    const a = nums[0].v, z = nums[1].v;
-    return { min: Math.min(a, z), max: Math.max(a, z) };
-  }
-  const n = nums[0], b = antes(n.i);
-  if (/(mas|arriba|encima|mayor)\s+(de|a)\s*$|desde\s*$|minimo\s*$/.test(b)) return { min: n.v, max: Infinity };
-  return { min: 0, max: n.v }; // "hasta 25 mil", "tengo 25 mil", "algo de 25 mil"
-}
-function vizProdLink(p) {
-  return `<a href="#" class="viz-prod-link" style="color:inherit;text-decoration:underline;" onclick="vizAbrirProducto('${p.key}');return false;">${p.displayName}</a>`;
-}
-function vizAbrirProducto(key) {
-  if (typeof chatWindow !== 'undefined') { chatOpen = false; chatWindow.classList.remove('open'); }
-  openProductDetail(key);
-}
-function vizRegalo(input) {
-  const q = ' ' + normalize(input) + ' ';
-  const has = k => q.includes(' ' + k + ' ');
-  const esRegalo = ['regalo', 'regalos', 'regalar', 'regalarle', 'regalito', 'cumple', 'cumpleanos', 'aniversario', 'navidad', 'reyes', 'dia del padre', 'dia de la madre', 'dia del amigo', 'dia del nino', 'egresado', 'recibida', 'recibido', 'sorpresa', 'presupuesto'].some(has);
-  const budget = vizParseBudget(input);
-  let style = null;
-  if (has('algarrobo') || has('madera')) style = 'algarrobo';
-  else if (has('calabaza')) style = 'calabaza';
-  else if (has('combo') || has('combos')) style = 'combos';
-  else if (has('bombilla') || has('bombillas')) style = 'bombillas';
-  else if (has('yerbera') || has('yerberas')) style = 'accesorios';
-  else document.querySelectorAll('.cat-btn[data-cat]').forEach(b => {
-    const c = b.dataset.cat; if (style || c === 'todos' || c === 'mates') return;
-    const w = normalize(b.textContent).trim();
-    if (w && (has(w) || has(w.replace(/s$/, '')))) style = c;
-  });
-  if (!esRegalo && !budget && !style) return null;
-  if (!esRegalo && !budget && style === 'combos') return null; // "combos" solo → respuesta de combos de siempre
-
-  const que = GIFT_MATERIAL_TXT[style] || (style ? 'productos de ' + normalize((document.querySelector(`.cat-btn[data-cat="${style}"]`) || {}).textContent || '').trim() : '');
-  const wa = { text: '💬 Armar regalo por WhatsApp', url: WA_LINK };
-
-  // Regalo sin presupuesto ni estilo → pregunta presupuesto con botones (rangos en vivo)
-  if (esRegalo && !budget && !style) {
-    const combos = giftRecommend({ min: 0, max: Infinity }, 'combos', 2).items;
-    const txt = combos.length ? ' Los combos son los más elegidos porque vienen listos para usar: ' + combos.map(p => `${vizProdLink(p)} (<b>${vizFmt(p.price)}</b>)`).join(' o ') + '.' : '';
-    return {
-      text: `¡Un mate artesanal es el regalo perfecto! 🎁${txt}<br><br>¿Cuánto querés gastar? Te muestro lo que entra en tu presupuesto:`,
-      link: null,
-      postButtons: giftBrackets().map(br => ({ label: br.label, msg: 'Regalo ' + br.label.toLowerCase().replace(' – ', ' a ') }))
-    };
-  }
-  // Solo material o categoría, sin regalo ni presupuesto → todo lo disponible de eso
-  if (!esRegalo && !budget) {
-    const items = giftCatalog().filter(p => giftMatchStyle(p, style)).sort((a, z) => a.price - z.price);
-    if (!items.length) return { text: `Ahora no tenemos ${que} disponibles 😕 Escribinos y te avisamos cuando entren.`, link: wa, postButtons: null };
-    return { text: `Estos son los ${que} que tenemos 🧉<br>` + items.map(p => `${vizProdLink(p)} — <b>${vizFmt(p.price)}</b>${vizTag({ stock: stockFor(p.key) })}`).join('<br>') + '<br><br>Tocá uno para ver las fotos.', link: null, postButtons: null };
-  }
-  // Presupuesto y/o estilo → recomendación
-  const b = budget || { min: 0, max: Infinity };
-  const { items, note } = giftRecommend(b, style || 'cualquiera', 3);
-  const rango = !budget ? '' : b.max === Infinity ? ` de más de ${vizFmt(b.min)}` : b.min > 0 ? ` de ${vizFmt(b.min)} a ${vizFmt(b.max)}` : ` de hasta ${vizFmt(b.max)}`;
-  if (!items.length) return { text: `Por ahora no tenemos opciones${rango} 😕 Escribinos por WhatsApp y te armamos algo a medida.`, link: wa, postButtons: null };
-  const lineas = items.map(p => `• ${vizProdLink(p)} — <b>${vizFmt(p.price)}</b>${p.tag && p.tag !== 'Agotado' ? ` <i>(${p.tag.replace(' · Agotado', '').toLowerCase()})</i>` : ''}${vizTag({ stock: stockFor(p.key) })}`).join('<br>');
-  const intro = note ? note.replace(' en ese presupuesto', rango || ' en ese presupuesto')
-    : esRegalo ? `Para un regalo${rango}${style ? ` en ${que}` : ''}, estos son los que más pegan 🎁`
-    : `${style ? que.charAt(0).toUpperCase() + que.slice(1) : 'Opciones'}${rango} que tenemos disponibles 🧉`;
-  return { text: `${intro}<br>${lineas}<br><br>Tocá uno para ver las fotos.`, link: wa, postButtons: null };
-}
-
-const _getResponseOriginal = getResponse;
-getResponse = function (input) {
-  try {
-    const q = ' ' + normalize(input) + ' ';
-    const has = k => q.includes(' ' + normalize(k).trim() + ' ');
-    const esperaCurado = vizEsperaCurado; vizEsperaCurado = false;
-    // Producto puntual (ej: "¿hay vaquita?", "cuánto sale el torpedo")
-    let prod = null, prodScore = 0;
-    Object.entries(VIZ_ALIASES).forEach(([key, als]) => als.forEach(a => {
-      const sc = a.split(' ').length + 1;
-      if (has(a) && sc > prodScore) { prod = key; prodScore = sc; }
-    }));
-    const esCombo = has('combo') || has('combos');
-    const esCurado = ['curar', 'curado', 'curo', 'curarlo', 'estrenar', 'primer uso', 'preparar', 'es de calabaza', 'es de algarrobo'].some(has) ||
-      (esperaCurado && /^\s*(de\s+)?(calabaza|algarrobo)\s*$/.test(normalize(input)));
-    if (['curar', 'curado', 'curo', 'curarlo', 'estrenar', 'primer uso', 'preparar'].some(has) && !has('calabaza') && !has('algarrobo')) vizEsperaCurado = true;
-    if (prod && !esCombo && !esCurado) {
-      const p = vizProducts().find(x => x.key === prod) || vizProducts().find(x => x.key.startsWith(prod + '_'));
-      if (p) {
-        let estado;
-        if (p.stock === 0) estado = 'Ahora está <b>agotado</b> 😕 Si querés, te avisamos cuando vuelva a entrar.';
-        else if (p.stock === 1) estado = '¡Queda <b>una sola unidad</b>! Si lo querés, no lo dejes pasar 🔥';
-        else if (p.stock === 2 || p.stock === 3) estado = `Quedan solo <b>${p.stock} unidades</b> 🔥`;
-        else estado = 'Tenemos stock disponible 🤎';
-        const link = p.stock === 0
-          ? { text: '🔔 Avisame cuando vuelva', url: 'https://wa.me/5491150998752?text=' + encodeURIComponent(`Hola Fogón! Vi que el "${p.name}" está agotado. ¿Me avisan cuando vuelva a entrar? 🧉`) }
-          : { text: '💬 Consultar por WhatsApp', url: 'https://wa.me/5491150998752?text=' + encodeURIComponent(`Hola Fogón! Quiero consultar por el ${p.name} (${vizFmt(p.price)}).`) };
-        return { text: `<b>${p.name}</b> — ${vizFmt(p.price)}${p.old ? ` (antes ${p.old})` : ''}.<br>${estado}`, link, postButtons: null };
-      }
-    }
-    // Regalos / presupuesto / "¿tienen de algarrobo?" → recomendación en vivo (no el video de curado)
-    if (!esCurado) { const r = vizRegalo(input); if (r) return r; }
-    if (!esCurado && VIZ_STOCK_KEYS.some(has)) {
-      return { text: VIZ_LIVE.stock(), link: { text: '💬 Consultar por WhatsApp', url: WA_LINK }, postButtons: null };
-    }
-    // Respuestas generales: se mantiene la lógica original, pero con datos en vivo
-    const nq = normalize(input);
-    let best = null, bestScore = 0;
-    for (const entry of KB) {
-      let score = 0;
-      for (const k of entry.keys) { if (nq.includes(normalize(k))) score += k.split(' ').length; }
-      if (score > bestScore) { bestScore = score; best = entry; }
-    }
-    const gen = best && VIZ_KB_MAP[best.keys[0]];
-    if (gen) return { text: VIZ_LIVE[gen](), link: best.link || null, postButtons: best.postButtons || null };
-  } catch (e) { console.warn('[Vizcachita] respuesta en vivo falló:', e.message); }
-  return _getResponseOriginal(input);
-};
 </script>
 <script>
 // Celular: el look "agotado" aparece al apoyar el dedo sobre un producto sin stock y se va al soltar (o al tocar otra cosa).
@@ -5666,6 +5531,57 @@ document.addEventListener('click', function (e) {
   }
 
   function medir(src, im) { if (im.naturalWidth) medidas[src] = { w: im.naturalWidth, h: im.naturalHeight }; }
+  // PATCH42: en la compu y la tablet, encima de cada foto real aparece la misma foto con los costados agrandados con IA (carpeta
+  // ancho/): la foto real queda entera al medio, la IA solo completa los costados. Solo si el recuadro es más ancho que la foto;
+  // en el celular, nunca. La foto real sigue abajo: de ahí mide el visor y ahí vuelve al cerrarlo. [ancho, alto, x0, x1] de cada una.
+  const ANCHA = { 'bombilla-pico-de-loro-acero-inoxidable.jpeg': [1240, 1500, 57, 1182], 'canasta-matera-marron-1.jpg': [1314, 1500, 94, 1219], 'canasta-matera-marron-2.jpg': [1430, 1500, 152, 1277], 'canasta-matera-marron-3.jpg': [1426, 1500, 150, 1275], 'canasta-matera-negra-1.jpg': [1326, 1500, 100, 1225], 'canasta-matera-negra-2.jpg': [1458, 1500, 166, 1291], 'canasta-matera-negra-3.jpg': [1434, 1500, 81, 1353], 'mate-camionero-4-patas-1.jpeg': [1476, 1500, 175, 1300], 'mate-camionero-4-patas-2.jpeg': [1424, 1500, 149, 1274], 'mate-camionero-4-patas-3.jpeg': [1494, 1500, 184, 1309], 'mate-camionero-4-patas-4.jpeg': [1478, 1500, 176, 1301], 'mate-camionero-4-patas-5.jpeg': [1488, 1500, 181, 1306], 'mate-camionero-algarrobo-1.jpeg': [1494, 1500, 184, 1309], 'mate-camionero-algarrobo-2.jpeg': [1412, 1500, 143, 1268], 'mate-criollo-calabaza-cuero-1.jpeg': [1470, 1500, 172, 1297], 'mate-criollo-calabaza-cuero-2.jpeg': [1494, 1500, 184, 1309], 'mate-galleta-1.jpeg': [1366, 1500, 120, 1245], 'mate-galleta-2.jpeg': [1430, 1500, 152, 1277], 'mate-galleta-3.jpeg': [1482, 1500, 178, 1303], 'mate-imperial-algarrobo-1.jpeg': [1476, 1500, 175, 1300], 'mate-imperial-algarrobo-2.jpeg': [1266, 1500, 182, 1084], 'mate-imperial-algarrobo-3.jpeg': [1314, 1500, 248, 1066], 'mate-imperial-alpaca-1.jpeg': [1476, 1500, 175, 1300], 'mate-imperial-alpaca-2.jpeg': [1410, 1500, 142, 1267], 'mate-imperial-calabaza-cuero-negro-1.jpeg': [1494, 1500, 184, 1309], 'mate-imperial-calabaza-cuero-negro-2.jpeg': [1458, 1500, 166, 1291], 'mate-imperial-cuero-crudo-con-base-1.jpeg': [1486, 1500, 180, 1305], 'mate-imperial-cuero-crudo-con-base-2.jpeg': [1472, 1500, 173, 1298], 'mate-imperial-cuero-crudo-con-base-3.jpeg': [1424, 1500, 149, 1274], 'mate-torpedo-cuero-crudo-1.jpeg': [1494, 1500, 184, 1309], 'mate-torpedo-cuero-crudo-2.jpeg': [1494, 1500, 184, 1309], 'mate-torpedo-cuero-crudo-3.jpeg': [1456, 1500, 165, 1290], 'mate-torpedo-cuero-virola-acero-1.jpeg': [1462, 1500, 168, 1293], 'mate-torpedo-cuero-virola-acero-2.jpeg': [1432, 1500, 153, 1278], 'mate-vaquita-algarrobo-pintado-1.jpeg': [1494, 1500, 184, 1309], 'mate-vaquita-algarrobo-pintado-2.jpeg': [1494, 1500, 184, 1309], 'yerbera-fogon-gamuza-1.jpeg': [1494, 1500, 184, 1309], 'yerbera-fogon-gamuza-2.jpeg': [1338, 1500, 106, 1231], 'yerbera-fogon-gamuza-3.jpeg': [1390, 1500, 132, 1257], 'yerbera-fogon-gamuza-4.jpeg': [1274, 1500, 74, 1199] };
+  const iaCaja = () => { const w = pista.clientWidth, h = pista.clientHeight; return w > 0 && h > 0 ? w / h : 0; };
+  const iaSirve = (a, ab) => !enCel && ab > 0 && ab >= (a[3] - a[2]) / a[1] + 0.04;
+  function iaAjustar(s, k, ab) {
+    const ov = s.querySelector('.ficha-ia'), a = ANCHA[fotos[k]];
+    if (!ov || !a) return;
+    const ok = iaSirve(a, ab);
+    ov.hidden = !ok;
+    ov.style.objectFit = ab <= a[0] / a[1] ? 'cover' : 'contain';
+    const f = s.querySelector('.ficha-slide-fondo');
+    if (f) f.style.backgroundImage = `url("${ok && ov.classList.contains('lista') ? ov.dataset.url : fotos[k]}")`;
+  }
+  function iaCargar(k, ab) {
+    const s = pista.children[k], src = fotos[k], a = src && ANCHA[src];
+    if (!s || !a) return;
+    if (!s.querySelector('.ficha-ia')) {
+      if (!iaSirve(a, ab)) return;
+      const ov = document.createElement('img'), url = 'ancho/' + src.replace(/\.[a-z]+$/i, '') + '.jpg';
+      ov.className = 'ficha-ia'; ov.alt = ''; ov.setAttribute('aria-hidden', 'true'); ov.decoding = 'async'; ov.draggable = false;
+      ov.dataset.url = url;
+      const listo = () => {
+        if (ov.classList.contains('lista') || !ov.naturalWidth) return;
+        ov.classList.add('lista');
+        iaAjustar(s, Array.prototype.indexOf.call(pista.children, s), iaCaja());
+      };
+      ov.addEventListener('load', () => { (ov.decode ? ov.decode() : Promise.resolve()).catch(() => {}).then(listo); });
+      ov.src = url;
+      s.appendChild(ov);
+      if (ov.complete && ov.naturalWidth) { ov.classList.add('ya'); listo(); }
+    }
+    iaAjustar(s, k, ab);
+  }
+  function iaCerca() {
+    if (!activa) return;
+    const ab = iaCaja();
+    for (let k = actual - 1; k <= actual + 1; k++) iaCargar(k, ab);
+  }
+  function iaTodas() {
+    if (!activa) return;
+    const ab = iaCaja();
+    Array.prototype.forEach.call(pista.children, (s, k) => iaAjustar(s, k, ab));
+    iaCerca();
+  }
+  let iaCuadro = 0;
+  window.addEventListener('resize', () => {
+    if (!activa || iaCuadro) return;
+    iaCuadro = requestAnimationFrame(() => { iaCuadro = 0; iaTodas(); });
+  });
   function armarCarrusel(lista) {
     fotos = Array.isArray(lista) ? lista.slice() : [];
     actual = 0; destino = -1;
@@ -5701,8 +5617,10 @@ document.addEventListener('click', function (e) {
     puntos.hidden = fotos.length < 2;
     pista.scrollLeft = 0;
     pintar();
+    requestAnimationFrame(iaCerca);
   }
   function pintar() {
+    iaCerca();
     Array.prototype.forEach.call(puntos.children, (d, k) => d.classList.toggle('on', k === actual));
     if (flechaAnt) flechaAnt.disabled = actual <= 0;
     if (flechaSig) flechaSig.disabled = actual >= fotos.length - 1;
@@ -6355,10 +6273,11 @@ document.addEventListener('click', function (e) {
   // 7) Botones flotantes: al bajar se esconden, al subir (o cerca de arriba y del final) vuelven
   const chica = window.matchMedia('(max-width: 900px)');
   const mostrar = () => raiz.classList.remove('ui-oculta');
-  let yAnt = window.pageYOffset, acum = 0;
+  let yAnt = window.pageYOffset, acum = 0, carritoVolando = 0;
   window.addEventListener('scroll', () => {
     const y = window.pageYOffset, d = y - yAnt;
     yAnt = y;
+    if (performance.now() < carritoVolando) { mostrar(); acum = 0; return; }
     if (!chica.matches) { mostrar(); return; }
     if (raiz.classList.contains('hoja-abierta') || raiz.classList.contains('ficha-abierta') || raiz.classList.contains('menu-abierto')) return;
     const chat = document.getElementById('chatWindow');
@@ -6373,6 +6292,9 @@ document.addEventListener('click', function (e) {
 
   // 8) Al agregar: "✓ Agregado" en el botón, una vibración cortita (Android) y la foto vuela hasta donde queda el carrito
   if (typeof window.flyToCart === 'function') {
+    let ultimoNombre = '';
+    const agregarAntes = window.addToCart;
+    if (typeof agregarAntes === 'function') window.addToCart = function (key, name) { ultimoNombre = String(name || ''); return agregarAntes.apply(this, arguments); };
     window.flyToCart = function (originEl, img) {
       if (originEl && originEl.classList && (originEl.classList.contains('add-to-cart-btn') || originEl.classList.contains('gallery-detail-cart-btn'))) {
         originEl.classList.remove('agregado'); void originEl.offsetWidth; originEl.classList.add('agregado');
@@ -6380,32 +6302,140 @@ document.addEventListener('click', function (e) {
         originEl.fogonAgregado = setTimeout(() => originEl.classList.remove('agregado'), 1300);
       }
       try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+      // PATCH42: la foto del producto se levanta, vuela en curva hasta el carrito achicándose hasta ser un circulito, el carrito
+      // la recibe con un rebote (y el número salta) y arriba aparece el aviso "Agregado al carrito" con el nombre y "Ver carrito".
       const cont = document.querySelector('.float-btns'), fab = document.getElementById('cartFab');
-      const dy = cont ? yDe(cont) : 0;
+      const nombre = ultimoNombre; ultimoNombre = '';
+      carritoVolando = performance.now() + 1700;
       mostrar();
-      if (!fab) return;
-      const cr = fab.getBoundingClientRect();
+      if (!fab || !cont) { avisar(nombre); return; }
+      cont.classList.add('cart-arriba');
+      clearTimeout(cont.fogonArriba);
+      // Después vuelve a su lugar; en el celular, con la ficha abierta, se va suave (si no, desaparecería de golpe)
+      cont.fogonArriba = setTimeout(() => {
+        const suave = anima && !quieto.matches && esCel.matches && fichaAbierta();
+        const ida = suave ? cont.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }) : null;
+        const listo = () => { cont.classList.remove('cart-arriba'); if (ida) ida.cancel(); };
+        if (ida) ida.onfinish = listo; else listo();
+      }, 1700);
+      const dy = yDe(cont), cr = fab.getBoundingClientRect();
       const tx = cr.left + cr.width / 2, ty = cr.top + cr.height / 2 - dy;
-      let sx = tx, sy = ty;
-      if (originEl && originEl.getBoundingClientRect) { const r = originEl.getBoundingClientRect(); sx = r.left + r.width / 2; sy = r.top + r.height / 2; }
+      const llega = () => { rebotar(fab); avisar(nombre); };
+      if (!anima || quieto.matches) { llega(); return; }
+      // De dónde sale: la foto de la tarjeta, o la foto que se está viendo en la ficha; si no, el botón
+      let foto = null, url = img;
+      if (originEl && originEl.closest) {
+        const tarjeta = originEl.closest('.product-card');
+        if (tarjeta) foto = tarjeta.querySelector('.product-img');
+        else if (originEl.closest('#galleryModal')) {
+          const pista = document.getElementById('fichaPista');
+          if (pista && pista.children.length) {
+            const k = Math.min(pista.children.length - 1, Math.max(0, Math.round(pista.scrollLeft / Math.max(1, pista.clientWidth))));
+            foto = pista.children[k].querySelector('img');
+          }
+        }
+      }
+      // Sale de la parte de la foto que se ve en pantalla, debajo de la barra de arriba (si casi no se ve, sale del botón)
+      const enFicha = !!(originEl && originEl.closest && originEl.closest('#galleryModal'));
+      const barra = enFicha ? null : document.getElementById('main-nav');
+      const rn = barra && barra.getBoundingClientRect();
+      const techo = rn && rn.top <= 1 && rn.bottom > 0 ? rn.bottom : 0;
+      let sx, sy, lado;
+      const rf = foto && foto.getBoundingClientRect();
+      const vi = rf ? Math.max(rf.left, 0) : 0, vd = rf ? Math.min(rf.right, window.innerWidth) : 0;
+      const va = rf ? Math.max(rf.top, techo) : 0, vb = rf ? Math.min(rf.bottom, window.innerHeight) : 0;
+      if (rf && vd - vi > 60 && vb - va > 90) {
+        lado = Math.min(vd - vi, vb - va, 220);
+        sx = (vi + vd) / 2; sy = (va + vb) / 2;
+        url = foto.currentSrc || foto.src || img;
+      } else if (originEl && originEl.getBoundingClientRect) {
+        const r = originEl.getBoundingClientRect();
+        lado = 72; sx = r.left + r.width / 2; sy = r.top + r.height / 2;
+      } else { llega(); return; }
       const vuela = document.createElement('img');
-      vuela.src = img; vuela.className = 'cart-flyer'; vuela.alt = '';
-      vuela.style.left = sx + 'px'; vuela.style.top = sy + 'px';
+      vuela.className = 'cart-volador'; vuela.alt = ''; vuela.src = url; vuela.decoding = 'sync';
+      vuela.style.width = vuela.style.height = lado + 'px';
+      vuela.style.left = (sx - lado / 2) + 'px'; vuela.style.top = (sy - lado / 2) + 'px';
       document.body.appendChild(vuela);
-      const mx = (sx + tx) / 2, my = Math.min(sy, ty) - 90;
-      const fin = () => {
-        vuela.remove();
+      // Curva: sube un poco y cae sobre el carrito, sin pasar por arriba de la barra; el paso es suave al salir y al llegar
+      const fin = 30 / lado, ex = tx - sx, ey = ty - sy, alto = Math.max(70, Math.hypot(ex, ey) * 0.28);
+      const sube = Math.max(0, Math.min(10, sy - lado * 0.53 - techo));
+      const p0 = [0, -sube], p2 = [ex, ey], p1 = [ex * 0.42, Math.max(Math.min(p0[1], ey) - alto, techo + 24 - sy)];
+      const cuadros = [
+        { transform: 'translate(0px, 0px) scale(1) rotate(0deg)', borderRadius: '10%', opacity: 1, offset: 0, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' },
+        { transform: `translate(0px, ${-sube}px) scale(1.06) rotate(0deg)`, borderRadius: '10%', opacity: 1, offset: 0.14 }
+      ];
+      const N = 22;
+      for (let i = 1; i <= N; i++) {
+        const u = i / N, t = u * u * (3 - 2 * u), a = 1 - t;
+        const x = a * a * p0[0] + 2 * a * t * p1[0] + t * t * p2[0], y = a * a * p0[1] + 2 * a * t * p1[1] + t * t * p2[1];
+        const s = 1.06 + (fin - 1.06) * Math.pow(t, 0.85), giro = -7 * Math.sin(Math.PI * t);
+        cuadros.push({ transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${s.toFixed(4)}) rotate(${giro.toFixed(2)}deg)`,
+          borderRadius: (10 + 40 * Math.min(1, t * 1.25)).toFixed(1) + '%', opacity: u > 0.9 ? 0.9 : 1, offset: 0.14 + 0.86 * u });
+      }
+      const a = vuela.animate(cuadros, { duration: 860, fill: 'forwards' });
+      a.onfinish = () => { vuela.remove(); llega(); };
+      a.oncancel = () => vuela.remove();
+    };
+
+    // El carrito recibe: rebote con resorte, el número salta y una onda dorada
+    function rebotar(fab) {
+      if (!anima || quieto.matches) {
         fab.classList.remove('cart-fab-bump'); void fab.offsetWidth; fab.classList.add('cart-fab-bump');
         setTimeout(() => fab.classList.remove('cart-fab-bump'), 350);
-      };
-      if (!anima || quieto.matches) { fin(); return; }
-      const a = vuela.animate([
-        { transform: 'translate(-50%, -50%) scale(1)', opacity: 1, offset: 0, easing: 'ease-in' },
-        { transform: `translate(${mx - sx}px, ${my - sy}px) translate(-50%, -50%) scale(0.75)`, opacity: 1, offset: 0.5, easing: 'ease-out' },
-        { transform: `translate(${tx - sx}px, ${ty - sy}px) translate(-50%, -50%) scale(0.15)`, opacity: 0.3, offset: 1 }
-      ], { duration: 650, fill: 'forwards' });
-      a.onfinish = fin;
-    };
+        return;
+      }
+      fab.animate([
+        { transform: 'scale(1)' }, { transform: 'scale(1.24)', offset: 0.3 }, { transform: 'scale(0.93)', offset: 0.6 },
+        { transform: 'scale(1.04)', offset: 0.82 }, { transform: 'scale(1)' }
+      ], { duration: 620, easing: 'ease-out' });
+      const num = document.getElementById('cartFabBadge');
+      if (num && num.style.display !== 'none') num.animate([{ transform: 'scale(0.6)' }, { transform: 'scale(1.3)', offset: 0.5 }, { transform: 'scale(1)' }],
+        { duration: 420, easing: 'ease-out' });
+      const onda = document.createElement('span');
+      onda.className = 'cart-onda';
+      fab.appendChild(onda);
+      const o = onda.animate([{ transform: 'scale(1)', opacity: 0.75 }, { transform: 'scale(1.9)', opacity: 0 }], { duration: 700, easing: 'ease-out' });
+      o.onfinish = o.oncancel = () => onda.remove();
+    }
+
+    // Aviso de vidrio arriba: "Agregado al carrito", el nombre y "Ver carrito". Se va solo; se frena con el mouse encima y se
+    // puede cerrar deslizándolo para arriba. Con la ficha abierta no muestra "Ver carrito" (el carrito quedaría debajo).
+    let aviso = null, avisoReloj = 0, encima = false;
+    function cerrarAviso() { clearTimeout(avisoReloj); if (aviso) { aviso.classList.remove('show'); aviso.style.transform = ''; } }
+    function programar(ms) { clearTimeout(avisoReloj); avisoReloj = setTimeout(() => { if (!encima) cerrarAviso(); }, ms); }
+    function avisar(nombre) {
+      if (!aviso) {
+        aviso = document.createElement('div');
+        aviso.className = 'cart-aviso';
+        aviso.setAttribute('role', 'status');
+        aviso.setAttribute('aria-live', 'polite');
+        aviso.innerHTML = '<span class="cart-aviso-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7.5"/></svg></span>' +
+          '<span class="cart-aviso-txt"><b>Agregado al carrito</b><small></small></span>' +
+          '<button type="button" class="cart-aviso-ver">Ver carrito</button>';
+        document.body.appendChild(aviso);
+        aviso.querySelector('.cart-aviso-ver').addEventListener('click', () => { cerrarAviso(); if (typeof window.openCart === 'function') window.openCart(); });
+        aviso.addEventListener('mouseenter', () => { encima = true; clearTimeout(avisoReloj); });
+        aviso.addEventListener('mouseleave', () => { encima = false; programar(1400); });
+        let y0 = null;
+        aviso.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !e.target.closest('button')) y0 = e.clientY; });
+        aviso.addEventListener('pointermove', e => {
+          if (y0 === null) return;
+          const d = Math.min(0, e.clientY - y0);
+          aviso.style.transition = 'none'; aviso.style.transform = `translateY(${d}px)`;
+          if (d < -28) { y0 = null; aviso.style.transition = ''; cerrarAviso(); }
+        });
+        const suelta = () => { if (y0 === null) return; y0 = null; aviso.style.transition = ''; aviso.style.transform = ''; };
+        aviso.addEventListener('pointerup', suelta); aviso.addEventListener('pointercancel', suelta);
+      }
+      const chico = aviso.querySelector('small');
+      chico.textContent = nombre || '';
+      chico.hidden = !nombre;
+      aviso.classList.remove('show'); void aviso.offsetWidth; aviso.classList.add('show');
+      programar(2800);
+    }
+    const abrirCarrito = window.openCart;
+    if (typeof abrirCarrito === 'function') window.openCart = function () { cerrarAviso(); return abrirCarrito.apply(this, arguments); };
   }
 
   // 9) Fotos de productos, categorías y Ronda: aparecen suaves cuando terminan de cargar
@@ -6502,6 +6532,120 @@ document.addEventListener('click', function (e) {
     if (!b || b.disabled || b.classList.contains('active') || b.classList.contains('no-more-stock') || b.classList.contains('cart-qty-max')) return;
     toque();
   }, true);
+})();
+</script>
+<script>
+// MAPA DE FOGONEROS (PATCH42, 06/12): provincias reales en cuero. Se encienden las que tienen fogoneros, con una brasa en cada
+// ciudad, su nombre al lado y la lista de ciudades. Los datos vienen del Sheet (pestaña WEB, columnas Lugar | Fogoneros, los manda
+// fogonMapa); si no llegan, quedan los fijos de acá. Tocar o pasar el mouse por una brasa (o por la ciudad en la lista) la marca.
+(function () {
+  const svg = document.querySelector('#rondaMapWrap svg.mapa-nuevo');
+  const capa = document.getElementById('mapaCapa'), lista = document.getElementById('rondaMapLista');
+  if (!svg || !capa) return;
+  const FIJO = [{ nombre: 'Buenos Aires', n: 46 }, { nombre: 'Tandil', n: 1 }, { nombre: 'Córdoba', n: 1 }];
+  // Provincia que se enciende para cada lugar (Buenos Aires prende la provincia y la Capital)
+  const PROV = { 'BUENOS AIRES': 'BA DF', 'CABA': 'DF', 'CAPITAL FEDERAL': 'DF', 'GRAN BUENOS AIRES': 'BA', 'LA PLATA': 'BA', 'MAR DEL PLATA': 'BA',
+    'TANDIL': 'BA', 'BAHIA BLANCA': 'BA', 'PILAR': 'BA', 'TIGRE': 'BA', 'NORDELTA': 'BA', 'CORDOBA': 'CB', 'ROSARIO': 'SF', 'SANTA FE': 'SF',
+    'MENDOZA': 'MZ', 'SAN JUAN': 'SJ', 'SAN LUIS': 'SL', 'LA RIOJA': 'LR', 'CATAMARCA': 'CT', 'TUCUMAN': 'TM', 'SALTA': 'SA', 'JUJUY': 'JY',
+    'SANTIAGO DEL ESTERO': 'SE', 'CHACO': 'CC', 'RESISTENCIA': 'CC', 'CORRIENTES': 'CN', 'MISIONES': 'MN', 'POSADAS': 'MN', 'FORMOSA': 'FM',
+    'ENTRE RIOS': 'ER', 'PARANA': 'ER', 'LA PAMPA': 'LP', 'SANTA ROSA': 'LP', 'NEUQUEN': 'NQ', 'RIO NEGRO': 'RN', 'VIEDMA': 'RN',
+    'BARILOCHE': 'RN', 'CHUBUT': 'CH', 'RAWSON': 'CH', 'COMODORO RIVADAVIA': 'CH', 'SANTA CRUZ': 'SC', 'RIO GALLEGOS': 'SC',
+    'TIERRA DEL FUEGO': 'TF', 'USHUAIA': 'TF' };
+  const ns = 'http://www.w3.org/2000/svg';
+  const f = v => String(Math.round(v * 10) / 10);
+  const norm = v => String(v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toUpperCase().replace(/\s+/g, ' ');
+  const coords = l => (typeof MAPA_LUGARES !== 'undefined' ? MAPA_LUGARES[norm(l.nombre)] : null);
+  const xy = ([lat, lon]) => [148.7 + (lon + 58.38) * 9.6, 161.2 + (-34.60 - lat) * 12.1];
+  const chico = window.matchMedia('(max-width: 720px)');
+  const nuevo = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  let pines = [];
+
+  function marcar(i, si) {
+    const p = pines[i];
+    if (p) p.g.classList.toggle('activo', si);
+    if (lista && lista.children[i]) lista.children[i].classList.toggle('activo', si);
+  }
+  function pintar() {
+    const base = Array.isArray(window.fogonLugares) && window.fogonLugares.length ? window.fogonLugares : FIJO;
+    const lugares = base.filter(l => l && l.n > 0 && coords(l)).slice().sort((a, b) => b.n - a.n);
+    capa.textContent = '';
+    pines = [];
+    svg.querySelectorAll('.mapa-prov.on').forEach(p => p.classList.remove('on'));
+    lugares.forEach(l => (PROV[norm(l.nombre)] || '').split(' ').forEach(c => {
+      const p = c && svg.querySelector('.mapa-prov[data-prov="' + c + '"]');
+      if (p) p.classList.add('on');
+    }));
+    const pts = lugares.map(l => ({ l, p: xy(coords(l)) }));
+    // Arcos punteados desde la ciudad con más fogoneros hasta las demás
+    if (pts.length > 1) {
+      const arcos = nuevo('g', { class: 'mapa-arcos' }), [x0, y0] = pts[0].p;
+      pts.slice(1).forEach(({ p: [x1, y1] }) => {
+        const dx = x1 - x0, dy = y1 - y0, k = 0.22;
+        if (Math.hypot(dx, dy) < 4) return;
+        const cx = (x0 + x1) / 2 - dy * k, cy = (y0 + y1) / 2 + dx * k;
+        arcos.appendChild(nuevo('path', { class: 'mapa-arco', d: `M${f(x0)} ${f(y0)}Q${f(cx)} ${f(cy)} ${f(x1)} ${f(y1)}` }));
+      });
+      capa.appendChild(arcos);
+    }
+    // Una brasa por ciudad (la más grande, más grande), con un círculo invisible más amplio para tocarla con el dedo
+    pts.forEach(({ l, p: [x, y] }, i) => {
+      const grande = i === 0, r = grande ? 3.8 : 2.7;
+      const texto = `${l.nombre}: ${l.n} ${l.n === 1 ? 'fogonero' : 'fogoneros'}`;
+      const g = nuevo('g', { class: 'map-pin-group mapa-fogon', tabindex: '0', role: 'button', 'aria-label': texto });
+      const halo = nuevo('circle', { class: 'mapa-halo', cx: f(x), cy: f(y), r: grande ? 15 : 10 });
+      halo.style.animationDelay = (-0.9 * i) + 's';
+      const brasa = nuevo('circle', { class: 'mapa-brasa', cx: f(x), cy: f(y), r: r });
+      g.appendChild(halo); g.appendChild(brasa);
+      g.appendChild(nuevo('circle', { class: 'mapa-toque', cx: f(x), cy: f(y), r: 9 }));
+      const ver = () => { showMapTooltip({ currentTarget: brasa }, l.nombre, l.n); pines.forEach((_, k) => marcar(k, k === i)); };
+      const soltar = () => { hideMapTooltip(); marcar(i, false); };
+      g.addEventListener('mouseenter', ver); g.addEventListener('click', ver); g.addEventListener('focus', ver);
+      g.addEventListener('mouseleave', soltar); g.addEventListener('blur', soltar);
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ver(); } });
+      capa.appendChild(g);
+      pines.push({ g, x, y, r, l });
+    });
+    // Nombres al lado de cada brasa: a la izquierda si entra; si no, a la derecha, arriba o abajo (sin pisarse)
+    const tam = chico.matches ? 11.5 : 9.5, ocupado = pines.map(({ x, y, r }) => [x - r - 1, y - r - 1, x + r + 1, y + r + 1]);
+    pines.forEach(({ x, y, r, l }) => {
+      const t = nuevo('text', { class: 'mapa-nombre', 'aria-hidden': 'true' });
+      t.style.fontSize = tam + 'px';
+      t.textContent = l.nombre;
+      capa.appendChild(t);
+      let w = 0;
+      try { w = t.getComputedTextLength(); } catch (e) {}
+      if (!w) w = l.nombre.length * tam * 0.56;
+      const h = tam, d = r + 3.4, base = y + h * 0.34;
+      const lados = [
+        ['end', x - d, base, [x - d - w, base - h * 0.95, x - d, base + h * 0.2]],
+        ['start', x + d, base, [x + d, base - h * 0.95, x + d + w, base + h * 0.2]],
+        ['middle', x, y - d - 1, [x - w / 2, y - d - 1 - h * 0.95, x + w / 2, y - d - 1 + h * 0.2]],
+        ['middle', x, y + d + h * 0.8, [x - w / 2, y + d - h * 0.15, x + w / 2, y + d + h]]
+      ];
+      const choca = b => b[0] < 1 || b[2] > 199 || b[1] < 1 || b[3] > 417 || ocupado.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+      const lado = lados.find(o => !choca(o[3])) || lados[0];
+      t.setAttribute('text-anchor', lado[0]); t.setAttribute('x', f(lado[1])); t.setAttribute('y', f(lado[2]));
+      ocupado.push(lado[3]);
+    });
+    // La lista de ciudades, al lado del mapa (en el celular, abajo)
+    if (lista) {
+      lista.innerHTML = '';
+      pines.forEach(({ l }, i) => {
+        const li = document.createElement('li');
+        li.innerHTML = '<span class="mapa-punto" aria-hidden="true"></span><span class="mapa-lugar"></span><span class="mapa-n"></span>';
+        li.querySelector('.mapa-lugar').textContent = l.nombre;
+        li.querySelector('.mapa-n').innerHTML = l.n + ' <small>' + (l.n === 1 ? 'fogonero' : 'fogoneros') + '</small>';
+        li.addEventListener('mouseenter', () => marcar(i, true));
+        li.addEventListener('mouseleave', () => marcar(i, false));
+        lista.appendChild(li);
+      });
+      lista.hidden = !pines.length;
+    }
+  }
+  document.addEventListener('fogonlugares', pintar);
+  if (chico.addEventListener) chico.addEventListener('change', pintar); else if (chico.addListener) chico.addListener(pintar);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(pintar).catch(() => {});
+  pintar();
 })();
 </script>
 <script data-goatcounter="https://fogon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
