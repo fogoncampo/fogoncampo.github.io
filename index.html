@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1C120B" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F2EAD8">
 <meta name="google-site-verification" content="pQddaT3V3izqndNAbdZxaZxinTZEQPHYO6njQ4-djlQ" />
 <title>Fogón Mates — Mates de calabaza y algarrobo, combos y yerberas</title>
@@ -2684,6 +2685,291 @@ body::before { z-index: 190; }
 }
 /* Ficha: mientras baja la foto grande, se ve la de la tarjeta (ya está en el teléfono) */
 .ficha-slide img.ficha-previa { pointer-events: none; }
+/* ── PATCH44 (07/12): pago con transferencia, carrito con gestos, fotos que se deslizan en las tarjetas y brillo de carga ── */
+/* Pago con transferencia (alias de Brubank) */
+.pago-transf { margin-top: 1.2rem; }
+.pago-transf-btn { width: 100%; min-height: 54px; padding: 1rem; border: 0; border-radius: 14px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  background: var(--brown-dark); color: var(--cream); box-shadow: 0 6px 18px rgba(58, 36, 25, 0.22);
+  font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  -webkit-tap-highlight-color: transparent; transition: transform 0.15s ease, filter 0.3s; }
+.pago-transf-btn svg { width: 18px; height: 18px; flex: none; }
+.pago-transf-btn:active { transform: scale(0.98); }
+@media (hover: hover) { .pago-transf-btn:hover { filter: brightness(1.18); } }
+@media (max-width: 600px) { .pago-transf-btn { font-size: 0.95rem; letter-spacing: 0.05em; padding-inline: 0.8rem; } }
+.pago-transf-btn[hidden], .cart-summary .cart-checkout-btn[hidden] { display: none; }
+.pago-transf + .cart-checkout-btn { margin-top: 0.75rem; }
+.pago-transf-panel { padding: 1.05rem 1rem 1rem; border-radius: 18px; background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(58, 36, 25, 0.14); animation: pagoAparece 0.32s cubic-bezier(0.32, 0.72, 0, 1); }
+@keyframes pagoAparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.pago-transf-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.55rem; }
+.pago-transf-cab b { font-family: 'Playfair Display', serif; font-size: 1.08rem; color: var(--brown-dark); }
+.pago-transf-volver { flex: none; padding: 0.55rem 0.2rem; margin: -0.55rem -0.2rem; border: 0; background: none; cursor: pointer;
+  font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; color: var(--brown-light); text-decoration: underline; text-underline-offset: 3px; }
+.pago-transf-monto { margin: 0 0 0.6rem; font-size: 1.05rem; color: var(--text-mid); }
+.pago-transf-monto b { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 900; color: var(--ember); }
+.alias-caja { display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.45rem 0.45rem 1.05rem; border-radius: 14px;
+  background: var(--brown-dark); box-shadow: inset 0 0 0 1px rgba(212, 175, 112, 0.28); }
+.alias-texto { flex: 1; min-width: 0; font-family: 'Playfair Display', serif; font-size: clamp(1.12rem, 6.1vw, 1.45rem); font-weight: 700; color: var(--cream);
+  letter-spacing: 0.02em; white-space: nowrap; -webkit-user-select: all; user-select: all; }
+.alias-copiar { flex: none; min-width: 104px; min-height: 46px; padding: 0 1rem; border: 0; border-radius: 11px; cursor: pointer;
+  background: var(--gold-light); color: var(--brown-dark); font-family: 'Cormorant Garamond', serif; font-size: 0.98rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; -webkit-tap-highlight-color: transparent; transition: background-color 0.25s ease, transform 0.15s ease; }
+.alias-copiar:active { transform: scale(0.96); }
+.alias-copiar.ok { background: var(--cream); }
+.pago-transf-nota { margin: 0.65rem 0 0; font-size: 0.92rem; line-height: 1.45; color: var(--brown-light); }
+.pago-transf-envio { margin: 0.35rem 0 0; font-size: 0.92rem; line-height: 1.45; color: var(--text-mid); }
+.pago-transf-panel .cart-checkout-btn { margin-top: 0.9rem; }
+.pago-transf-panel .cart-checkout-btn svg { width: 16px; height: 16px; flex: none; }
+
+/* Carrito: deslizar un producto a la izquierda lo quita, con "Deshacer" */
+.cart-item.deslizable { display: block; position: relative; padding: 0; gap: 0; overflow: hidden; }
+.cart-item-mover { position: relative; z-index: 1; display: flex; gap: 0.9rem; align-items: center; padding: 0.8rem 0;
+  touch-action: pan-y; will-change: transform; }
+.cart-item.moviendo .cart-item-mover, .cart-item.saliendo .cart-item-mover { background: #EFE3CD; border-radius: 0 14px 14px 0; }
+.cart-item-quitar { position: absolute; inset: 1px 0; z-index: 0; display: flex; align-items: center; justify-content: flex-end;
+  padding-right: 1.1rem; border-radius: 14px; background: var(--ember); color: var(--cream); opacity: 0;
+  font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  transition: background-color 0.2s ease; pointer-events: none; }
+.cart-item-quitar span { display: flex; align-items: center; gap: 0.4rem; transition: transform 0.2s ease; }
+.cart-item-quitar svg { width: 17px; height: 17px; }
+.cart-item.moviendo .cart-item-quitar, .cart-item.saliendo .cart-item-quitar { opacity: 1; }
+.cart-item.armado .cart-item-quitar { background: var(--ember-dark); }
+.cart-item.armado .cart-item-quitar span { transform: scale(1.08); }
+.cart-deshacer { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 3; width: min(440px, calc(100% - 28px));
+  display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.5rem 0.5rem 0.5rem 1.1rem;
+  border-radius: 16px; background: rgba(42, 26, 16, 0.94); color: var(--cream); box-shadow: 0 12px 34px rgba(18, 10, 4, 0.35);
+  -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%);
+  transform: translate(-50%, calc(100% + 40px)); opacity: 0; visibility: hidden; pointer-events: none;
+  transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.25s ease, visibility 0s linear 0.38s; }
+.cart-deshacer.ver { transform: translate(-50%, 0); opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.cart-deshacer-txt { min-width: 0; font-family: 'Cormorant Garamond', serif; font-size: 1.02rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cart-deshacer-btn { flex: none; min-height: 44px; padding: 0 1rem; border: 0; border-radius: 11px; cursor: pointer; background: var(--gold-light);
+  color: var(--brown-dark); font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* Celu y tablet: las fotos de cada tarjeta se deslizan de costado, con puntitos */
+.tarjeta-pista { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
+.tarjeta-pista::-webkit-scrollbar { display: none; }
+.tarjeta-slide { position: relative; flex: 0 0 100%; min-width: 0; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+.tarjeta-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: sepia(10%) contrast(1.04); -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+html.tarjetas-deslizan .product-img-hover-layer { display: none; }
+.tarjeta-puntos { position: absolute; left: 50%; bottom: 12px; z-index: 2; transform: translateX(-50%); display: flex; align-items: center;
+  gap: 7px; padding: 7px 10px; border-radius: 999px; pointer-events: none;
+  background: rgba(26, 15, 7, 0.34); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+  -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); }
+.tarjeta-puntos[hidden] { display: none; }
+.tarjeta-puntos i { display: block; width: 6px; height: 6px; border-radius: 50%; background: rgba(242, 234, 216, 0.45);
+  transition: background-color 0.3s ease, transform 0.3s ease; }
+.tarjeta-puntos i.on { background: var(--cream); transform: scale(1.18); }
+.product-card.is-soldout.touch-soldout .tarjeta-foto { filter: grayscale(55%) sepia(10%) opacity(0.75) !important; }
+
+/* Brillo suave mientras baja cada foto, en vez de un recuadro vacío */
+@keyframes fogonBrillo { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+html.con-brillo :is(.product-img, .split-img, .tarjeta-foto, .cart-item img, .gift-result-card img):not(.cargada) {
+  background-color: #E8DCC8; background-repeat: no-repeat; background-size: 200% 100%;
+  background-image: linear-gradient(100deg, rgba(250, 245, 235, 0) 30%, rgba(250, 245, 235, 0.9) 50%, rgba(250, 245, 235, 0) 70%);
+  animation: fogonBrillo 1.6s ease-in-out infinite; }
+html.con-brillo .ficha-slide img:not(.ficha-ia):not(.ficha-previa):not(.cargada) {
+  background-color: #2a190c; background-repeat: no-repeat; background-size: 200% 100%;
+  background-image: linear-gradient(100deg, rgba(242, 234, 216, 0) 30%, rgba(242, 234, 216, 0.11) 50%, rgba(242, 234, 216, 0) 70%);
+  animation: fogonBrillo 1.6s ease-in-out infinite; }
+html.con-brillo .ficha-slide .ficha-previa ~ img:not(.cargada) { background: none; animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  html.con-brillo :is(.product-img, .split-img, .tarjeta-foto, .cart-item img, .gift-result-card img, .ficha-slide img):not(.cargada) { animation: none; }
+}
+
+/* La foto de la tarjeta acompaña a la ficha cuando crece desde ahí */
+.ficha-fantasma { position: fixed; z-index: 2147483000; pointer-events: none; object-fit: cover; margin: 0; }
+
+/* Mate 360° en la ficha */
+.giro { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; overflow: hidden; background: #2a190c; touch-action: pan-y;
+  cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.giro[hidden] { display: none; }
+.giro.agarrando { cursor: grabbing; }
+.giro-fondo { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(30px) brightness(0.62) saturate(1.1); transform: scale(1.1); }
+.giro-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+.giro-lienzo:focus-visible { box-shadow: inset 0 0 0 2px rgba(212, 175, 112, 0.7); }
+.giro-btn { position: absolute; z-index: 2; left: 18px; bottom: 16px; height: 40px; padding: 0 0.95rem 0 0.75rem; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 0.4rem; color: #F2EAD8; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.06em;
+  transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease; }
+.giro-btn[hidden] { display: none; }
+.giro-btn svg { width: 19px; height: 19px; flex: none; }
+.giro-btn:active { transform: scale(0.94); }
+#fichaCarrusel .giro-btn[aria-pressed="true"] { background: rgba(242, 234, 216, 0.94); color: #3A2419; border-color: rgba(255, 255, 255, 0.6); }
+.ficha-carrusel.en-giro .ficha-puntos, .ficha-carrusel.en-giro .ficha-ampliar, .ficha-carrusel.en-giro .ficha-flecha { opacity: 0 !important; pointer-events: none; }
+.giro-carga { position: absolute; left: 50%; top: 50%; z-index: 1; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 0.55rem;
+  padding: 0.55rem 0.95rem 0.55rem 0.6rem; border-radius: 999px; color: #F2EAD8; font-family: 'Cormorant Garamond', serif; font-size: 0.92rem;
+  font-weight: 700; letter-spacing: 0.04em; pointer-events: none; transition: opacity 0.35s ease; }
+.giro-carga i { --avance: 0%; width: 22px; height: 22px; border-radius: 50%; flex: none;
+  background: conic-gradient(#D4AF70 var(--avance), rgba(242, 234, 216, 0.18) 0); -webkit-mask: radial-gradient(circle, transparent 6.5px, #000 7px);
+  mask: radial-gradient(circle, transparent 6.5px, #000 7px); }
+.giro-carga.listo { opacity: 0; }
+.giro-aviso { position: absolute; left: 50%; bottom: 20px; z-index: 1; display: flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.95rem 0.5rem 0.75rem;
+  border-radius: 999px; color: #F2EAD8; font-family: 'Cormorant Garamond', serif; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.04em;
+  white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, 8px); transition: opacity 0.35s ease, transform 0.35s ease; }
+.giro-aviso svg { width: 18px; height: 18px; }
+.giro-aviso.ver { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 600px) {
+  .giro { bottom: auto; height: var(--foto-alto); }
+  .giro-btn { left: 14px; bottom: 30px; }
+  .giro-aviso { bottom: 17px; }
+}
+@media (max-width: 374px) {
+  .giro-aviso { bottom: 64px; }
+  .alias-caja { padding-left: 0.85rem; gap: 0.5rem; }
+  .alias-copiar { min-width: 88px; padding: 0 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .giro-aviso, .giro-carga, .giro-btn { transition: none; }
+}
+/* Si se abre el carrito justo después de agregar algo, el botón del carrito no queda encima de la hoja */
+body:has(.cart-modal.open) .float-btns.cart-arriba { z-index: 300; }
+
+
+/* ══ patch44 · MODO NOCHE: si el celu o la compu están en modo oscuro, la web se viste con los colores de la noche de fogón
+   (los mismos de Comunidad). Solo paleta Fogón: cafés de noche, crema, dorado y brasa. Las fotos no se tocan. ══ */
+@media (prefers-color-scheme: dark) {
+  /* Las superficies claras pasan a café de noche y los textos oscuros pasan a crema */
+  :root {
+    color-scheme: dark;
+    --cream: #1C120B;
+    --parchment: #24170E;
+    --sand: #3E2C1D;
+    --brown-dark: #F2EAD8;
+    --text-dark: #F2EAD8;
+    --brown: #E6D7BB;
+    --text-mid: #CDBFA5;
+    --brown-light: #B19B7C;
+    --n-sup: #24170E;
+    --n-sup-2: #2E1D12;
+    --n-linea: rgba(212, 175, 112, 0.16);
+    --n-hoja: linear-gradient(160deg, #2B1B10 0%, #1C120B 100%);
+  }
+  /* Lo que ya era oscuro (Nosotros, Comunidad, pie, avisos, insignias) queda igual que siempre */
+  footer, .feature-band, #ronda-fogonera, .quote-section, .cta-section, .envios-banner, .stats-bar, .frases-ticker,
+  .envio-toast, .stock-toast, .cart-aviso, .cart-deshacer, .ficha-ventajas, .map-tooltip, .pswp, .ronda-lightbox,
+  .product-badge, .product-off, .ficha-ahorro, .cart-fab-badge, .soldout-badge, .btn-primary, .gift-trigger-cta,
+  .cart-item-quitar, #giftResults .gift-restart, .alias-caja, .gift-finder-trigger, .tarjeta-puntos, .ficha-puntos, .gallery-main-wrap,
+  .ficha-carrusel, .ficha-vidrio, .gallery-arrow, .ficha-flecha, .ficha-ampliar, .ficha-agarre, .chat-notif, .ronda-welcome {
+    --cream: #F2EAD8; --parchment: #E8DCC8; --sand: #D4C4A0; --brown-dark: #3A2419; --text-dark: #2A1A10;
+    --brown: #5C3D2E; --text-mid: #5C3D2E; --brown-light: #8B6B4A;
+  }
+
+  html, body { background: #1C120B; }
+  img[style*="D4C4A0"], img[style*="C4B090"] { background: #2E1D12 !important; }
+
+  /* Barra de arriba y menú del celu */
+  nav, nav.scrolled, #main-nav::before { background: #1C120B; }
+  nav.scrolled { box-shadow: 0 1px 0 rgba(212, 175, 112, 0.14); }
+  .nav-mobile-menu { background: rgba(28, 18, 11, 0.98); border-bottom-color: rgba(212, 175, 112, 0.16); }
+
+  /* Portada: el video queda de noche, con el texto en crema */
+  .hero-overlay {
+    background: linear-gradient(105deg, rgba(20, 12, 7, 0.9) 0%, rgba(20, 12, 7, 0.78) 45%, rgba(20, 12, 7, 0.5) 70%, rgba(13, 8, 4, 0.8) 100%);
+  }
+  .hero-welcome, .hero-artesanal, .hero-title, .hero-subtitle, .hero-desc { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5); }
+  .hero-artesanal, .hero-eyebrow { color: #E39A62; }
+
+  /* Productos */
+  .product-price, .gallery-detail-price, .ficha-precio, .price-filter-label span, .envio-tira p b { color: #E0874F; }
+  .section-eyebrow { color: #E39A62; }
+  .product-card { box-shadow: 0 0 0 1px rgba(212, 175, 112, 0.12), 0 10px 26px rgba(0, 0, 0, 0.32); }
+  @media (hover: hover) {
+    .product-card:hover { box-shadow: 0 0 0 1px rgba(212, 175, 112, 0.3), 0 20px 44px rgba(0, 0, 0, 0.45); }
+  }
+  @media (hover: none) {
+    .product-card:hover { box-shadow: 0 0 0 1px rgba(212, 175, 112, 0.12), 0 10px 26px rgba(0, 0, 0, 0.32); }
+    .cat-tile:hover:not(.active) { box-shadow: 0 0 0 1px rgba(212, 175, 112, 0.12), 0 8px 20px rgba(0, 0, 0, 0.3); }
+  }
+  .cat-tile { box-shadow: 0 0 0 1px rgba(212, 175, 112, 0.12), 0 8px 20px rgba(0, 0, 0, 0.3); }
+  .cat-tile:hover, .cat-tile.active { box-shadow: 0 0 0 1px rgba(212, 175, 112, 0.32), 0 12px 28px rgba(0, 0, 0, 0.4); }
+  .product-footer .product-action { background: rgba(242, 234, 216, 0.05); border-color: rgba(242, 234, 216, 0.2); }
+  @media (hover: hover) {
+    .product-footer .product-action:hover { background: rgba(242, 234, 216, 0.1); border-color: rgba(242, 234, 216, 0.4); }
+  }
+  .color-chip { border-color: rgba(242, 234, 216, 0.22); }
+  .product-img-wrap.has-gallery::after { color: #F2EAD8; }
+  /* Botones de brasa: el texto sigue en crema */
+  .nav-cta:hover, .add-to-cart-btn:hover, .gallery-detail-cart-btn:hover, .cart-discount-row button:hover, .cart-fab:hover,
+  .sub-btn.active, .sub-btn:hover, .notify-back-btn:hover, .gallery-close:hover, .chat-send:hover, .chat-action-btn:hover,
+  .add-to-cart-btn::after, .gallery-detail-cart-btn::after, .add-to-cart-btn.no-more-stock, .gallery-detail-cart-btn.no-more-stock { color: #F2EAD8; }
+  @media (hover: none) {
+    .add-to-cart-btn:hover:not(:disabled):not(.no-more-stock), .gallery-detail-cart-btn:hover:not(:disabled):not(.no-more-stock),
+    .cart-fab:hover { color: var(--cream); }
+    .sub-btn:hover:not(.active) { color: var(--brown-light); }
+  }
+  .notify-back-btn { color: #E39A62; }
+  .stock-msg { color: #E8A06E; background: rgba(224, 135, 79, 0.12); }
+  .stock-msg.stock-out, .product-card.is-soldout.touch-soldout .stock-msg.stock-out { color: var(--brown-light); background: rgba(242, 234, 216, 0.06); }
+  @media (hover: hover) { .product-card.is-soldout:hover .stock-msg.stock-out { color: var(--brown-light); background: rgba(242, 234, 216, 0.06); } }
+  .cart-stock-note { color: #E8A06E; }
+  @media (hover: none) { .notify-back-btn:hover { color: #E39A62; } }
+
+  /* Pestañas Mates / Accesorios / Combos: pastilla dorada como en Comunidad */
+  .category-nav.seg { background: rgba(242, 234, 216, 0.06); box-shadow: inset 0 0 0 1px rgba(212, 175, 112, 0.22); }
+  .category-nav.seg .seg-pastilla { background: linear-gradient(180deg, #E8CB92, #C9A462); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32); }
+  .category-nav.seg .cat-btn.active { color: #3A2419; }
+  .category-nav.seg .cat-btn { color: rgba(242, 234, 216, 0.62); }
+  @media (hover: hover) { .category-nav.seg .cat-btn:not(.active):hover { color: #F2EAD8; } }
+
+  /* Filtro, orden y precio */
+  .filtro-barra { background: var(--n-sup); border-color: rgba(212, 175, 112, 0.18); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3); }
+  .filtro-barra .sort-row { border-right-color: rgba(212, 175, 112, 0.18); }
+  .sort-menu { background: var(--n-sup-2); border-color: rgba(212, 175, 112, 0.2); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55); }
+  .price-filter input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--ember) var(--pct, 100%), rgba(242, 234, 216, 0.16) var(--pct, 100%)); }
+  .price-filter input[type="range"]::-moz-range-track { background: rgba(242, 234, 216, 0.16); }
+  .price-filter input[type="range"]::-webkit-slider-thumb { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
+
+  /* Barrita de envío gratis */
+  .envio-tira.abajo { background: rgba(36, 23, 14, 0.8); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(212, 175, 112, 0.2); }
+  .envio-progreso { background: rgba(242, 234, 216, 0.12); }
+  .cart-envio-msg.ok { color: #D4AF70; }
+
+  /* Buscador de regalos */
+  .gift-modal .gift-inner { background: var(--n-hoja); border-top-color: #4A3220; }
+  .gift-finder-trigger, .gift-finder-trigger:hover { background: #2E1D12; border-color: rgba(212, 175, 112, 0.5); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(242, 234, 216, 0.06); }
+  #giftResults .gift-result-card { background: var(--n-sup); border-color: rgba(212, 175, 112, 0.28); border-left-color: var(--ember); }
+  #giftResults .gift-result-card::after { background: #3D2817; color: #F2EAD8; }
+  #giftResults .gift-result-card { box-shadow: 0 0 0 1px rgba(212, 175, 112, 0.12), 0 8px 20px rgba(0, 0, 0, 0.35); }
+
+  /* Ficha del producto */
+  .gallery-modal .gallery-inner, #galleryModal .gallery-inner { background: var(--n-hoja); }
+  .gallery-modal .gallery-info { background: rgba(242, 234, 216, 0.03); }
+  @media (max-width: 600px) {
+    #galleryModal .gallery-info { background: var(--n-hoja); }
+  }
+  @media (min-width: 601px) {
+    #galleryModal .gallery-inner { box-shadow: 0 0 0 1px rgba(212, 175, 112, 0.16), 0 40px 90px rgba(0, 0, 0, 0.6); }
+    #galleryModal .gallery-close { background: rgba(242, 234, 216, 0.08); }
+    #galleryModal .gallery-close:hover { background: rgba(242, 234, 216, 0.16); }
+  }
+
+  #galleryModal .gallery-close { color: #F2EAD8; }
+
+  /* Carrito */
+  .cart-modal .cart-inner { background: var(--n-hoja); }
+  .cart-close, .gift-modal .gallery-close { background: rgba(242, 234, 216, 0.08); }
+  .cart-close:hover, .gift-modal .gallery-close:hover { background: rgba(242, 234, 216, 0.16); }
+  .hoja-agarre { background: rgba(242, 234, 216, 0.22); }
+  .cart-qty-btn, .cart-discount-row input { background: rgba(242, 234, 216, 0.06); border-color: rgba(242, 234, 216, 0.16); }
+  @media (hover: none) { .cart-qty-btn:hover { background: rgba(242, 234, 216, 0.06); } }
+  .cart-fab { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+  .cart-fab-badge { border-color: #1C120B; }
+  .cart-volador { background: #2E1D12; }
+  .pago-transf-panel { background: rgba(242, 234, 216, 0.04); border-color: rgba(212, 175, 112, 0.2); }
+  .pago-transf-btn { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+  .alias-caja { box-shadow: inset 0 0 0 1px rgba(212, 175, 112, 0.25); }
+  .cart-item.moviendo .cart-item-mover, .cart-item.saliendo .cart-item-mover { background: #2B1B10; }
+
+  /* Brillo mientras cargan las fotos, en versión noche */
+  html.con-brillo :is(.product-img, .split-img, .tarjeta-foto, .cart-item img, .gift-result-card img):not(.cargada) {
+    background-color: #2A1B10;
+    background-image: linear-gradient(100deg, rgba(242, 234, 216, 0) 30%, rgba(242, 234, 216, 0.07) 50%, rgba(242, 234, 216, 0) 70%);
+  }
+}
 </style>
 </head>
 <body>
@@ -5791,10 +6077,107 @@ document.addEventListener('click', function (e) {
     if (e.touches.length === 2 && activa) { if (e.cancelable) e.preventDefault(); abrirVisor(actual); }
   }, { passive: false });
 
+  // PATCH44: la ficha crece desde la foto de la tarjeta que se tocó y, al cerrarla, vuelve achicándose a su lugar (como las
+  // tarjetas del App Store). Si la tarjeta no está a la vista (se abrió desde un link, el buscador de regalos o se bajó a leer),
+  // abre y cierra como siempre.
+  const recorta = !!(window.CSS && CSS.supports && CSS.supports('clip-path', 'inset(1px round 2px)'));
+  let tarjetaFicha = null;
+  function tarjetaVisible(w) {
+    if (!w || !w.isConnected) return null;
+    const c = w.getBoundingClientRect(), n = document.getElementById('main-nav');
+    const arriba = n ? Math.max(0, n.getBoundingClientRect().bottom) : 0;
+    if (c.width < 40 || c.height < 40) return null;
+    return Math.min(c.bottom, window.innerHeight) - Math.max(c.top, arriba) > c.height * 0.45 ? c : null;
+  }
+  function areaFoto() {
+    const a = document.getElementById('fichaCarrusel'), r = a && a.getBoundingClientRect();
+    return r && r.width > 0 && r.height > 0 ? r : null;
+  }
+  function radioTarjeta(w) {
+    const t = w.closest('.product-card') || w;
+    return parseFloat(getComputedStyle(t).borderTopLeftRadius) || 0;
+  }
+  // Transformación y recorte que dejan la foto de la ficha exactamente arriba de la foto de la tarjeta
+  function calce(c, w, P) {
+    const I = inner.getBoundingClientRect();
+    if (!P || !I.width) return null;
+    const s = c.width / P.width;
+    const tx = c.left - I.left - s * (P.left - I.left), ty = c.top - I.top - s * (P.top - I.top);
+    const arriba = P.top - I.top, izq = P.left - I.left, der = Math.max(0, I.right - P.right), abajo = Math.max(0, I.bottom - P.top - c.height / s);
+    return { tr: `translate(${tx}px, ${ty}px) scale(${s})`, clip: `inset(${arriba}px ${der}px ${abajo}px ${izq}px round ${radioTarjeta(w) / s}px)` };
+  }
+  // La foto que se ve en la tarjeta (en el celu puede ser la segunda o tercera si se deslizó)
+  function fotoTarjeta(w) {
+    const p = w.querySelector('.tarjeta-pista');
+    if (p) { const s = p.children[parseInt(w.dataset.fotoTarjeta || '0', 10) || 0], im = s && s.querySelector('img'); if (im) return im; }
+    return w.querySelector('.product-img') || w.querySelector('img');
+  }
+  // Una copia de la foto de la tarjeta queda un instante encima y se funde con la de la ficha
+  function fantasma(w, c) {
+    const im = fotoTarjeta(w), src = im && (im.currentSrc || im.src);
+    if (!src || !im.complete) return;
+    const cs = getComputedStyle(im), f = document.createElement('img');
+    f.className = 'ficha-fantasma'; f.alt = ''; f.setAttribute('aria-hidden', 'true');
+    f.src = src;
+    f.style.left = c.left + 'px'; f.style.top = c.top + 'px'; f.style.width = c.width + 'px'; f.style.height = c.height + 'px';
+    f.style.objectFit = cs.objectFit || 'cover'; f.style.objectPosition = cs.objectPosition; f.style.filter = cs.filter;
+    f.style.borderRadius = radioTarjeta(w) + 'px';
+    document.body.appendChild(f);
+    const a = f.animate([{ opacity: 1 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], { duration: 300, easing: 'ease-out', fill: 'forwards' });
+    a.onfinish = a.oncancel = () => f.remove();
+    setTimeout(() => f.remove(), 900);
+  }
+  function crecer() {
+    const o = window.fogonOrigen;
+    window.fogonOrigen = null; tarjetaFicha = null;
+    if (!anima || !recorta || quieto.matches || !o || performance.now() - o.t > 900) return false;
+    const c = tarjetaVisible(o.w), P = areaFoto();
+    const k = c && calce(c, o.w, P);
+    if (!k) return false;
+    tarjetaFicha = o.w;
+    const R = parseFloat(getComputedStyle(inner).borderTopLeftRadius) || 0;
+    fantasma(o.w, c);
+    entrada = [inner.animate([
+        { transformOrigin: '0 0', transform: k.tr, clipPath: k.clip },
+        { transformOrigin: '0 0', transform: 'translate(0px, 0px) scale(1)', clipPath: `inset(0px 0px 0px 0px round ${R}px)` }
+      ], { duration: 540, easing: CURVA }),
+      modal.animate([{ backgroundColor: SIN_FONDO }, { backgroundColor: enCel ? FONDO : 'rgba(18, 10, 4, 0.55)' }], { duration: 420, easing: 'ease-out' })];
+    const esta = entrada;
+    esta[0].onfinish = () => { if (entrada === esta) entrada = null; };
+    return true;
+  }
+  function achicar(porAtras) {
+    const w = tarjetaFicha;
+    if (!anima || !recorta || quieto.matches || (porAtras && esIOS) || !w) return false;
+    const c = tarjetaVisible(w);
+    if (!c) return false;
+    const y = enCel ? yActual() : 0, bg = getComputedStyle(modal).backgroundColor;
+    frenar(entrada); entrada = null;
+    inner.style.transform = ''; modal.style.backgroundColor = '';
+    const P = areaFoto();
+    // Si se bajó a leer y la foto de la ficha ya no se ve, cierra como siempre
+    if (!P || P.bottom < 60 || P.top > window.innerHeight - 60) return false;
+    const k = calce(c, w, P);
+    if (!k) return false;
+    const R = parseFloat(getComputedStyle(inner).borderTopLeftRadius) || 0;
+    const dur = 480;
+    salida = [inner.animate([
+        { transformOrigin: '0 0', transform: `translate(0px, ${y}px) scale(1)`, clipPath: `inset(0px 0px 0px 0px round ${R}px)`, opacity: 1 },
+        { opacity: 1, offset: 0.72 },
+        { transformOrigin: '0 0', transform: k.tr, clipPath: k.clip, opacity: 0 }
+      ], { duration: dur, easing: CURVA, fill: 'forwards' }),
+      // Celu: el fondo oscuro se aclara. Compu: toda la ventana se desvanece al final (así el desenfoque de atrás también se va suave)
+      enCel ? modal.animate([{ backgroundColor: bg }, { backgroundColor: SIN_FONDO }], { duration: dur, easing: 'ease-out', fill: 'forwards' })
+        : modal.animate([{ opacity: 1 }, { opacity: 1, offset: 0.45 }, { opacity: 0 }], { duration: dur, easing: 'ease-in', fill: 'forwards' })];
+    salida[0].onfinish = terminarCierre;
+    return true;
+  }
+
   // Abrir y cerrar. Celular: la ficha sube desde abajo y baja, al ritmo de las hojas del iPhone. Compu: aparece al centro y se va suave.
   function animarEntrada() {
     if (!anima) return;
     frenar(entrada);
+    if (crecer()) return;
     if (enCel) {
       entrada = quieto.matches
         ? [inner.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' })]
@@ -5822,6 +6205,7 @@ document.addEventListener('click', function (e) {
     cerrando = true;
     if (!porAtras) soltar('ficha');
     if (visor) { const v = visor; visor = null; cerrarVisor(v, true); }
+    if (achicar(porAtras)) return;
     if (!anima || (porAtras && esIOS)) { terminarCierre(); return; }
     if (!enCel) {
       const cs = getComputedStyle(inner), op = parseFloat(getComputedStyle(modal).opacity), opi = parseFloat(cs.opacity);
@@ -6551,8 +6935,9 @@ document.addEventListener('click', function (e) {
       if (fm && fm.scrollTop !== fy) fm.scrollTop = fy;
     } catch (e) {}
   }
+  window.fogonToque = toque;
   document.addEventListener('click', e => {
-    const b = e.isTrusted && e.target && e.target.closest ? e.target.closest('.add-to-cart-btn, .gallery-detail-cart-btn, .cat-btn, .sorteo-tab, .color-chip, .cart-qty-btn') : null;
+    const b = e.isTrusted && e.target && e.target.closest ? e.target.closest('.add-to-cart-btn, .gallery-detail-cart-btn, .cat-btn, .sorteo-tab, .color-chip, .cart-qty-btn, .alias-copiar, .pago-transf-btn, .cart-deshacer-btn') : null;
     if (!b || b.disabled || b.classList.contains('active') || b.classList.contains('no-more-stock') || b.classList.contains('cart-qty-max')) return;
     toque();
   }, true);
@@ -6788,6 +7173,591 @@ document.addEventListener('click', function (e) {
     [150, 350, 700, 1100].forEach(t => setTimeout(acomodar, t));
     setTimeout(() => { if (guardia === g) guardia = null; }, 1200);
   }, true);
+})();
+</script>
+<script>
+// PATCH44 (07/12): lo que eligió Tomás de las ideas. Pago con transferencia al alias, fotos que se deslizan en las tarjetas del
+// celu, carrito con gestos (deslizar para quitar y "Deshacer"), brillo suave mientras cargan las fotos y el logo que sube al
+// principio y el mate en 360° en la ficha. La ficha que crece desde la tarjeta está en el código de la ficha; el modo oscuro, en el CSS.
+(function () {
+  'use strict';
+  const quieto = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  const tactil = window.matchMedia ? window.matchMedia('(hover: none) and (pointer: coarse)') : { matches: false };
+  const toque = () => { try { if (window.fogonToque) window.fogonToque(); else if (navigator.vibrate) navigator.vibrate(8); } catch (e) {} };
+  const contar = ev => { try { if (window.fogonTrack) window.fogonTrack(ev); } catch (e) {} };
+  const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+
+  // ── 1) PAGO CON TRANSFERENCIA: el alias con "Copiar", el total y "Ya transferí", que avisa el pedido por WhatsApp.
+  // La plata entra directo a Brubank. El envío, si no es gratis, se sigue arreglando por WhatsApp.
+  (function () {
+    const ALIAS = 'fogoncampo';
+    const resumen = document.getElementById('cartSummary');
+    const fin = resumen && resumen.querySelector('.cart-checkout-btn');
+    if (!fin || typeof cartSubtotal !== 'function' || typeof fmtMoney !== 'function') return;
+    const caja = document.createElement('div');
+    caja.className = 'pago-transf';
+    caja.innerHTML =
+      '<button type="button" class="pago-transf-btn" aria-expanded="false" aria-controls="pagoTransfPanel">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18M12 3l9 5H3l9-5z"/></svg><span>Pagar con transferencia</span></button>' +
+      '<div class="pago-transf-panel" id="pagoTransfPanel" hidden>' +
+        '<div class="pago-transf-cab"><b>Pago con transferencia</b><button type="button" class="pago-transf-volver">Otra forma de pago</button></div>' +
+        '<p class="pago-transf-monto">Transferí <b class="pago-monto"></b> a este alias:</p>' +
+        '<div class="alias-caja"><span class="alias-texto">' + ALIAS + '</span><button type="button" class="alias-copiar">Copiar</button></div>' +
+        '<p class="pago-transf-nota">Cuenta en Brubank. Podés transferir desde cualquier banco o billetera.</p>' +
+        '<p class="pago-transf-envio"></p>' +
+        '<button type="button" class="cart-checkout-btn pago-transf-listo">' + WA + 'Ya transferí · Avisar por WhatsApp</button>' +
+      '</div>';
+    fin.parentNode.insertBefore(caja, fin);
+    const btn = caja.querySelector('.pago-transf-btn'), panel = caja.querySelector('.pago-transf-panel');
+    const monto = caja.querySelector('.pago-monto'), envio = caja.querySelector('.pago-transf-envio');
+    const copiarBtn = caja.querySelector('.alias-copiar'), listo = caja.querySelector('.pago-transf-listo');
+    const conCupon = () => { const b = couponBase(); return !!(appliedCoupon && b > 0 && b >= appliedCoupon.min); };
+    const totalFinal = () => { const s = cartSubtotal(); return conCupon() ? s - couponBase() * appliedCoupon.pct / 100 : s; };
+    function pintar() {
+      const f = totalFinal();
+      monto.textContent = fmtMoney(f);
+      envio.textContent = envioInfo(f).gratis ? '🎉 Ya incluye el envío gratis a sucursal de Correo Argentino.'
+        : '📦 El envío se paga aparte: te lo pasamos por WhatsApp.';
+    }
+    function abrir(si, enfocar) {
+      panel.hidden = !si; btn.hidden = si; fin.hidden = si;
+      btn.setAttribute('aria-expanded', si ? 'true' : 'false');
+      if (!si) return;
+      pintar();
+      const hoja = panel.closest('.cart-inner');
+      if (hoja) requestAnimationFrame(() => {
+        const r = panel.getBoundingClientRect(), h = hoja.getBoundingClientRect();
+        if (r.bottom > h.bottom - 8) hoja.scrollBy({ top: r.bottom - h.bottom + 16, behavior: quieto.matches ? 'auto' : 'smooth' });
+      });
+      if (enfocar) copiarBtn.focus({ preventScroll: true });
+    }
+    btn.addEventListener('click', () => { abrir(true, false); contar('pago-transferencia'); });
+    caja.querySelector('.pago-transf-volver').addEventListener('click', () => { abrir(false); btn.focus({ preventScroll: true }); });
+    let reloj = 0;
+    function copiado() {
+      copiarBtn.textContent = '¡Copiado!'; copiarBtn.classList.add('ok');
+      clearTimeout(reloj); reloj = setTimeout(() => { copiarBtn.textContent = 'Copiar'; copiarBtn.classList.remove('ok'); }, 2200);
+      contar('copiar-alias');
+    }
+    function marcarAlias() {
+      try { const s = window.getSelection(), r = document.createRange(); r.selectNodeContents(caja.querySelector('.alias-texto')); s.removeAllRanges(); s.addRange(r); } catch (e) {}
+    }
+    function aMano() {
+      const t = document.createElement('textarea');
+      t.value = ALIAS; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+      document.body.appendChild(t); t.select(); t.setSelectionRange(0, ALIAS.length);
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      t.remove();
+      return ok;
+    }
+    copiarBtn.addEventListener('click', () => {
+      const plan = () => { if (aMano()) copiado(); else marcarAlias(); };
+      if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) navigator.clipboard.writeText(ALIAS).then(copiado, plan);
+      else plan();
+    });
+    function mensaje() {
+      const s = cartSubtotal(), b = couponBase(), f = totalFinal();
+      const lineas = CART.map(i => `• ${i.name} x${i.qty} — ${fmtMoney(i.price * i.qty)}`).join('\n');
+      let m = `Hola Fogón! 🧉 Ya transferí ${fmtMoney(f)} al alias ${ALIAS} por este pedido:\n\n${lineas}\n\n`;
+      if (conCupon()) {
+        m += `Subtotal: ${fmtMoney(s)}\nCupón ${appliedCoupon.code} (-${appliedCoupon.pct}% sobre ${fmtMoney(b)}${b < s ? ', sin combos ni packs' : ''}): -${fmtMoney(b * appliedCoupon.pct / 100)}\nTotal final: ${fmtMoney(f)}`;
+      } else m += `Total: ${fmtMoney(s)}`;
+      m += envioInfo(f).gratis ? '\nEnvío: gratis a sucursal (pedido desde $50.000)' : '\nEnvío: a calcular';
+      return m + '\n\nTe mando el comprobante.';
+    }
+    listo.addEventListener('click', () => {
+      if (!CART.length) return;
+      contar('wa-pedido-transferencia');
+      window.open('https://wa.me/5491150998752?text=' + encodeURIComponent(mensaje()), '_blank');
+    });
+    // El total del panel sigue al carrito (cupón, cantidades); al cerrar el carrito vuelve a mostrar las dos formas de pago
+    const rt = window.recalcTotals;
+    if (typeof rt === 'function') window.recalcTotals = function () { const r = rt.apply(this, arguments); if (!panel.hidden) pintar(); return r; };
+    const cc = window.closeCart;
+    if (typeof cc === 'function') window.closeCart = function () { const r = cc.apply(this, arguments); abrir(false); return r; };
+  })();
+
+  // ── 2) EL LOGO SUBE AL PRINCIPIO: tocar "Fogón Mates" arriba lleva suave al inicio (y cierra el menú si estaba abierto)
+  (function () {
+    const logo = document.querySelector('#main-nav .nav-logo');
+    if (!logo) return;
+    logo.addEventListener('click', e => {
+      if (e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const menu = document.getElementById('mobile-menu');
+      if (menu && menu.classList.contains('open') && typeof closeMobile === 'function') closeMobile();
+      window.scrollTo({ top: 0, left: 0, behavior: quieto.matches ? 'auto' : 'smooth' });
+    });
+  })();
+
+  // ── 3) BRILLO MIENTRAS CARGAN LAS FOTOS: cada foto lleva un brillo suave hasta que termina de bajar (como en las apps)
+  (function () {
+    const SEL = '.product-img, .split-img, .tarjeta-foto, .cart-item img, .gift-result-card img, .ficha-slide img, .ronda-card img';
+    const lista = im => { if (im.classList && !im.classList.contains('cargada')) im.classList.add('cargada'); };
+    const revisar = im => { if (im.complete && (im.naturalWidth > 0 || !im.currentSrc)) lista(im); };
+    const ver = e => { const t = e.target; if (t && t.tagName === 'IMG' && t.matches(SEL)) lista(t); };
+    document.addEventListener('load', ver, true);
+    document.addEventListener('error', ver, true);
+    const todas = raiz => (raiz.querySelectorAll ? raiz.querySelectorAll(SEL) : []).forEach(revisar);
+    todas(document);
+    new MutationObserver(ms => ms.forEach(m => {
+      if (m.type === 'attributes') { const t = m.target; if (t.tagName === 'IMG' && t.matches(SEL)) { t.classList.remove('cargada'); revisar(t); } return; }
+      m.addedNodes.forEach(n => { if (n.nodeType !== 1) return; if (n.tagName === 'IMG' && n.matches(SEL)) revisar(n); else todas(n); });
+    })).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+    document.documentElement.classList.add('con-brillo');
+  })();
+
+  // ── 4) CARRITO CON GESTOS: deslizar un producto a la izquierda lo quita, y aparece "Deshacer" por si fue sin querer.
+  // "Deshacer" también aparece al quitarlo con el botón o al bajar la cantidad a cero.
+  (function () {
+    const wrap = document.getElementById('cartItemsWrap'), hoja = wrap && wrap.closest('.cart-inner');
+    if (!wrap || !hoja || typeof window.removeFromCart !== 'function' || typeof window.renderCart !== 'function') return;
+    // Aviso "Quitaste ... Deshacer", abajo de la hoja del carrito
+    const aviso = document.createElement('div');
+    aviso.className = 'cart-deshacer';
+    aviso.setAttribute('role', 'status');
+    aviso.innerHTML = '<span class="cart-deshacer-txt"></span><button type="button" class="cart-deshacer-btn">Deshacer</button>';
+    hoja.appendChild(aviso);
+    const txt = aviso.querySelector('.cart-deshacer-txt');
+    let ultimo = null, relojAviso = 0;
+    function esconder() { aviso.classList.remove('ver'); ultimo = null; clearTimeout(relojAviso); }
+    function avisar(item, pos) {
+      ultimo = { item, pos };
+      txt.textContent = 'Quitaste ' + item.name.replace(/\s*\(.*\)\s*$/, '');
+      aviso.classList.add('ver');
+      clearTimeout(relojAviso); relojAviso = setTimeout(esconder, 5000);
+    }
+    aviso.querySelector('.cart-deshacer-btn').addEventListener('click', () => {
+      if (!ultimo) return;
+      const { item, pos } = ultimo;
+      esconder();
+      const ya = CART.find(i => i.key === item.key);
+      if (ya) ya.qty += Math.max(1, item.qty);
+      else CART.splice(Math.min(pos, CART.length), 0, Object.assign({}, item, { qty: Math.max(1, item.qty) }));
+      saveCart(); updateCartFabBadge(); renderCart();
+      contar('carrito-deshacer');
+    });
+    const quitarAntes = window.removeFromCart;
+    window.removeFromCart = function (key) {
+      const pos = CART.findIndex(i => i.key === key);
+      const item = pos >= 0 ? Object.assign({}, CART[pos]) : null;
+      const r = quitarAntes.apply(this, arguments);
+      if (item) avisar(item, pos);
+      return r;
+    };
+    const cerrarAntes = window.closeCart;
+    if (typeof cerrarAntes === 'function') window.closeCart = function () { esconder(); return cerrarAntes.apply(this, arguments); };
+
+    // Cada producto del carrito va sobre una franja "Quitar" que aparece al deslizarlo
+    const ICONO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>';
+    function preparar() {
+      Array.prototype.forEach.call(wrap.querySelectorAll('.cart-item'), (el, i) => {
+        if (el.querySelector(':scope > .cart-item-mover')) return;
+        const mover = document.createElement('div');
+        mover.className = 'cart-item-mover';
+        while (el.firstChild) mover.appendChild(el.firstChild);
+        const fondo = document.createElement('div');
+        fondo.className = 'cart-item-quitar'; fondo.setAttribute('aria-hidden', 'true');
+        fondo.innerHTML = '<span>' + ICONO + 'Quitar</span>';
+        el.appendChild(fondo); el.appendChild(mover);
+        el.classList.add('deslizable');
+        if (CART[i]) el.dataset.key = CART[i].key;
+      });
+    }
+    const rc = window.renderCart;
+    window.renderCart = function () { const r = rc.apply(this, arguments); preparar(); return r; };
+    preparar();
+
+    let g = null, sinClickHasta = 0;
+    const UMBRAL = 0.42;
+    wrap.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' || !e.isPrimary || g) return;
+      const el = e.target.closest('.cart-item.deslizable'), mover = el && el.querySelector(':scope > .cart-item-mover');
+      if (!mover || el.classList.contains('saliendo')) return;
+      g = { el, mover, id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, v: 0, t: performance.now(), lado: false, armado: false, ancho: el.clientWidth || 300 };
+    });
+    wrap.addEventListener('pointermove', e => {
+      if (!g || e.pointerId !== g.id) return;
+      const dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+      if (!g.lado) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        if (dx > -8 || Math.abs(dx) < Math.abs(dy) * 1.3) { g = null; return; }
+        g.lado = true;
+        g.el.classList.add('moviendo');
+        try { g.el.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      const ahora = performance.now();
+      g.v = 0.7 * ((dx - g.dx) / Math.max(1, ahora - g.t)) + 0.3 * g.v;
+      g.t = ahora;
+      g.dx = Math.min(0, dx);
+      const x = g.dx < -g.ancho ? -g.ancho - (Math.abs(g.dx) - g.ancho) * 0.2 : g.dx;
+      g.mover.style.transform = `translate3d(${x}px, 0, 0)`;
+      const armado = Math.abs(g.dx) > g.ancho * UMBRAL;
+      if (armado !== g.armado) { g.armado = armado; g.el.classList.toggle('armado', armado); if (armado) toque(); }
+    });
+    function soltar(cancelado) {
+      const s = g; g = null;
+      if (!s || !s.lado) return;
+      sinClickHasta = performance.now() + 450;
+      s.el.classList.remove('moviendo');
+      const sale = !cancelado && (s.armado || (s.v < -0.65 && s.dx < -56));
+      if (!sale) {
+        s.el.classList.remove('armado');
+        s.mover.style.transition = quieto.matches ? 'none' : 'transform 0.32s cubic-bezier(0.32, 0.72, 0, 1)';
+        s.mover.style.transform = '';
+        setTimeout(() => { s.mover.style.transition = ''; }, 360);
+        return;
+      }
+      const key = s.el.dataset.key;
+      s.el.classList.add('saliendo', 'armado');
+      const fin = () => { if (key) window.removeFromCart(key); };
+      if (quieto.matches || !s.el.animate) { fin(); return; }
+      s.mover.style.transition = 'transform 0.2s ease-in';
+      s.mover.style.transform = `translate3d(${-s.ancho - 30}px, 0, 0)`;
+      const alto = s.el.offsetHeight;
+      setTimeout(() => {
+        const a = s.el.animate([{ height: alto + 'px', opacity: 1 }, { height: '0px', opacity: 0, paddingTop: '0px', paddingBottom: '0px' }],
+          { duration: 220, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' });
+        a.onfinish = fin;
+      }, 170);
+    }
+    wrap.addEventListener('pointerup', e => { if (g && e.pointerId === g.id) soltar(false); });
+    wrap.addEventListener('pointercancel', e => { if (g && e.pointerId === g.id) soltar(true); });
+    // Si el dedo terminó un deslizamiento arriba de un botón, ese toque no cuenta como apretarlo
+    wrap.addEventListener('click', e => { if (performance.now() < sinClickHasta) { e.stopPropagation(); e.preventDefault(); } }, true);
+  })();
+
+  // La ficha sabe desde qué tarjeta se abrió (para crecer desde ahí) y arranca en la foto que se estaba mirando en la tarjeta
+  document.addEventListener('click', e => {
+    const w = e.target && e.target.closest ? e.target.closest('.product-img-wrap[data-gallery-key]') : null;
+    if (w) window.fogonOrigen = { w, t: performance.now() };
+  }, true);
+  (function () {
+    const abrir = window.openProductDetail;
+    if (typeof abrir !== 'function') return;
+    window.openProductDetail = function () {
+      const o = window.fogonOrigen, w = o && performance.now() - o.t < 900 ? o.w : null;
+      const k = w ? parseInt(w.dataset.fotoFicha || '0', 10) || 0 : 0;
+      const r = abrir.apply(this, arguments);
+      const pista = document.getElementById('fichaPista');
+      if (k > 0 && pista && pista.children[k] && document.getElementById('galleryModal').classList.contains('open')) pista.scrollLeft = k * pista.clientWidth;
+      return r;
+    };
+  })();
+
+  // ── 5) FOTOS QUE SE DESLIZAN EN LAS TARJETAS (celu y tablet): de costado cambia la foto, para arriba o abajo sigue la página
+  // y tocar abre la ficha en esa foto. Unos puntitos muestran cuántas hay. En la compu sigue como hoy (fotos que pasan con el mouse).
+  (function () {
+    if (typeof PRODUCT_GALLERIES === 'undefined') return;
+    // Estas tarjetas usan la misma foto que la primera de su galería, con otro nombre de archivo: no se repite
+    const IGUAL_A_PRIMERA = ['Torpedo_con_virola_de_acero.jpeg', 'Imperial_de_algarrobo_premium.jpeg', 'matevaquita_ranchero.jpeg',
+      'Imperial_de_calabaza.jpeg', 'yerbera.jpeg', 'Bombilla_pico_de_loro__inoxidable_.jpeg'];
+    const TAM = '(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)';
+    // Con el dedo, el "pasar el mouse" que simula el celu no arranca el pase automático de fotos de la compu
+    let tipo = 'mouse';
+    document.addEventListener('pointerover', e => { tipo = e.pointerType || 'mouse'; }, true);
+    document.addEventListener('pointerdown', e => { tipo = e.pointerType || 'mouse'; }, true);
+    ['mouseenter', 'mouseleave'].forEach(ev => document.addEventListener(ev, e => {
+      if (tipo !== 'mouse' && e.target && e.target.classList && e.target.classList.contains('product-img-wrap')) e.stopImmediatePropagation();
+    }, true));
+
+    function resto(wrap) {
+      const g = PRODUCT_GALLERIES[wrap.dataset.galleryKey] || [];
+      const main = wrap.querySelector('.product-img'), src = main ? main.getAttribute('src') : '';
+      const igual = g[0] === src || IGUAL_A_PRIMERA.indexOf(src) >= 0;
+      return { fotos: (igual ? g.slice(1) : g.slice()).filter(s => s && s !== src), corrida: igual ? 0 : 1 };
+    }
+    function puntos(wrap, n, k) {
+      const p = wrap.querySelector(':scope > .tarjeta-puntos');
+      if (!p) return;
+      if (p.children.length !== n) p.innerHTML = '<i></i>'.repeat(n);
+      Array.prototype.forEach.call(p.children, (d, i) => d.classList.toggle('on', i === k));
+    }
+    // Baja ya las primeras n fotos extra de la tarjeta (las demás esperan a que se deslice)
+    function cargarDesde(pista, n) {
+      Array.prototype.forEach.call(pista.querySelectorAll('img.tarjeta-foto'), (im, i) => { if (i < n && im.loading === 'lazy') im.loading = 'eager'; });
+    }
+    function armar(wrap) {
+      const main = wrap.querySelector('.product-img');
+      if (!main) return;
+      // Solo se rearma si de verdad cambió el producto o su foto (por ejemplo, otro color)
+      const firma = wrap.dataset.galleryKey + '|' + main.getAttribute('src');
+      if (wrap._firma === firma) return;
+      wrap._firma = firma;
+      const { fotos, corrida } = resto(wrap);
+      let pista = wrap.querySelector(':scope > .tarjeta-pista');
+      if (!fotos.length && !pista) return;
+      if (!pista) {
+        pista = document.createElement('div');
+        pista.className = 'tarjeta-pista';
+        const s0 = document.createElement('div');
+        s0.className = 'tarjeta-slide';
+        main.parentNode.insertBefore(pista, main);
+        s0.appendChild(main);
+        pista.appendChild(s0);
+        const p = document.createElement('div');
+        p.className = 'tarjeta-puntos'; p.setAttribute('aria-hidden', 'true');
+        wrap.appendChild(p);
+        let cuadro = 0;
+        pista.addEventListener('scroll', () => {
+          if (cuadro) return;
+          cuadro = requestAnimationFrame(() => {
+            cuadro = 0;
+            const n = pista.children.length, k = Math.max(0, Math.min(n - 1, Math.round(pista.scrollLeft / Math.max(1, pista.clientWidth))));
+            if (String(k) !== wrap.dataset.fotoTarjeta) {
+              wrap.dataset.fotoTarjeta = String(k);
+              wrap.dataset.fotoFicha = String(Math.max(0, k - (wrap._corrida || 0)));
+              puntos(wrap, n, k);
+              cargarDesde(pista, k + 1);
+            }
+          });
+        }, { passive: true });
+        pista.addEventListener('touchstart', () => cargarDesde(pista, 2), { passive: true });
+        wrap.classList.add('con-pista');
+      }
+      wrap._corrida = corrida;
+      while (pista.children.length > 1) pista.removeChild(pista.lastChild);
+      const nombre = (main.getAttribute('alt') || '').trim();
+      fotos.forEach((src, i) => {
+        const s = document.createElement('div');
+        s.className = 'tarjeta-slide';
+        const im = document.createElement('img');
+        im.className = 'tarjeta-foto';
+        im.alt = nombre ? `${nombre}, foto ${i + 2}` : '';
+        im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false;
+        im.src = src;
+        if (window.fogonFotoLiviana) window.fogonFotoLiviana(im, TAM);
+        s.appendChild(im);
+        pista.appendChild(s);
+      });
+      pista.scrollLeft = 0;
+      wrap.dataset.fotoTarjeta = '0'; wrap.dataset.fotoFicha = '0';
+      puntos(wrap, pista.children.length, 0);
+      const p = wrap.querySelector(':scope > .tarjeta-puntos');
+      if (p) p.hidden = pista.children.length < 2;
+    }
+    function iniciar() {
+      if (!tactil.matches || document.documentElement.classList.contains('tarjetas-deslizan')) return;
+      document.documentElement.classList.add('tarjetas-deslizan');
+      const wraps = document.querySelectorAll('.product-img-wrap.has-gallery[data-gallery-key]');
+      wraps.forEach(w => {
+        const main = w.querySelector('.product-img');
+        if (!main) return;
+        armar(w);
+        // Canasta y 4 patas: al cambiar de color cambian las fotos (la clave y la foto de la tarjeta cambian juntas)
+        new MutationObserver(ms => {
+          if (ms.some(m => m.target === w || m.target === main)) armar(w);
+        }).observe(w, { attributes: true, subtree: true, attributeFilter: ['data-gallery-key', 'src'] });
+      });
+      // La segunda foto se baja apenas la tarjeta se acerca a la pantalla, así al deslizar ya está
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(es => es.forEach(en => {
+          if (!en.isIntersecting) return;
+          io.unobserve(en.target);
+          const p = en.target.querySelector(':scope > .tarjeta-pista');
+          if (p) cargarDesde(p, 1);
+        }), { rootMargin: '300px 0px' });
+        wraps.forEach(w => io.observe(w));
+      }
+    }
+    iniciar();
+    if (tactil.addEventListener) tactil.addEventListener('change', iniciar);
+  })();
+
+  // ── 6) MATE 360°: en la ficha aparece un botón "360°" y el mate se gira deslizando el dedo (o arrastrando con el mouse),
+  // con un empujoncito que sigue girando al soltar, como en las apps de Apple. Las fotos del giro bajan recién al tocar el botón.
+  // Solo aparece en los productos que tienen su giro cargado acá abajo (cuadros sacados de un video del mate girando).
+  (function () {
+    const GIROS = Object.assign({
+      // 'clave_del_producto': { n: cantidad de cuadros, ruta: 'giro/clave_del_producto/', sentido: 1 o -1 }
+    }, window.FOGON_GIROS || {});
+    const carrusel = document.getElementById('fichaCarrusel'), modal = document.getElementById('galleryModal');
+    if (!carrusel || !modal || typeof window.openProductDetail !== 'function') return;
+    const ICONO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<ellipse cx="12" cy="12" rx="9.5" ry="4.2"/><path d="M16.5 4.6 19 7.2l-3.1 1.5"/><path d="M12 7.8v8.4" opacity=".55"/></svg>';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'giro-btn ficha-vidrio';
+    btn.hidden = true;
+    btn.setAttribute('aria-pressed', 'false');
+    btn.innerHTML = ICONO + '<span>360°</span>';
+    const capa = document.createElement('div');
+    capa.className = 'giro';
+    capa.hidden = true;
+    capa.innerHTML = '<div class="giro-fondo" aria-hidden="true"></div>' +
+      '<canvas class="giro-lienzo" tabindex="0" role="img"></canvas>' +
+      '<div class="giro-carga ficha-vidrio" aria-hidden="true"><i></i><span>Cargando 360°</span></div>' +
+      '<div class="giro-aviso ficha-vidrio" aria-hidden="true">' + ICONO + '<span></span></div>';
+    carrusel.appendChild(capa);
+    carrusel.appendChild(btn);
+    const lienzo = capa.querySelector('.giro-lienzo'), ctx = lienzo.getContext('2d');
+    const fondo = capa.querySelector('.giro-fondo'), carga = capa.querySelector('.giro-carga'), aviso = capa.querySelector('.giro-aviso');
+    const conMouse = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
+    let clave = null, g = null, cuadros = [], listos = 0, pos = 0, abierto = false, mostrado = false, cuadro = 0, avisoT = 0;
+    let arrastre = null, inercia = 0;
+
+    const n = () => (g ? g.n : 1);
+    const url = i => g.ruta + String(i + 1).padStart(2, '0') + '.jpg';
+    // Orden de descarga: primero uno de cada 8, después se completa (así se puede girar enseguida)
+    function orden(total) {
+      const out = [], visto = new Set();
+      [8, 4, 2, 1].forEach(paso => { for (let i = 0; i < total; i += paso) if (!visto.has(i)) { visto.add(i); out.push(i); } });
+      return out;
+    }
+    function cargar() {
+      if (cuadros.length) return;
+      cuadros = new Array(n()).fill(null);
+      listos = 0;
+      const miClave = clave;
+      orden(n()).forEach(i => {
+        const im = new Image();
+        im.decoding = 'async';
+        const listo = () => {
+          if (miClave !== clave) return;
+          cuadros[i] = im; listos++;
+          carga.querySelector('i').style.setProperty('--avance', (listos / n() * 100).toFixed(1) + '%');
+          if (abierto) dibujar();
+          if (listos === n()) terminoCarga();
+        };
+        im.onload = () => { if (im.decode) im.decode().then(listo, listo); else listo(); };
+        im.onerror = () => { if (miClave === clave) { listos++; if (listos === n()) terminoCarga(); } };
+        im.src = url(i);
+      });
+    }
+    function terminoCarga() {
+      carga.classList.add('listo');
+      if (abierto && !mostrado) muestra();
+    }
+    function medir() {
+      const r = lienzo.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+      const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+      if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; }
+      dibujar(true);
+    }
+    function dibujar(forzar) {
+      const total = n(), i = ((Math.round(pos) % total) + total) % total;
+      let im = cuadros[i];
+      // Si ese cuadro todavía no bajó, muestra el más cercano que ya está
+      for (let d = 1; !im && d <= total / 2; d++) im = cuadros[(i + d) % total] || cuadros[(i - d + total) % total];
+      if (!im || (!forzar && im === cuadro)) return;
+      cuadro = im;
+      const W = lienzo.width, H = lienzo.height, s = Math.min(W / im.naturalWidth, H / im.naturalHeight);
+      const w = im.naturalWidth * s, h = im.naturalHeight * s;
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+    }
+    function parar() { if (inercia) cancelAnimationFrame(inercia); inercia = 0; }
+    // Al abrir: una vuelta suave para mostrar que gira (si el celu no tiene "reducir movimiento")
+    function muestra() {
+      mostrado = true;
+      const fin = () => mostrarAviso();
+      if (quieto.matches) { fin(); return; }
+      const desde = pos, total = n(), dur = 1900, t0 = performance.now();
+      const paso = t => {
+        const x = Math.min(1, (t - t0) / dur), e = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+        pos = desde + (g.sentido || 1) * total * e;
+        dibujar();
+        if (x < 1) inercia = requestAnimationFrame(paso); else { inercia = 0; pos = desde; fin(); }
+      };
+      parar();
+      inercia = requestAnimationFrame(paso);
+    }
+    function mostrarAviso() {
+      aviso.querySelector('span').textContent = conMouse.matches ? 'Arrastrá para girar' : 'Deslizá para girar';
+      aviso.classList.add('ver');
+      clearTimeout(avisoT);
+      avisoT = setTimeout(() => aviso.classList.remove('ver'), 3200);
+    }
+    function abrir360() {
+      if (!g || abierto) return;
+      abierto = true;
+      capa.hidden = false;
+      carrusel.classList.add('en-giro');
+      btn.setAttribute('aria-pressed', 'true');
+      btn.setAttribute('aria-label', 'Volver a las fotos');
+      fondo.style.backgroundImage = 'url("' + url(0) + '")';
+      cargar();
+      medir();
+      if (listos === n()) { carga.classList.add('listo'); if (!mostrado) muestra(); }
+      contar('giro-360-' + clave);
+    }
+    function cerrar360() {
+      if (!abierto) return;
+      abierto = false;
+      parar(); arrastre = null;
+      capa.hidden = true;
+      carrusel.classList.remove('en-giro');
+      aviso.classList.remove('ver');
+      btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('aria-label', 'Ver el mate en 360 grados');
+    }
+    function preparar(key) {
+      cerrar360();
+      const nuevo = GIROS[key] || null;
+      if (key !== clave) { cuadros = []; listos = 0; pos = 0; cuadro = 0; mostrado = false; carga.classList.remove('listo'); }
+      clave = nuevo ? key : null; g = nuevo;
+      btn.hidden = !g;
+      if (g) {
+        btn.setAttribute('aria-label', 'Ver el mate en 360 grados');
+        lienzo.setAttribute('aria-label', 'El mate en 360 grados. ' + (conMouse.matches ? 'Arrastrá' : 'Deslizá') + ' para girarlo.');
+      }
+    }
+    btn.addEventListener('click', () => { toque(); if (abierto) cerrar360(); else abrir360(); });
+
+    // Girar con el dedo o el mouse. De costado gira; para arriba o abajo la ficha sigue bajando.
+    const pxPorCuadro = () => Math.max(4, lienzo.clientWidth / n() * 0.95);
+    capa.addEventListener('pointerdown', e => {
+      if (!abierto || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      parar();
+      aviso.classList.remove('ver');
+      arrastre = { id: e.pointerId, x0: e.clientX, pos0: pos, muestras: [{ x: e.clientX, t: e.timeStamp }] };
+      try { capa.setPointerCapture(e.pointerId); } catch (err) {}
+      capa.classList.add('agarrando');
+    });
+    capa.addEventListener('pointermove', e => {
+      if (!arrastre || e.pointerId !== arrastre.id) return;
+      pos = arrastre.pos0 + (g.sentido || 1) * (e.clientX - arrastre.x0) / pxPorCuadro();
+      arrastre.muestras.push({ x: e.clientX, t: e.timeStamp });
+      if (arrastre.muestras.length > 6) arrastre.muestras.shift();
+      dibujar();
+    });
+    const soltar = e => {
+      if (!arrastre || e.pointerId !== arrastre.id) return;
+      const m = arrastre.muestras, a = m[0], b = m[m.length - 1];
+      arrastre = null;
+      capa.classList.remove('agarrando');
+      if (e.type === 'pointercancel' || quieto.matches || !a || b.t - a.t <= 0 || e.timeStamp - b.t > 90) return;
+      // Sigue girando un poquito y frena solo
+      let v = (b.x - a.x) / (b.t - a.t), t0 = performance.now();
+      const paso = t => {
+        const dt = Math.min(40, t - t0); t0 = t;
+        v *= Math.exp(-dt / 330);
+        pos += (g.sentido || 1) * v * dt / pxPorCuadro();
+        dibujar();
+        inercia = Math.abs(v) > 0.02 ? requestAnimationFrame(paso) : 0;
+      };
+      if (Math.abs(v) > 0.08) inercia = requestAnimationFrame(paso);
+    };
+    capa.addEventListener('pointerup', soltar);
+    capa.addEventListener('pointercancel', soltar);
+    lienzo.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault(); e.stopPropagation();
+      parar();
+      pos += (e.key === 'ArrowRight' ? 1 : -1) * (g.sentido || 1);
+      dibujar();
+    });
+    window.addEventListener('resize', () => { if (abierto) medir(); });
+    // Se cierra solo al cerrar la ficha
+    new MutationObserver(() => { if (!modal.classList.contains('open')) cerrar360(); }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+    const abrirFicha = window.openProductDetail;
+    window.openProductDetail = function (key) {
+      const r = abrirFicha.apply(this, arguments);
+      try { preparar(key); } catch (e) {}
+      return r;
+    };
+  })();
 })();
 </script>
 <script data-goatcounter="https://fogon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
