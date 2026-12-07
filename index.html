@@ -2670,6 +2670,20 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
   #galleryModal .gallery-inner { width: min(1240px, calc(100% - 80px), calc((100vh - 80px) * 1.62)); }
 }
 @media (prefers-reduced-motion: reduce) { .ficha-slide img.ficha-ia { transition: none; } }
+
+/* ── PATCH43 (07/12) ── */
+/* iPhone: la franja de la hora. Safari mira qué hay pegado arriba para pintar esa franja; la textura de papel (body::before)
+   tapaba la barra y Safari no la reconocía, así que dejaba un hueco por donde pasaba la página. Ahora la textura va por debajo
+   de la barra y la barra se estira hacia arriba con su mismo color, así la franja de la hora queda igual que la barra. */
+body::before { z-index: 190; }
+#main-nav::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 140px; background: #F2EAD8; pointer-events: none; }
+/* Instagram en el menú del celular, con su logo de colores (como WhatsApp) */
+@media (max-width: 900px) {
+  .nav-mobile-menu a.menu-ig span { display: inline-flex; align-items: center; gap: 0.6rem; }
+  .nav-mobile-menu a.menu-ig svg { width: 18px; height: 18px; flex: none; }
+}
+/* Ficha: mientras baja la foto grande, se ve la de la tarjeta (ya está en el teléfono) */
+.ficha-slide img.ficha-previa { pointer-events: none; }
 </style>
 </head>
 <body>
@@ -2677,7 +2691,7 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
 <!-- NAV -->
 <nav id="main-nav">
   <a href="#" class="nav-logo">
-    <img src="logo1.png" class="nav-logo-icon" alt="Fogón Mates logo" style="width:38px;height:38px;object-fit:contain;">
+    <img src="logo1-256.png" class="nav-logo-icon" alt="Fogón Mates logo" style="width:38px;height:38px;object-fit:contain;">
     <span class="nav-brand">Fogón Mates</span>
   </a>
   <ul class="nav-links">
@@ -2701,7 +2715,7 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
   <a href="#ronda-fogonera" onclick="closeMobile()" class="menu-comunidad"><span>Comunidad<small>Ronda Fogonera</small></span></a>
   <a href="#contacto" onclick="closeMobile()">Contacto</a>
   <a href="https://wa.me/5491150998752?text=Hola%20Fog%C3%B3n!%20Quiero%20consultar%20por%20los%20productos%20y%20combos%20que%20vi%20en%20la%20web." target="_blank" rel="noopener" class="menu-wa" onclick="closeMobile()"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</span></a>
-  <a href="https://www.instagram.com/fogonmates/" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://www.instagram.com/fogonmates/" target="_blank" rel="noopener" class="menu-ig" onclick="closeMobile()"><span><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igDegrade" cx="0.3" cy="1.07" r="1.5"><stop offset="0" stop-color="#fdf497"/><stop offset="0.05" stop-color="#fdf497"/><stop offset="0.45" stop-color="#fd5949"/><stop offset="0.6" stop-color="#d6249f"/><stop offset="0.9" stop-color="#285AEB"/></radialGradient></defs><path fill="url(#igDegrade)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>Instagram</span></a>
 </div>
 
 <!-- BARRA DE ENVÍO GRATIS (flota abajo) -->
@@ -2710,6 +2724,8 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
 <!-- HERO — full width con video de fondo -->
 <section class="hero">
   <video class="hero-bg-video" autoplay muted loop playsinline poster="logo2.png">
+    <source src="bg-video-av1.mp4" type='video/mp4; codecs="av01.0.09M.08"'>
+    <source src="bg-video-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L123.B0"'>
     <source src="bg-video.mp4" type="video/mp4">
   </video>
   <div class="hero-overlay"></div>
@@ -2771,15 +2787,15 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
     <p class="cat-tiles-title">¿Qué estás buscando?</p>
     <div class="cat-tiles">
       <button type="button" class="cat-tile" data-go="mates">
-        <span class="cat-tile-img"><img decoding="async" src="mate-imperial-cuero-crudo-con-base-1.jpeg" alt=""></span>
+        <span class="cat-tile-img"><img decoding="async" src="mate-imperial-cuero-crudo-con-base-1.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/mate-imperial-cuero-crudo-con-base-1-640.jpg 640w, chicas/mate-imperial-cuero-crudo-con-base-1-1080.jpg 1080w, mate-imperial-cuero-crudo-con-base-1.jpeg 1536w" alt=""></span>
         <span class="cat-tile-name">Mates</span><span class="cat-tile-sub">Calabaza y algarrobo</span>
       </button>
       <button type="button" class="cat-tile" data-go="combos">
-        <span class="cat-tile-img split"><img loading="lazy" decoding="async" src="mate-camionero-algarrobo-1.jpeg" alt=""><span class="tile-plus"></span><img loading="lazy" decoding="async" src="Bombilla_pico_de_loro__inoxidable_.jpeg" alt=""></span>
+        <span class="cat-tile-img split"><img loading="lazy" decoding="async" src="mate-camionero-algarrobo-1.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/mate-camionero-algarrobo-1-640.jpg 640w, chicas/mate-camionero-algarrobo-1-1080.jpg 1080w, mate-camionero-algarrobo-1.jpeg 1350w" alt=""><span class="tile-plus"></span><img loading="lazy" decoding="async" src="Bombilla_pico_de_loro__inoxidable_.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/Bombilla_pico_de_loro__inoxidable_-640.jpg 640w, chicas/Bombilla_pico_de_loro__inoxidable_-1080.jpg 1080w, Bombilla_pico_de_loro__inoxidable_.jpeg 1536w" alt=""></span>
         <span class="cat-tile-name">Combos</span><span class="cat-tile-sub">Packs con descuento</span>
       </button>
       <button type="button" class="cat-tile" data-go="accesorios">
-        <span class="cat-tile-img"><img decoding="async" src="yerbera.jpeg" alt=""></span>
+        <span class="cat-tile-img"><img decoding="async" src="yerbera.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/yerbera-640.jpg 640w, chicas/yerbera-1080.jpg 1080w, yerbera.jpeg 1536w" alt=""></span>
         <span class="cat-tile-name">Accesorios</span><span class="cat-tile-sub">Todo para tu ronda</span>
       </button>
     </div>
@@ -2824,7 +2840,7 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
       <!-- MATE CRIOLLO CALABAZA -->
       <div class="product-card" data-cat="calabaza" data-price="17999">
         <div class="product-img-wrap has-gallery" data-gallery-key="criollo_calabaza" onclick="openProductDetail('criollo_calabaza')">
-          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="Mate_Criollo_de_calabaza.jpeg" alt="Mate Criollo de calabaza" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="Mate_Criollo_de_calabaza.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/Mate_Criollo_de_calabaza-640.jpg 640w, chicas/Mate_Criollo_de_calabaza-1080.jpg 1080w, Mate_Criollo_de_calabaza.jpeg 1536w" alt="Mate Criollo de calabaza" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Criollo de calabaza</h3>
@@ -2839,7 +2855,7 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
       <!-- MATE GALLETA -->
       <div class="product-card" data-cat="calabaza" data-price="23999">
         <div class="product-img-wrap has-gallery" data-gallery-key="mate_galleta" onclick="openProductDetail('mate_galleta')">
-          <img width="900" height="1200" loading="lazy" decoding="async" class="product-img" src="mate-galleta-1.jpeg" alt="Mate galleta de calabaza con base de cuero" onerror="this.style.background='#D4C4A0'">
+          <img width="900" height="1200" loading="lazy" decoding="async" class="product-img" src="mate-galleta-1.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/mate-galleta-1-640.jpg 640w, mate-galleta-1.jpeg 900w" alt="Mate galleta de calabaza con base de cuero" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Mate galleta</h3>
@@ -2854,7 +2870,7 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
       <!-- TORPEDO -->
       <div class="product-card" data-cat="calabaza" data-price="26999">
         <div class="product-img-wrap has-gallery" data-gallery-key="torpedo" onclick="openProductDetail('torpedo')">
-          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="Torpedo_con_virola_de_acero.jpeg" alt="Torpedo con virola de Acero" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="Torpedo_con_virola_de_acero.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/Torpedo_con_virola_de_acero-640.jpg 640w, chicas/Torpedo_con_virola_de_acero-1080.jpg 1080w, Torpedo_con_virola_de_acero.jpeg 1536w" alt="Torpedo con virola de Acero" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Torpedo con virola de acero</h3>
@@ -2869,7 +2885,7 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
       <!-- IMPERIAL DE CALABAZA -->
 <div class="product-card" data-cat="calabaza" data-price="30000">
   <div class="product-img-wrap has-gallery" data-gallery-key="imperial_calabaza" onclick="openProductDetail('imperial_calabaza')">
-    <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="Imperial_de_calabaza.jpeg" alt="Imperial de calabaza" onerror="this.style.background='#D4C4A0'">
+    <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="Imperial_de_calabaza.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/Imperial_de_calabaza-640.jpg 640w, chicas/Imperial_de_calabaza-1080.jpg 1080w, Imperial_de_calabaza.jpeg 1536w" alt="Imperial de calabaza" onerror="this.style.background='#D4C4A0'">
   </div>
   <div class="product-info">
     <h3 class="product-name">Imperial de calabaza</h3>
@@ -2884,7 +2900,7 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
       <!-- IMPERIAL DE CUERO CRUDO CON BASE -->
       <div class="product-card" data-cat="calabaza" data-price="50000">
         <div class="product-img-wrap has-gallery" data-gallery-key="imperial_cuero_crudo" onclick="openProductDetail('imperial_cuero_crudo')">
-          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="mate-imperial-cuero-crudo-con-base-1.jpeg" alt="Imperial de cuero crudo con base" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="mate-imperial-cuero-crudo-con-base-1.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/mate-imperial-cuero-crudo-con-base-1-640.jpg 640w, chicas/mate-imperial-cuero-crudo-con-base-1-1080.jpg 1080w, mate-imperial-cuero-crudo-con-base-1.jpeg 1536w" alt="Imperial de cuero crudo con base" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Imperial de cuero crudo con base</h3>
@@ -2899,7 +2915,7 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
       <!-- TORPEDO DE CUERO CRUDO -->
       <div class="product-card" data-cat="calabaza" data-price="48000">
         <div class="product-img-wrap has-gallery" data-gallery-key="torpedo_crudo" onclick="openProductDetail('torpedo_crudo')">
-          <img width="1200" height="1600" loading="lazy" decoding="async" class="product-img" src="mate-torpedo-cuero-crudo-1.jpeg" alt="Mate torpedo de calabaza forrado en cuero crudo con virola de acero" onerror="this.style.background='#D4C4A0'">
+          <img width="1200" height="1600" loading="lazy" decoding="async" class="product-img" src="mate-torpedo-cuero-crudo-1.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/mate-torpedo-cuero-crudo-1-640.jpg 640w, mate-torpedo-cuero-crudo-1.jpeg 1200w" alt="Mate torpedo de calabaza forrado en cuero crudo con virola de acero" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Torpedo de cuero crudo</h3>
@@ -2914,7 +2930,7 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
       <!-- IMPERIAL DE ALPACA -->
       <div class="product-card" data-cat="calabaza" data-price="37000">
         <div class="product-img-wrap has-gallery" data-gallery-key="imperial_alpaca" onclick="openProductDetail('imperial_alpaca')">
-          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="mate-imperial-alpaca-1.jpeg" alt="Imperial de alpaca" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="mate-imperial-alpaca-1.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/mate-imperial-alpaca-1-640.jpg 640w, chicas/mate-imperial-alpaca-1-1080.jpg 1080w, mate-imperial-alpaca-1.jpeg 1536w" alt="Imperial de alpaca" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Imperial de alpaca</h3>
@@ -2929,7 +2945,7 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
       <!-- CAMIONERO 4 PATAS -->
       <div class="product-card" id="camionero-4-patas" data-cat="calabaza" data-price="18500">
         <div class="product-img-wrap has-gallery" data-gallery-key="camionero_4_patas_negro" onclick="openProductDetail(this.dataset.galleryKey)">
-          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="mate-camionero-4-patas-1.jpeg" alt="Camionero 4 patas negro" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="mate-camionero-4-patas-1.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/mate-camionero-4-patas-1-640.jpg 640w, chicas/mate-camionero-4-patas-1-1080.jpg 1080w, mate-camionero-4-patas-1.jpeg 1536w" alt="Camionero 4 patas negro" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Camionero 4 patas negro</h3>
@@ -2950,7 +2966,7 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
       <!-- IMPERIAL PREMIUM -->
       <div class="product-card product-vertical" data-cat="algarrobo" data-price="27200">
         <div class="product-img-wrap has-gallery" data-gallery-key="imperial_premium" onclick="openProductDetail('imperial_premium')">
-          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="Imperial_de_algarrobo_premium.jpeg" alt="Imperial de algarrobo" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="Imperial_de_algarrobo_premium.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/Imperial_de_algarrobo_premium-640.jpg 640w, chicas/Imperial_de_algarrobo_premium-1080.jpg 1080w, Imperial_de_algarrobo_premium.jpeg 1536w" alt="Imperial de algarrobo" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Imperial de algarrobo</h3>
@@ -2965,7 +2981,7 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
       <!-- VAQUITA RANCHERO -->
       <div class="product-card" data-cat="algarrobo" data-price="39500">
         <div class="product-img-wrap has-gallery" data-gallery-key="vaquita_ranchero" onclick="openProductDetail('vaquita_ranchero')">
-          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="matevaquita_ranchero.jpeg" alt="Mate Vaquita / Ranchero" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="matevaquita_ranchero.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/matevaquita_ranchero-640.jpg 640w, chicas/matevaquita_ranchero-1080.jpg 1080w, matevaquita_ranchero.jpeg 1536w" alt="Mate Vaquita / Ranchero" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Mate vaquita🐄</h3>
@@ -2980,7 +2996,7 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
       <!-- CAMIONERO CLASICO -->
       <div class="product-card" data-cat="algarrobo" data-price="21500">
         <div class="product-img-wrap has-gallery" data-gallery-key="camionero_clasico" onclick="openProductDetail('camionero_clasico')">
-          <img width="1350" height="1800" loading="lazy" decoding="async" class="product-img" src="mate-camionero-algarrobo-1.jpeg" alt="Camionero clásico de Algarrobo" onerror="this.style.background='#D4C4A0'">
+          <img width="1350" height="1800" loading="lazy" decoding="async" class="product-img" src="mate-camionero-algarrobo-1.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/mate-camionero-algarrobo-1-640.jpg 640w, chicas/mate-camionero-algarrobo-1-1080.jpg 1080w, mate-camionero-algarrobo-1.jpeg 1350w" alt="Camionero clásico de Algarrobo" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Camionero clásico de algarrobo</h3>
@@ -3001,11 +3017,11 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
         <div class="product-img-wrap has-gallery" data-gallery-key="ronda_lista_criollo" onclick="openProductDetail('ronda_lista_criollo')">
           <span class="product-badge">3 productos</span>
           <div class="combo-img-split split-3">
-            <img loading="lazy" decoding="async" class="split-img" src="Mate_Criollo_de_calabaza.jpeg" alt="Mate criollo" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="Mate_Criollo_de_calabaza.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/Mate_Criollo_de_calabaza-640.jpg 640w, chicas/Mate_Criollo_de_calabaza-1080.jpg 1080w, Mate_Criollo_de_calabaza.jpeg 1536w" alt="Mate criollo" onerror="this.style.background='#D4C4A0'">
             <div class="split-divider"></div>
-            <img loading="lazy" decoding="async" class="split-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" alt="Bombilla" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/Bombilla_pico_de_loro__inoxidable_-640.jpg 640w, chicas/Bombilla_pico_de_loro__inoxidable_-1080.jpg 1080w, Bombilla_pico_de_loro__inoxidable_.jpeg 1536w" alt="Bombilla" onerror="this.style.background='#D4C4A0'">
             <div class="split-divider"></div>
-            <img loading="lazy" decoding="async" class="split-img" src="yerbera.jpeg" alt="Yerbera Fogón" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="yerbera.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/yerbera-640.jpg 640w, chicas/yerbera-1080.jpg 1080w, yerbera.jpeg 1536w" alt="Yerbera Fogón" onerror="this.style.background='#D4C4A0'">
           </div>
         </div>
         <div class="product-info">
@@ -3023,11 +3039,11 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
         <div class="product-img-wrap has-gallery" data-gallery-key="ronda_lista_galleta" onclick="openProductDetail('ronda_lista_galleta')">
           <span class="product-badge">3 productos</span>
           <div class="combo-img-split split-3">
-            <img loading="lazy" decoding="async" class="split-img" src="mate-galleta-1.jpeg" alt="Mate galleta" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="mate-galleta-1.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/mate-galleta-1-640.jpg 640w, mate-galleta-1.jpeg 900w" alt="Mate galleta" onerror="this.style.background='#D4C4A0'">
             <div class="split-divider"></div>
-            <img loading="lazy" decoding="async" class="split-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" alt="Bombilla" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/Bombilla_pico_de_loro__inoxidable_-640.jpg 640w, chicas/Bombilla_pico_de_loro__inoxidable_-1080.jpg 1080w, Bombilla_pico_de_loro__inoxidable_.jpeg 1536w" alt="Bombilla" onerror="this.style.background='#D4C4A0'">
             <div class="split-divider"></div>
-            <img loading="lazy" decoding="async" class="split-img" src="yerbera.jpeg" alt="Yerbera Fogón" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="yerbera.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/yerbera-640.jpg 640w, chicas/yerbera-1080.jpg 1080w, yerbera.jpeg 1536w" alt="Yerbera Fogón" onerror="this.style.background='#D4C4A0'">
           </div>
         </div>
         <div class="product-info">
@@ -3045,11 +3061,11 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
         <div class="product-img-wrap has-gallery" data-gallery-key="ronda_lista_4_patas" onclick="openProductDetail('ronda_lista_4_patas')">
           <span class="product-badge">3 productos</span>
           <div class="combo-img-split split-3">
-            <img loading="lazy" decoding="async" class="split-img" src="mate-camionero-4-patas-1.jpeg" alt="Mate camionero 4 patas" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="mate-camionero-4-patas-1.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/mate-camionero-4-patas-1-640.jpg 640w, chicas/mate-camionero-4-patas-1-1080.jpg 1080w, mate-camionero-4-patas-1.jpeg 1536w" alt="Mate camionero 4 patas" onerror="this.style.background='#D4C4A0'">
             <div class="split-divider"></div>
-            <img loading="lazy" decoding="async" class="split-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" alt="Bombilla" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/Bombilla_pico_de_loro__inoxidable_-640.jpg 640w, chicas/Bombilla_pico_de_loro__inoxidable_-1080.jpg 1080w, Bombilla_pico_de_loro__inoxidable_.jpeg 1536w" alt="Bombilla" onerror="this.style.background='#D4C4A0'">
             <div class="split-divider"></div>
-            <img loading="lazy" decoding="async" class="split-img" src="yerbera.jpeg" alt="Yerbera Fogón" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="yerbera.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/yerbera-640.jpg 640w, chicas/yerbera-1080.jpg 1080w, yerbera.jpeg 1536w" alt="Yerbera Fogón" onerror="this.style.background='#D4C4A0'">
           </div>
         </div>
         <div class="product-info">
@@ -3067,11 +3083,11 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
         <div class="product-img-wrap has-gallery" data-gallery-key="ronda_lista_camionero" onclick="openProductDetail('ronda_lista_camionero')">
           <span class="product-badge">3 productos</span>
           <div class="combo-img-split split-3">
-            <img loading="lazy" decoding="async" class="split-img" src="mate-camionero-algarrobo-1.jpeg" alt="Mate camionero de algarrobo" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="mate-camionero-algarrobo-1.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/mate-camionero-algarrobo-1-640.jpg 640w, chicas/mate-camionero-algarrobo-1-1080.jpg 1080w, mate-camionero-algarrobo-1.jpeg 1350w" alt="Mate camionero de algarrobo" onerror="this.style.background='#D4C4A0'">
             <div class="split-divider"></div>
-            <img loading="lazy" decoding="async" class="split-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" alt="Bombilla" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/Bombilla_pico_de_loro__inoxidable_-640.jpg 640w, chicas/Bombilla_pico_de_loro__inoxidable_-1080.jpg 1080w, Bombilla_pico_de_loro__inoxidable_.jpeg 1536w" alt="Bombilla" onerror="this.style.background='#D4C4A0'">
             <div class="split-divider"></div>
-            <img loading="lazy" decoding="async" class="split-img" src="yerbera.jpeg" alt="Yerbera Fogón" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="yerbera.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/yerbera-640.jpg 640w, chicas/yerbera-1080.jpg 1080w, yerbera.jpeg 1536w" alt="Yerbera Fogón" onerror="this.style.background='#D4C4A0'">
           </div>
         </div>
         <div class="product-info">
@@ -3091,9 +3107,9 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
         <div class="product-img-wrap has-gallery" data-gallery-key="combo_criollo" onclick="openProductDetail('combo_criollo')">
           <span class="product-badge">Oferta</span>
           <div class="combo-img-split">
-            <img loading="lazy" decoding="async" class="split-img" src="Mate_Criollo_de_calabaza.jpeg" alt="Mate Criollo" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="Mate_Criollo_de_calabaza.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/Mate_Criollo_de_calabaza-640.jpg 640w, chicas/Mate_Criollo_de_calabaza-1080.jpg 1080w, Mate_Criollo_de_calabaza.jpeg 1536w" alt="Mate Criollo" onerror="this.style.background='#D4C4A0'">
             <div class="split-divider"></div>
-            <img loading="lazy" decoding="async" class="split-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" alt="Bombilla" onerror="this.style.background='#C4B090'">
+            <img loading="lazy" decoding="async" class="split-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/Bombilla_pico_de_loro__inoxidable_-640.jpg 640w, chicas/Bombilla_pico_de_loro__inoxidable_-1080.jpg 1080w, Bombilla_pico_de_loro__inoxidable_.jpeg 1536w" alt="Bombilla" onerror="this.style.background='#C4B090'">
           </div>
         </div>
         <div class="product-info">
@@ -3111,9 +3127,9 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
         <div class="product-img-wrap has-gallery" data-gallery-key="combo_galleta" onclick="openProductDetail('combo_galleta')">
           <span class="product-badge">Oferta</span>
           <div class="combo-img-split">
-            <img loading="lazy" decoding="async" class="split-img" src="mate-galleta-1.jpeg" alt="Mate galleta" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="mate-galleta-1.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/mate-galleta-1-640.jpg 640w, mate-galleta-1.jpeg 900w" alt="Mate galleta" onerror="this.style.background='#D4C4A0'">
             <div class="split-divider"></div>
-            <img loading="lazy" decoding="async" class="split-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" alt="Bombilla" onerror="this.style.background='#C4B090'">
+            <img loading="lazy" decoding="async" class="split-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/Bombilla_pico_de_loro__inoxidable_-640.jpg 640w, chicas/Bombilla_pico_de_loro__inoxidable_-1080.jpg 1080w, Bombilla_pico_de_loro__inoxidable_.jpeg 1536w" alt="Bombilla" onerror="this.style.background='#C4B090'">
           </div>
         </div>
         <div class="product-info">
@@ -3131,9 +3147,9 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
         <div class="product-img-wrap has-gallery" data-gallery-key="combo_camionero" onclick="openProductDetail('combo_camionero')">
           <span class="product-badge">Oferta</span>
           <div class="combo-img-split">
-            <img loading="lazy" decoding="async" class="split-img" src="mate-camionero-algarrobo-1.jpeg" alt="Camionero Algarrobo" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="mate-camionero-algarrobo-1.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/mate-camionero-algarrobo-1-640.jpg 640w, chicas/mate-camionero-algarrobo-1-1080.jpg 1080w, mate-camionero-algarrobo-1.jpeg 1350w" alt="Camionero Algarrobo" onerror="this.style.background='#D4C4A0'">
             <div class="split-divider"></div>
-            <img loading="lazy" decoding="async" class="split-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" alt="Bombilla" onerror="this.style.background='#C4B090'">
+            <img loading="lazy" decoding="async" class="split-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/Bombilla_pico_de_loro__inoxidable_-640.jpg 640w, chicas/Bombilla_pico_de_loro__inoxidable_-1080.jpg 1080w, Bombilla_pico_de_loro__inoxidable_.jpeg 1536w" alt="Bombilla" onerror="this.style.background='#C4B090'">
           </div>
         </div>
         <div class="product-info">
@@ -3151,9 +3167,9 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
         <div class="product-img-wrap has-gallery" data-gallery-key="combo_camionero_4_patas" onclick="openProductDetail('combo_camionero_4_patas')">
           <span class="product-badge">Oferta</span>
           <div class="combo-img-split">
-            <img loading="lazy" decoding="async" class="split-img" src="mate-camionero-4-patas-1.jpeg" alt="Mate camionero 4 patas" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="mate-camionero-4-patas-1.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/mate-camionero-4-patas-1-640.jpg 640w, chicas/mate-camionero-4-patas-1-1080.jpg 1080w, mate-camionero-4-patas-1.jpeg 1536w" alt="Mate camionero 4 patas" onerror="this.style.background='#D4C4A0'">
             <div class="split-divider"></div>
-            <img loading="lazy" decoding="async" class="split-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" alt="Bombilla" onerror="this.style.background='#C4B090'">
+            <img loading="lazy" decoding="async" class="split-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/Bombilla_pico_de_loro__inoxidable_-640.jpg 640w, chicas/Bombilla_pico_de_loro__inoxidable_-1080.jpg 1080w, Bombilla_pico_de_loro__inoxidable_.jpeg 1536w" alt="Bombilla" onerror="this.style.background='#C4B090'">
           </div>
         </div>
         <div class="product-info">
@@ -3174,9 +3190,9 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
         <div class="product-img-wrap has-gallery" data-gallery-key="combo_criollo_yerbera" onclick="openProductDetail('combo_criollo_yerbera')">
           <span class="product-badge">Oferta</span>
           <div class="combo-img-split">
-            <img loading="lazy" decoding="async" class="split-img" src="Mate_Criollo_de_calabaza.jpeg" alt="Mate criollo" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="Mate_Criollo_de_calabaza.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/Mate_Criollo_de_calabaza-640.jpg 640w, chicas/Mate_Criollo_de_calabaza-1080.jpg 1080w, Mate_Criollo_de_calabaza.jpeg 1536w" alt="Mate criollo" onerror="this.style.background='#D4C4A0'">
             <div class="split-divider"></div>
-            <img loading="lazy" decoding="async" class="split-img" src="yerbera.jpeg" alt="Yerbera Fogón" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="yerbera.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/yerbera-640.jpg 640w, chicas/yerbera-1080.jpg 1080w, yerbera.jpeg 1536w" alt="Yerbera Fogón" onerror="this.style.background='#D4C4A0'">
           </div>
         </div>
         <div class="product-info">
@@ -3194,9 +3210,9 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
         <div class="product-img-wrap has-gallery" data-gallery-key="combo_galleta_yerbera" onclick="openProductDetail('combo_galleta_yerbera')">
           <span class="product-badge">Oferta</span>
           <div class="combo-img-split">
-            <img loading="lazy" decoding="async" class="split-img" src="mate-galleta-1.jpeg" alt="Mate galleta" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="mate-galleta-1.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/mate-galleta-1-640.jpg 640w, mate-galleta-1.jpeg 900w" alt="Mate galleta" onerror="this.style.background='#D4C4A0'">
             <div class="split-divider"></div>
-            <img loading="lazy" decoding="async" class="split-img" src="yerbera.jpeg" alt="Yerbera Fogón" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="yerbera.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/yerbera-640.jpg 640w, chicas/yerbera-1080.jpg 1080w, yerbera.jpeg 1536w" alt="Yerbera Fogón" onerror="this.style.background='#D4C4A0'">
           </div>
         </div>
         <div class="product-info">
@@ -3214,9 +3230,9 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
         <div class="product-img-wrap has-gallery" data-gallery-key="combo_4_patas_yerbera" onclick="openProductDetail('combo_4_patas_yerbera')">
           <span class="product-badge">Oferta</span>
           <div class="combo-img-split">
-            <img loading="lazy" decoding="async" class="split-img" src="mate-camionero-4-patas-1.jpeg" alt="Mate camionero 4 patas" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="mate-camionero-4-patas-1.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/mate-camionero-4-patas-1-640.jpg 640w, chicas/mate-camionero-4-patas-1-1080.jpg 1080w, mate-camionero-4-patas-1.jpeg 1536w" alt="Mate camionero 4 patas" onerror="this.style.background='#D4C4A0'">
             <div class="split-divider"></div>
-            <img loading="lazy" decoding="async" class="split-img" src="yerbera.jpeg" alt="Yerbera Fogón" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="yerbera.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/yerbera-640.jpg 640w, chicas/yerbera-1080.jpg 1080w, yerbera.jpeg 1536w" alt="Yerbera Fogón" onerror="this.style.background='#D4C4A0'">
           </div>
         </div>
         <div class="product-info">
@@ -3234,9 +3250,9 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
         <div class="product-img-wrap has-gallery" data-gallery-key="combo_camionero_yerbera" onclick="openProductDetail('combo_camionero_yerbera')">
           <span class="product-badge">Oferta</span>
           <div class="combo-img-split">
-            <img loading="lazy" decoding="async" class="split-img" src="mate-camionero-algarrobo-1.jpeg" alt="Mate camionero de algarrobo" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="mate-camionero-algarrobo-1.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/mate-camionero-algarrobo-1-640.jpg 640w, chicas/mate-camionero-algarrobo-1-1080.jpg 1080w, mate-camionero-algarrobo-1.jpeg 1350w" alt="Mate camionero de algarrobo" onerror="this.style.background='#D4C4A0'">
             <div class="split-divider"></div>
-            <img loading="lazy" decoding="async" class="split-img" src="yerbera.jpeg" alt="Yerbera Fogón" onerror="this.style.background='#D4C4A0'">
+            <img loading="lazy" decoding="async" class="split-img" src="yerbera.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/yerbera-640.jpg 640w, chicas/yerbera-1080.jpg 1080w, yerbera.jpeg 1536w" alt="Yerbera Fogón" onerror="this.style.background='#D4C4A0'">
           </div>
         </div>
         <div class="product-info">
@@ -3253,7 +3269,7 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
       <!-- YERBERA -->
       <div class="product-card" data-cat="accesorios" data-price="16000">
         <div class="product-img-wrap has-gallery" data-gallery-key="yerbera" onclick="openProductDetail('yerbera')">
-          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="yerbera.jpeg" alt="Yerbera" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="yerbera.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/yerbera-640.jpg 640w, chicas/yerbera-1080.jpg 1080w, yerbera.jpeg 1536w" alt="Yerbera" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Yerbera Fogón</h3>
@@ -3268,7 +3284,7 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
       <!-- CANASTA MATERA (dos colores: el selector cambia foto, nombre, stock y lo que va al carrito) -->
       <div class="product-card" id="canasta-matera" data-cat="accesorios" data-price="43000" data-canasta>
         <div class="product-img-wrap has-gallery" data-gallery-key="canasta_negra" onclick="openProductDetail(this.dataset.galleryKey)">
-          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="canasta-matera-negra-1.jpg" alt="Canasta matera de cuero negra" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="canasta-matera-negra-1.jpg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/canasta-matera-negra-1-640.jpg 640w, chicas/canasta-matera-negra-1-1080.jpg 1080w, canasta-matera-negra-1.jpg 1536w" alt="Canasta matera de cuero negra" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Canasta matera negra</h3>
@@ -3288,7 +3304,7 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
       <!-- BOMBILLA -->
       <div class="product-card" data-cat="bombillas" data-price="6500">
         <div class="product-img-wrap has-gallery" data-gallery-key="bombilla" onclick="openProductDetail('bombilla')">
-          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" alt="Bombilla pico de loro (Inoxidable)" onerror="this.style.background='#D4C4A0'">
+          <img width="1536" height="2048" loading="lazy" decoding="async" class="product-img" src="Bombilla_pico_de_loro__inoxidable_.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/Bombilla_pico_de_loro__inoxidable_-640.jpg 640w, chicas/Bombilla_pico_de_loro__inoxidable_-1080.jpg 1080w, Bombilla_pico_de_loro__inoxidable_.jpeg 1536w" alt="Bombilla pico de loro (Inoxidable)" onerror="this.style.background='#D4C4A0'">
         </div>
         <div class="product-info">
           <h3 class="product-name">Bombilla pico de loro (inoxidable)</h3>
@@ -3520,7 +3536,7 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
     <p class="sorteo-cuando">Próximo sorteo</p>
     <div class="sorteo-countdown" id="countdownProducto"></div>
     <div class="sorteo-prize-card">
-      <img class="sorteo-prize-foto" src="yerbera.jpeg" width="1536" height="2048" loading="lazy" decoding="async" alt="Yerbera Fogón">
+      <img class="sorteo-prize-foto" src="yerbera.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/yerbera-640.jpg 640w, chicas/yerbera-1080.jpg 1080w, yerbera.jpeg 1536w" width="1536" height="2048" loading="lazy" decoding="async" alt="Yerbera Fogón">
       <span class="sorteo-prize-name">Yerbera Fogón</span>
     </div>
     <p class="sorteo-panel-desc">Cada 3 meses sorteamos un producto entre todos los fogoneros que aparecieron en la Ronda durante el período. ¡El primer sorteo es esta Yerbera Fogón!</p>
@@ -3539,7 +3555,7 @@ html.ficha-abierta .cart-aviso-ver { display: none; }
 <!-- CONTACTO / CTA -->
 <section id="contacto" class="cta-section">
   <div class="cta-inner">
-    <img class="cta-logo" src="logo1.png" width="76" height="76" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img class="cta-logo" src="logo1-256.png" width="76" height="76" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <h2 class="cta-title">¿Te gustó algo?</h2>
     <p class="cta-body">Escribinos por WhatsApp o seguinos en Instagram para ver novedades, piezas exclusivas y coordinar tu compra.</p>
     <div class="cta-buttons">
@@ -3934,7 +3950,7 @@ function initHoverCycle() {
     function preloadAll() {
       if (preloaded) return;
       preloaded = true;
-      imgs.forEach(src => { const im = new Image(); im.src = src; });
+      imgs.forEach(src => { const im = new Image(); im.src = src; if (window.fogonFotoLiviana) window.fogonFotoLiviana(im); });
     }
 
     let idx = 0;
@@ -5230,6 +5246,7 @@ changeQty = function (key, delta) {
   const precio = c => Number(c.dataset.price) || 0;
   const precioViejo = c => { const o = c.querySelector('.product-price-old'); const n = o ? Number(o.textContent.replace(/[^0-9]/g, '')) : 0; return n > precio(c) ? n : 0; };
   const descuento = c => { const o = precioViejo(c); return o ? (o - precio(c)) / o : 0; };
+  const ahorro = c => { const a = Number(c.dataset.ahorro) || 0; if (a > 0) return a; const o = precioViejo(c); return o ? o - precio(c) : 0; };
   const key = c => { const w = c.querySelector('[data-gallery-key]'); return w ? w.dataset.galleryKey : ''; };
   // Orden automático: relevantes.json lo arma cada lunes una acción de GitHub con los clics de GoatCounter
   // (carrito x3 + ver). Solo trae el orden, sin cifras. Si no está o falla, queda el orden de RELEVANCIA.
@@ -5256,7 +5273,7 @@ changeQty = function (key, delta) {
     relevantes: (a, b) => agotado(a) - agotado(b) || relevancia(a) - relevancia(b) || base(a) - base(b),
     'precio-asc': (a, b) => precio(a) - precio(b) || base(a) - base(b),
     'precio-desc': (a, b) => precio(b) - precio(a) || base(a) - base(b),
-    descuento: (a, b) => descuento(b) - descuento(a) || agotado(a) - agotado(b) || base(a) - base(b),
+    descuento: (a, b) => ahorro(b) - ahorro(a) || agotado(a) - agotado(b) || descuento(b) - descuento(a) || base(a) - base(b),
     novedades: (a, b) => novedad(a) - novedad(b) || agotado(a) - agotado(b) || base(a) - base(b)
   };
   // "Más relevantes" respeta los bloques con sus títulos; el resto ordena todo junto y oculta los títulos
@@ -5264,7 +5281,11 @@ changeQty = function (key, delta) {
     const cmp = CRITERIOS[sel.value] || CRITERIOS.relevantes;
     const plano = sel.value !== 'relevantes';
     grid.classList.toggle('orden-plano', plano);
-    if (plano) { allCards.slice().sort(cmp).forEach(c => grid.appendChild(c)); return; }
+    // Si ya están en ese orden no se toca nada (PATCH43)
+    const quiero = plano ? allCards.slice().sort(cmp) : [].concat.apply([], bloques.map(({ h, cards }) => [h].concat(cards.slice().sort(cmp))));
+    const hay = Array.prototype.filter.call(grid.children, el => quiero.indexOf(el) >= 0);
+    if (hay.length === quiero.length && hay.every((el, i) => el === quiero[i])) return;
+    if (plano) { quiero.forEach(c => grid.appendChild(c)); return; }
     bloques.forEach(({ h, cards }) => {
       let ref = h;
       cards.slice().sort(cmp).forEach(c => { ref.after(c); ref = c; });
@@ -6522,9 +6543,12 @@ document.addEventListener('click', function (e) {
       l.setAttribute('aria-hidden', 'true'); l.style.display = 'none';
       l.appendChild(i);
       l.addEventListener('click', e => e.stopPropagation());
+      const x = window.pageXOffset, y = window.pageYOffset, fm = document.querySelector('.gallery-modal.open'), fy = fm ? fm.scrollTop : 0;
       document.head.appendChild(l);
       l.click();
       l.remove();
+      if (window.pageXOffset !== x || window.pageYOffset !== y) window.scrollTo(x, y);
+      if (fm && fm.scrollTop !== fy) fm.scrollTop = fy;
     } catch (e) {}
   }
   document.addEventListener('click', e => {
@@ -6646,6 +6670,124 @@ document.addEventListener('click', function (e) {
   if (chico.addEventListener) chico.addEventListener('change', pintar); else if (chico.addListener) chico.addListener(pintar);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(pintar).catch(() => {});
   pintar();
+})();
+</script>
+<script>
+// PATCH43 (07/12): FOTOS LIVIANAS Y COLORES QUE NO MUEVEN LA PÁGINA.
+// 1) Las tarjetas y los combos bajan una copia de cada foto del tamaño justo para esa pantalla (carpeta chicas/, de 640 y 1080 de
+//    ancho). Se ve igual, porque el teléfono igual achica la foto a ese tamaño; la ficha y el visor siguen con la original grande.
+//    Si una tarjeta cambia de foto (colores de la canasta y del 4 patas, o las fotos que pasan con el mouse), toma su copia.
+// 2) El carrito y el buscador de regalos usan la foto que ya bajó la tarjeta, sin bajar otra.
+// 3) Ficha: mientras baja la foto grande se ve la de la tarjeta (ya está en el teléfono), así no queda el recuadro vacío.
+// 4) Al tocar un color (canasta o 4 patas), lo que tocaste queda en el mismo lugar de la pantalla: si algo lo corre, se acomoda.
+(function () {
+  const LIV = {"Bombilla_pico_de_loro__inoxidable_.jpeg":[1536,[640,1080]],"Imperial_de_algarrobo_premium.jpeg":[1536,[640,1080]],"Imperial_de_calabaza.jpeg":[1536,[640,1080]],"Mate_Criollo_de_calabaza.jpeg":[1536,[640,1080]],"Torpedo_con_virola_de_acero.jpeg":[1536,[640,1080]],"bombilla-pico-de-loro-acero-inoxidable.jpeg":[1536,[640,1080]],"canasta-matera-marron-1.jpg":[1536,[640,1080]],"canasta-matera-marron-2.jpg":[1536,[640,1080]],"canasta-matera-marron-3.jpg":[1536,[640,1080]],"canasta-matera-negra-1.jpg":[1536,[640,1080]],"canasta-matera-negra-2.jpg":[1536,[640,1080]],"canasta-matera-negra-3.jpg":[1536,[640,1080]],"mate-camionero-4-patas-1.jpeg":[1536,[640,1080]],"mate-camionero-4-patas-2.jpeg":[1536,[640,1080]],"mate-camionero-4-patas-3.jpeg":[1536,[640,1080]],"mate-camionero-4-patas-4.jpeg":[1536,[640,1080]],"mate-camionero-4-patas-5.jpeg":[1536,[640,1080]],"mate-camionero-algarrobo-1.jpeg":[1350,[640,1080]],"mate-camionero-algarrobo-2.jpeg":[1350,[640,1080]],"mate-criollo-calabaza-cuero-1.jpeg":[1536,[640,1080]],"mate-criollo-calabaza-cuero-2.jpeg":[1536,[640,1080]],"mate-galleta-1.jpeg":[900,[640]],"mate-galleta-2.jpeg":[900,[640]],"mate-galleta-3.jpeg":[900,[640]],"mate-imperial-algarrobo-1.jpeg":[1536,[640,1080]],"mate-imperial-algarrobo-2.jpeg":[1232,[640]],"mate-imperial-algarrobo-3.jpeg":[1117,[640]],"mate-imperial-alpaca-1.jpeg":[1536,[640,1080]],"mate-imperial-alpaca-2.jpeg":[1536,[640,1080]],"mate-imperial-calabaza-cuero-negro-1.jpeg":[1536,[640,1080]],"mate-imperial-calabaza-cuero-negro-2.jpeg":[1536,[640,1080]],"mate-imperial-cuero-crudo-con-base-1.jpeg":[1536,[640,1080]],"mate-imperial-cuero-crudo-con-base-2.jpeg":[1536,[640,1080]],"mate-imperial-cuero-crudo-con-base-3.jpeg":[1536,[640,1080]],"mate-torpedo-cuero-crudo-1.jpeg":[1200,[640]],"mate-torpedo-cuero-crudo-2.jpeg":[1200,[640]],"mate-torpedo-cuero-crudo-3.jpeg":[1200,[640]],"mate-torpedo-cuero-virola-acero-1.jpeg":[1536,[640,1080]],"mate-torpedo-cuero-virola-acero-2.jpeg":[1536,[640,1080]],"mate-vaquita-algarrobo-pintado-1.jpeg":[1536,[640,1080]],"mate-vaquita-algarrobo-pintado-2.jpeg":[1536,[640,1080]],"matevaquita_ranchero.jpeg":[1536,[640,1080]],"yerbera-fogon-gamuza-1.jpeg":[1536,[640,1080]],"yerbera-fogon-gamuza-2.jpeg":[1536,[640,1080]],"yerbera-fogon-gamuza-3.jpeg":[1536,[640,1080]],"yerbera-fogon-gamuza-4.jpeg":[1536,[640,1080]],"yerbera.jpeg":[1536,[640,1080]]};
+  // Mismo tamaño que la tarjeta para todas (combos incluidos): así cada foto baja una sola vez
+  const TAM = { tarjeta: '(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)' };
+  function juego(src) {
+    const d = LIV[src];
+    if (!d) return '';
+    const base = 'chicas/' + src.replace(/\.[a-z]+$/i, '');
+    return d[1].map(w => base + '-' + w + '.jpg ' + w + 'w').concat(src + ' ' + d[0] + 'w').join(', ');
+  }
+  function poner(im, tam) {
+    const ss = juego(im.getAttribute('src') || '');
+    if (!ss) { if (im.hasAttribute('srcset')) im.removeAttribute('srcset'); return; }
+    if (im.getAttribute('srcset') === ss) return;
+    im.setAttribute('sizes', tam || TAM.tarjeta);
+    im.setAttribute('srcset', ss);
+  }
+  window.fogonFotoLiviana = poner;
+  const grilla = document.querySelector('.products-grid') || document.body;
+  new MutationObserver(ms => ms.forEach(m => {
+    const im = m.target;
+    if (im.tagName === 'IMG' && /(^|\s)(product-img|product-img-hover-layer|split-img)(\s|$)/.test(im.className)) poner(im, TAM.tarjeta);
+  })).observe(grilla, { subtree: true, attributes: true, attributeFilter: ['src'] });
+  grilla.querySelectorAll('img.product-img-hover-layer[src]').forEach(im => poner(im, TAM.tarjeta));
+
+  // La copia que ya bajó alguna tarjeta para esa foto (así no se baja otra)
+  function yaBajada(src) {
+    if (!src) return '';
+    const ims = grilla.querySelectorAll('img.product-img, img.split-img');
+    for (let i = 0; i < ims.length; i++) {
+      const im = ims[i];
+      if (im.getAttribute('src') === src && im.complete && im.naturalWidth && im.currentSrc) return im.currentSrc;
+    }
+    return '';
+  }
+  function chiquita(im, tam) {
+    const ya = yaBajada(im.getAttribute('src') || '');
+    if (ya) { if (im.src !== ya) im.src = ya; } else poner(im, tam);
+  }
+  const rc = window.renderCart;
+  if (typeof rc === 'function') window.renderCart = function () {
+    const r = rc.apply(this, arguments);
+    document.querySelectorAll('#cartItemsWrap .cart-item img').forEach(im => chiquita(im, '56px'));
+    return r;
+  };
+  document.querySelectorAll('#cartItemsWrap .cart-item img').forEach(im => chiquita(im, '56px'));
+  const regalos = document.getElementById('giftResultsGrid');
+  if (regalos) new MutationObserver(() => regalos.querySelectorAll('img:not([data-liv])').forEach(im => { im.dataset.liv = '1'; chiquita(im, '72px'); }))
+    .observe(regalos, { childList: true, subtree: true });
+
+  // Ficha: la foto de la tarjeta abajo de la grande hasta que la grande termina de bajar
+  const pista = document.getElementById('fichaPista');
+  if (pista) new MutationObserver(() => {
+    Array.prototype.forEach.call(pista.querySelectorAll('.ficha-slide'), s => {
+      if (s.dataset.previa) return;
+      s.dataset.previa = '1';
+      const im = s.querySelector('img:not(.ficha-previa):not(.ficha-ia)');
+      if (!im || (im.complete && im.naturalWidth)) return;
+      const orig = im.getAttribute('src') || '', ya = yaBajada(orig);
+      if (!ya) return;
+      const p = document.createElement('img');
+      p.className = 'ficha-previa'; p.alt = ''; p.setAttribute('aria-hidden', 'true'); p.draggable = false;
+      p.src = ya;
+      s.insertBefore(p, im);
+      const f = s.querySelector('.ficha-slide-fondo');
+      if (f) f.style.backgroundImage = 'url("' + orig + '"), url("' + ya + '")';
+      const sacar = () => { if (p.parentNode) p.remove(); };
+      im.addEventListener('load', () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => requestAnimationFrame(sacar)); }, { once: true });
+      im.addEventListener('error', sacar, { once: true });
+    });
+  }).observe(pista, { childList: true });
+
+  // Colores: lo que tocaste no se mueve de lugar (se mide al apoyar el dedo y se acomoda si algo lo corrió)
+  let apoyo = null, guardia = null;
+  const soltar = () => { guardia = null; };
+  ['touchmove', 'wheel', 'keydown'].forEach(t => window.addEventListener(t, soltar, { passive: true, capture: true }));
+  function caja(el) {
+    for (let p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
+      const o = getComputedStyle(p).overflowY;
+      if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight + 1) return p;
+    }
+    return null;
+  }
+  document.addEventListener('pointerdown', e => {
+    const chip = e.target && e.target.closest ? e.target.closest('.color-chip') : null;
+    apoyo = chip ? { chip, y: chip.getBoundingClientRect().top, t: performance.now() } : null;
+  }, true);
+  document.addEventListener('click', e => {
+    const chip = e.target && e.target.closest ? e.target.closest('.color-chip') : null;
+    if (!chip) return;
+    const y = apoyo && apoyo.chip === chip && performance.now() - apoyo.t < 2000 ? apoyo.y : chip.getBoundingClientRect().top;
+    apoyo = null;
+    const g = guardia = { chip, y, caja: caja(chip) };
+    const acomodar = () => {
+      if (guardia !== g || !chip.isConnected) return;
+      const dy = chip.getBoundingClientRect().top - g.y;
+      if (Math.abs(dy) < 2) return;
+      if (g.caja) { g.caja.scrollTop += dy; return; }
+      const raiz = document.documentElement, antes = raiz.style.scrollBehavior;
+      raiz.style.scrollBehavior = 'auto';
+      window.scrollBy(0, dy);
+      raiz.style.scrollBehavior = antes;
+    };
+    setTimeout(acomodar, 0);
+    requestAnimationFrame(() => { acomodar(); requestAnimationFrame(acomodar); });
+    [150, 350, 700, 1100].forEach(t => setTimeout(acomodar, t));
+    setTimeout(() => { if (guardia === g) guardia = null; }, 1200);
+  }, true);
 })();
 </script>
 <script data-goatcounter="https://fogon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
