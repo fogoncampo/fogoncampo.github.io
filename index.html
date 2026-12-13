@@ -3205,6 +3205,34 @@ body:has(.cart-modal.open) .float-btns.cart-arriba { z-index: 300; }
   .regalo46-area:focus { border-color: #D4AF70; }
   .regalo46-cuenta { color: #B19B7C; }
 }
+/* ── PATCH47: BARRITA "AGREGAR" EN LA FICHA DEL CELU ── */
+/* Abajo, fija: nombre, precio y "Agregar". Aparece cuando el botón grande no está a la vista y se esconde cuando aparece. */
+.barra-agregar { display: none; }
+@media (max-width: 600px) {
+  .barra-agregar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 515; align-items: center; gap: 12px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)) 18px;
+    background: rgba(242, 234, 216, 0.9); -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
+    border-top: 1px solid rgba(58, 36, 25, 0.12); box-shadow: 0 -10px 28px rgba(18, 10, 4, 0.12);
+    transform: translateY(115%); transition: transform 0.42s cubic-bezier(0.32, 0.72, 0, 1); }
+  .barra-agregar.ver { transform: translateY(0); }
+  /* Con el carrito, "Armá tu combo" o el buscador de regalos abiertos, la barrita no está */
+  body:has(.cart-modal.open) .barra-agregar, body:has(.gift-modal.open) .barra-agregar { transform: translateY(115%); }
+  html.barra-ver .float-btns { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+}
+.barra-agregar-txt { flex: 1; min-width: 0; }
+.barra-agregar-nombre { display: block; font-family: 'Playfair Display', serif; font-size: 15.5px; font-weight: 700; line-height: 1.25;
+  color: #3A2419; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barra-agregar-precio { display: block; margin-top: 2px; font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: #8B3E1A; }
+.barra-agregar-btn { flex: none; min-height: 48px; padding: 0 20px; border: 0; border-radius: 14px; cursor: pointer;
+  background: #3A2419; color: #F2EAD8; box-shadow: 0 6px 16px rgba(58, 36, 25, 0.28);
+  font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.barra-agregar-btn:active { transform: scale(0.96); }
+@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+  .barra-agregar { background: rgba(28, 18, 11, 0.88); border-top-color: rgba(212, 175, 112, 0.18); box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.4); }
+  .barra-agregar-nombre { color: #F2EAD8; }
+  .barra-agregar-precio { color: #E0874F; }
+  .barra-agregar-btn { background: linear-gradient(180deg, #E8CB92, #C9A462); color: #3A2419; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4); }
+}
 </style>
 </head>
 <body>
@@ -8648,6 +8676,53 @@ document.addEventListener('click', function (e) {
     const t = String(regalo.txt || '').replace(/\s+/g, ' ').trim();
     return '\n\n🎁 Es para regalo' + (t ? '. Mensaje para la tarjeta: "' + t + '"' : ' (sin mensaje)');
   };
+})();
+</script>
+<script>
+// ══ PATCH47 (13/12) ══ Barrita "Agregar" fija abajo en la ficha del celu (opción 1, la eligió Tomás).
+// Toca la barrita = lo mismo que el botón grande "Agregar al carrito" (mismo color elegido, mismo control de stock).
+(function () {
+  'use strict';
+  const modal = document.getElementById('galleryModal'), grande = document.getElementById('galleryDetailCartBtn');
+  if (!modal || !grande || !('IntersectionObserver' in window)) return;
+  const barra = document.createElement('div');
+  barra.className = 'barra-agregar';
+  barra.setAttribute('aria-hidden', 'true');
+  barra.inert = true;
+  barra.innerHTML = '<span class="barra-agregar-txt"><b class="barra-agregar-nombre"></b><span class="barra-agregar-precio"></span></span>' +
+    '<button type="button" class="barra-agregar-btn">🛒 Agregar</button>';
+  document.body.appendChild(barra);
+  const btn = barra.querySelector('button'), nombre = barra.querySelector('.barra-agregar-nombre'), precio = barra.querySelector('.barra-agregar-precio');
+  const otraHoja = () => !!document.querySelector('.cart-modal.open, .gift-modal.open');
+  let grandeVisible = true;
+  function pintar() {
+    const abierta = modal.classList.contains('open');
+    const n = document.getElementById('galleryDetailName'), p = document.getElementById('galleryDetailPrice');
+    nombre.textContent = n ? n.textContent.trim() : '';
+    precio.textContent = p ? p.textContent.trim() : '';
+    // Agotado: el botón grande dice "Agotado" y la barrita no aparece (el producto se sigue viendo igual)
+    const ver = abierta && !grandeVisible && !grande.disabled && !otraHoja() && grande.offsetParent !== null;
+    barra.classList.toggle('ver', ver);
+    barra.setAttribute('aria-hidden', ver ? 'false' : 'true');
+    barra.inert = !ver;
+    document.documentElement.classList.toggle('barra-ver', ver);
+  }
+  new IntersectionObserver(es => { grandeVisible = es[es.length - 1].isIntersecting; pintar(); }, { threshold: 0 }).observe(grande);
+  const mo = new MutationObserver(pintar);
+  mo.observe(modal, { attributes: true, attributeFilter: ['class'] });
+  mo.observe(grande, { attributes: true, attributeFilter: ['disabled', 'class'] });
+  document.querySelectorAll('.cart-modal, .gift-modal').forEach(m => mo.observe(m, { attributes: true, attributeFilter: ['class'] }));
+  // Otro producto o color dentro de la ficha abierta: se actualizan nombre y precio
+  const abrirAntes = window.openProductDetail;
+  if (typeof abrirAntes === 'function') {
+    window.openProductDetail = function () { const r = abrirAntes.apply(this, arguments); setTimeout(pintar, 0); return r; };
+  }
+  // La foto sale volando desde la barrita
+  btn.addEventListener('click', () => { window.__origenBarra = btn; try { grande.click(); } finally { window.__origenBarra = null; } setTimeout(pintar, 50); });
+  const agregarAntes = window.addToCart;
+  if (typeof agregarAntes === 'function') {
+    window.addToCart = function (k, n, p, img, origen) { return agregarAntes.call(this, k, n, p, img, window.__origenBarra || origen); };
+  }
 })();
 </script>
 <script data-goatcounter="https://fogon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
