@@ -35,7 +35,33 @@ def pedir(url):
             return json.load(r)
     except urllib.error.HTTPError as e:
         cuerpo = e.read().decode("utf-8", "replace")[:500]
-        sys.exit(f"GoatCounter respondió {e.code} en {url}\n{cuerpo}")
+        print(f"GoatCounter respondió {e.code} en {url}\n{cuerpo}")
+        diagnostico()
+        sys.exit(1)
+
+
+def diagnostico():
+    """Prueba otras rutas para saber si falla la clave, la ruta o el sitio.
+    El repo es público: solo muestra códigos y mensajes de error, nunca datos de la cuenta ni la clave."""
+    print(f"Clave: {len(TOKEN)} caracteres" + (" (tiene espacios adentro)" if any(c.isspace() for c in TOKEN) else ""))
+    hoy = datetime.date.today().isoformat()
+    pruebas = [
+        ("me (con clave)", "https://fogon.goatcounter.com/api/v0/me", True),
+        ("total (con clave)", f"https://fogon.goatcounter.com/api/v0/stats/total?start={hoy}&end={hoy}", True),
+        ("hits (sin clave)", BASE + "?limit=1", False),
+        ("sitio", "https://fogon.goatcounter.com/", False),
+    ]
+    for nombre, url, con_clave in pruebas:
+        h = {"User-Agent": "fogon-relevantes/1.0"}
+        if con_clave:
+            h["Authorization"] = "Bearer " + TOKEN
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=30) as r:
+                print(f"  {nombre}: {r.status}")
+        except urllib.error.HTTPError as e:
+            print(f"  {nombre}: {e.code} {e.read().decode('utf-8', 'replace')[:150]}")
+        except Exception as e:
+            print(f"  {nombre}: {type(e).__name__}")
 
 
 ver, carrito, vistos = {}, {}, []
