@@ -3105,7 +3105,7 @@ body:has(.cart-modal.open) .float-btns.cart-arriba { z-index: 300; }
 .arma-mate-check svg { width: 13px; height: 13px; }
 .arma-mate.on { background: #fff; box-shadow: 0 0 0 2.5px var(--brown-dark), 0 8px 18px rgba(58, 36, 25, 0.16); }
 .arma-mate.on .arma-mate-check { display: grid; }
-.arma-mate.agotado { cursor: not-allowed; }
+.arma-mate.agotado { cursor: pointer; }
 .arma-mate.agotado img { filter: grayscale(0.85); opacity: 0.55; }
 .arma-mate-agotado { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); padding: 0.2rem 0.55rem; border-radius: 999px;
   background: rgba(42, 26, 16, 0.82); color: #F2EAD8; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
@@ -3127,6 +3127,9 @@ body:has(.cart-modal.open) .float-btns.cart-arriba { z-index: 300; }
 .arma-extra.on .arma-extra-sw { background: var(--brown-dark); color: var(--cream); }
 .arma-extra.on .arma-extra-sw svg { display: inline; }
 .arma-extra:disabled { opacity: 0.55; cursor: not-allowed; }
+.arma-extra.agotada img { filter: grayscale(0.85); opacity: 0.55; }
+.arma-agregar.avisar { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; line-height: 1.05; }
+.arma-avisar-2 { font-size: 0.74rem; letter-spacing: 0.06em; opacity: 0.85; }
 .arma-pie { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 0.9rem; margin: 0.2rem -1.25rem 0;
   padding: 0.85rem 1.25rem calc(0.95rem + env(safe-area-inset-bottom, 0px));
   background: linear-gradient(180deg, rgba(236, 224, 200, 0.94), #EADBC0); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
@@ -3385,8 +3388,7 @@ body:has(.cart-modal.open) .float-btns.cart-arriba { z-index: 300; }
 .ficha-curar-ico { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #3D2817; }
 .ficha-curar-ico svg { width: 15px; height: 15px; fill: #C8AA6E; margin-left: 2px; }
 .ficha-curar-txt { flex: 1; min-width: 0; display: grid; gap: 0.12rem; line-height: 1.25; }
-.ficha-curar-txt b { font-family: 'Playfair Display', serif; font-size: 0.98rem; font-weight: 700; }
-.ficha-curar-txt small { font-size: 0.82rem; color: var(--brown-light); }
+.ficha-curar-txt b { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; text-wrap: balance; }
 .ficha-curar-flecha { flex: none; font-size: 1.6rem; line-height: 1; color: var(--ember); }
 @media (hover: hover) { .ficha-curar:hover { background: rgba(200, 170, 110, 0.22); } }
 @media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
@@ -8638,7 +8640,7 @@ document.addEventListener('click', function (e) {
       const n = stockMate(m.base), agotado = n === 0, on = sel.base === m.base;
       const foto = m.base === 'camionero_4_patas' ? fotoDe('camionero_4_patas_' + (on ? sel.color : 'negro')) : fotoDe(m.base);
       return '<button type="button" role="radio" class="arma-mate' + (on ? ' on' : '') + (agotado ? ' agotado' : '') + '" data-base="' + esc(m.base) + '"' +
-        ' aria-checked="' + on + '"' + (agotado ? ' aria-disabled="true"' : '') + '>' + img(foto, m.nombre) +
+        ' aria-checked="' + on + '">' + img(foto, m.nombre) +
         (agotado ? '<span class="arma-mate-agotado">Agotado</span>' : '') +
         '<span class="arma-mate-nombre">' + esc(m.nombre) + '</span><span class="arma-mate-precio">' +
         dinero(precio(m.base === 'camionero_4_patas' ? 'camionero_4_patas_negro' : m.base)) + '</span><span class="arma-mate-check">' + TILDE + '</span></button>';
@@ -8651,37 +8653,38 @@ document.addEventListener('click', function (e) {
     cajaColores.innerHTML = '<span class="color-pick-label">Color:</span>' + COLORES.map(([c, nom, hex]) => {
       const sin = hay('camionero_4_patas_' + c) === 0;
       return '<button type="button" class="color-chip' + (sel.color === c ? ' active' : '') + (sin ? ' chip-agotado' : '') + '" data-color="' + c + '" aria-pressed="' + (sel.color === c) + '"' +
-        (sin ? ' disabled title="Agotado"' : '') + '><i style="background:' + hex + '"></i>' + nom + '</button>';
+        (sin ? ' title="Agotado"' : '') + '><i style="background:' + hex + '"></i>' + nom + '</button>';
     }).join('');
   }
   function pintarExtra(el, k, on, nombre, desc) {
     const n = hay(k), sin = n === 0;
-    if (sin && on) { if (k === 'bombilla') sel.b = false; else sel.y = false; on = false; }
-    el.disabled = sin;
+    el.classList.toggle('agotada', sin);
     el.classList.toggle('on', on);
     el.setAttribute('aria-pressed', on);
     el.innerHTML = img(fotoDe(k), nombre) + '<span class="arma-extra-txt"><b>' + nombre + '</b><small>+ ' + dinero(precio(k)) +
-      (sin ? ' · <em>Agotada</em>' : ' · <em>' + desc + '</em>') + '</small></span><span class="arma-extra-sw">' + TILDE + (sin ? 'Agotada' : on ? 'Sumada' : 'Sumar') + '</span>';
+      (sin ? ' · <em>Agotada</em>' : ' · <em>' + desc + '</em>') + '</small></span><span class="arma-extra-sw">' + TILDE + (on ? 'Sumada' : 'Sumar') + '</span>';
   }
   function pintarPie() {
     const c = cuenta();
     if (!c) {
       pie.innerHTML = '<span class="arma-total vacio">Ahorrás hasta ' + dinero(DESCUENTO.by) + '</span>';
-      boton.disabled = true; boton.textContent = 'Elegí tu mate';
+      boton.disabled = true; boton.classList.remove('avisar'); boton.textContent = 'Elegí tu mate';
       return;
     }
     const n = stockDe(claveSel()), sin = n === 0;
     pie.innerHTML = (c.antes > c.total ? '<span class="product-price-old">' + dinero(c.antes) + '</span>' : '') +
       '<span class="arma-total">' + dinero((sel.b || sel.y) ? c.total : c.pm) + '</span>' +
       (c.ahorro > 0 ? '<span class="product-ahorro">Ahorrás ' + dinero(c.ahorro) + '</span>' : '');
-    boton.disabled = sin;
-    boton.innerHTML = sin ? 'Sin stock' : 'Agregar<span class="arma-agregar-largo"> al carrito</span>';
+    boton.disabled = false;
+    boton.classList.toggle('avisar', sin);
+    boton.innerHTML = sin ? '<span>🔔 Avisame</span><span class="arma-avisar-2">cuando vuelva</span>' : 'Agregar<span class="arma-agregar-largo"> al carrito</span>';
+  }
+  // Al elegir el 4 patas sin color, arranca en uno que haya (el agotado se puede elegir igual y pide aviso)
+  function colorConStock() {
+    if (hay('camionero_4_patas_' + sel.color) !== 0) return;
+    const otro = COLORES.find(([c]) => hay('camionero_4_patas_' + c) !== 0); if (otro) sel.color = otro[0];
   }
   function pintar() {
-    if (sel.base && stockMate(sel.base) === 0) sel.base = null;
-    if (sel.base === 'camionero_4_patas' && hay('camionero_4_patas_' + sel.color) === 0) {
-      const otro = COLORES.find(([c]) => hay('camionero_4_patas_' + c) !== 0); if (otro) sel.color = otro[0];
-    }
     pintarMates(); pintarColores();
     pintarExtra(extraB, 'bombilla', sel.b, 'Bombilla pico de loro', 'ahorrás ' + dinero(DESCUENTO.b));
     pintarExtra(extraY, 'yerbera', sel.y, 'Yerbera Fogón', sel.b ? 'con las dos ahorrás ' + dinero(DESCUENTO.by) : 'ahorrás ' + dinero(DESCUENTO.y));
@@ -8690,7 +8693,8 @@ document.addEventListener('click', function (e) {
   const abierta = () => modal.classList.contains('open');
 
   cajaMates.addEventListener('click', e => {
-    const b = e.target.closest('.arma-mate'); if (!b || b.classList.contains('agotado')) return;
+    const b = e.target.closest('.arma-mate'); if (!b) return;
+    if (b.dataset.base === 'camionero_4_patas' && sel.base !== 'camionero_4_patas') colorConStock();
     sel.base = b.dataset.base; pintar();
   });
   cajaColores.addEventListener('click', e => {
@@ -8702,10 +8706,26 @@ document.addEventListener('click', function (e) {
   modal.addEventListener('click', e => { if (e.target === modal) window.closeArmaCombo(); });
   $('.cart-close').addEventListener('click', () => window.closeArmaCombo());
 
+  // Algo de lo elegido está agotado: WhatsApp con el combo armado y qué falta
+  function avisarCombo(c, combo) {
+    const mate = parteMate(), nom = nombreDe(mate);
+    try { if (window.fogonTrack) window.fogonTrack('avisame-combo-' + (sel.base || '')); } catch (e) {}
+    if (!combo) { if (typeof avisameCuandoVuelva === 'function') avisameCuandoVuelva(nom); return; }
+    const faltan = [];
+    if (hay(mate) === 0 || (ES_4P(mate) && hay('camionero_4_patas') === 0)) faltan.push(['el "' + nom + '"', 'o']);
+    if (sel.b && hay('bombilla') === 0) faltan.push(['la bombilla', 'a']);
+    if (sel.y && hay('yerbera') === 0) faltan.push(['la yerbera', 'a']);
+    const lista = faltan.map(f => f[0]).join(', ').replace(/, ([^,]*)$/, ' y $1');
+    const fin = faltan.length > 1 ? (faltan.every(f => f[1] === 'a') ? 'están agotadas' : 'están agotados') : 'está agotad' + (faltan[0] ? faltan[0][1] : 'o');
+    const msg = 'Hola Fogón! Quiero armar un combo: ' + nombreSel() + ' (' + dinero(c.total) + ').' +
+      (faltan.length ? ' Vi que ' + lista + ' ' + fin + '.' : '') + ' ¿Me avisan cuando vuelva a entrar? 🧉';
+    window.open('https://wa.me/5491150998752?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  }
   boton.addEventListener('click', () => {
     const c = cuenta(); if (!c || boton.disabled) return;
     const clave = claveSel(), combo = clave.indexOf(PREFIJO) === 0;
     const n = stockDe(clave);
+    if (n === 0) { avisarCombo(c, combo); return; }
     if (combo && n !== null && typeof STOCK !== 'undefined') STOCK[clave] = n;
     const antes = carro().reduce((a, i) => a + i.qty, 0);
     window.addToCart(clave, nombreSel(), combo ? c.total : c.pm, fotoDe(parteMate()), boton);
@@ -8721,7 +8741,7 @@ document.addEventListener('click', function (e) {
   window.openArmaCombo = function (pre) {
     pre = pre || {};
     if (pre.k) {
-      if (ES_4P(pre.k)) { sel.base = 'camionero_4_patas'; if (/_(negro|bordo|suela)$/.test(pre.k)) sel.color = pre.k.split('_').pop(); }
+      if (ES_4P(pre.k)) { sel.base = 'camionero_4_patas'; if (/_(negro|bordo|suela)$/.test(pre.k)) sel.color = pre.k.split('_').pop(); else colorConStock(); }
       else sel.base = pre.k;
     }
     if (pre.b !== undefined) sel.b = !!pre.b;
@@ -8822,7 +8842,7 @@ document.addEventListener('click', function (e) {
     caja.className = 'regalo46';
     caja.innerHTML = '<label class="regalo46-fila"><input type="checkbox" class="regalo46-si"><span class="regalo46-tilde" aria-hidden="true"></span>' +
       '<span class="regalo46-txt"><b>🎁 Es para regalo</b><small>Escribí un mensaje y va en una tarjeta escrita a mano.</small></span></label>' +
-      '<div class="regalo46-msg" hidden><textarea class="regalo46-area" maxlength="200" rows="3" aria-label="Mensaje para la tarjeta" placeholder="Ej.: ¡Feliz cumple, Juli! Que lo estrenes con una buena ronda."></textarea>' +
+      '<div class="regalo46-msg" hidden><textarea class="regalo46-area" maxlength="200" rows="3" aria-label="Mensaje para la tarjeta" placeholder="Ej.: ¡Feliz cumple, Juli! Espero que lo pases lindo."></textarea>' +
       '<span class="regalo46-cuenta">0/200</span></div>';
     pagar.parentNode.insertBefore(caja, pagar);
     const si = caja.querySelector('.regalo46-si'), msg = caja.querySelector('.regalo46-msg'), area = caja.querySelector('.regalo46-area'), cuenta200 = caja.querySelector('.regalo46-cuenta');
@@ -9132,7 +9152,7 @@ document.addEventListener('click', function (e) {
   const fila = document.createElement('a');
   fila.className = 'ficha-curar'; fila.id = 'fichaCurar'; fila.target = '_blank'; fila.rel = 'noopener'; fila.hidden = true;
   fila.innerHTML = '<span class="ficha-curar-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>' +
-    '<span class="ficha-curar-txt"><b></b><small></small></span><span class="ficha-curar-flecha" aria-hidden="true">›</span>';
+    '<span class="ficha-curar-txt"><b></b></span><span class="ficha-curar-flecha" aria-hidden="true">›</span>';
   desc.insertAdjacentElement('afterend', fila);
   fila.addEventListener('click', () => { try { if (window.fogonTrack) window.fogonTrack('curar-video-' + (fila.dataset.tipo || '')); } catch (e) {} });
   function pintar(key) {
@@ -9140,7 +9160,6 @@ document.addEventListener('click', function (e) {
     fila.hidden = !v; if (!v) return;
     fila.dataset.tipo = t; fila.href = v.url;
     fila.querySelector('b').textContent = v.txt;
-    fila.querySelector('small').textContent = 'Video de ' + v.seg + ' segundos en nuestro Instagram';
   }
   const orig = window.openProductDetail;
   if (typeof orig === 'function') window.openProductDetail = function (key) { const r = orig.apply(this, arguments); try { pintar(key); } catch (e) {} return r; };
