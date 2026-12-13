@@ -3233,6 +3233,166 @@ body:has(.cart-modal.open) .float-btns.cart-arriba { z-index: 300; }
   .barra-agregar-precio { color: #E0874F; }
   .barra-agregar-btn { background: linear-gradient(180deg, #E8CB92, #C9A462); color: #3A2419; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4); }
 }
+/* ── PATCH48: TARJETA DE REGALO FOGÓN (vista previa) ── */
+/* La tarjeta dibujada: cuero oscuro, filete dorado, el logo del fogón y el monto. Medidas en em: se agranda o achica entera */
+.tarj-visual { position: relative; display: block; box-sizing: border-box; aspect-ratio: 1.586; border-radius: 1.1em; overflow: hidden; font-size: 16px; color: #F2EAD8;
+  background: radial-gradient(120% 140% at 88% 0%, #6E4A33 0%, #43291B 46%, #24160D 100%);
+  box-shadow: 0 1.1em 2.4em rgba(42, 26, 16, 0.3), inset 0 0 0 1px rgba(212, 175, 112, 0.4); }
+.tarj-visual::before { content: ''; position: absolute; inset: 0.6em; border-radius: 0.7em; border: 1px solid rgba(212, 175, 112, 0.5); pointer-events: none; }
+.tarj-marca { position: absolute; left: 1.35em; top: 1.2em; font-family: 'Playfair Display', serif; font-size: 1.05em; font-weight: 700; letter-spacing: 0.26em; line-height: 1; color: #D4AF70; }
+.tarj-logo { position: absolute; right: 1.1em; top: 0.95em; width: 2.6em; height: 2.6em; border-radius: 50%; box-shadow: 0 0 0 1px rgba(212, 175, 112, 0.55); }
+.tarj-sub { position: absolute; left: 1.35em; bottom: 1.25em; font-family: 'Cormorant Garamond', serif; font-size: 1.15em; font-style: italic; font-weight: 600; line-height: 1; color: rgba(242, 234, 216, 0.88); }
+.tarj-monto { position: absolute; right: 1.25em; bottom: 1em; font-family: 'Playfair Display', serif; font-size: 2em; font-weight: 900; line-height: 1; color: #F2EAD8; }
+
+/* Apartado chico, debajo del buscador de regalos */
+.tarj-mini { display: flex; align-items: center; gap: 0.95rem; box-sizing: border-box; width: calc(100% - 32px); max-width: 760px; margin: 0 auto 1.6rem;
+  padding: 0.85rem 0.95rem 0.85rem 0.85rem; border: 0; border-radius: 20px; text-align: left; cursor: pointer; font: inherit; color: var(--brown-dark);
+  background: linear-gradient(135deg, #FBF6EC 0%, #F0E3C8 100%); box-shadow: 0 10px 26px rgba(42, 26, 16, 0.12), inset 0 0 0 1px rgba(123, 78, 45, 0.18);
+  -webkit-tap-highlight-color: transparent; }
+.tarj-mini .tarj-visual { flex: none; width: 100px; font-size: 6.2px; border-radius: 10px; box-shadow: 0 6px 14px rgba(42, 26, 16, 0.28), inset 0 0 0 1px rgba(212, 175, 112, 0.4); }
+.tarj-mini .tarj-visual::before { inset: 4px; border-radius: 7px; }
+.tarj-mini .tarj-sub { display: none; }
+.tarj-mini .tarj-marca { top: 50%; transform: translateY(-50%); font-size: 1.5em; }
+.tarj-mini .tarj-logo { top: 50%; transform: translateY(-50%); width: 3.4em; height: 3.4em; }
+.tarj-mini-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tarj-mini-sup { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #7B4E2D; }
+.tarj-mini-tit { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; line-height: 1.2; color: var(--brown-dark); }
+.tarj-mini-txt small { font-size: 0.86rem; font-weight: 600; color: #8B5A33; }
+.tarj-mini-flecha { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--brown-dark); color: #F2EAD8; }
+.tarj-mini-flecha svg { width: 16px; height: 16px; }
+.tarj-mini:active { transform: scale(0.985); }
+/* Celus chicos: la tarjeta un poco menor y sin la flechita, así el texto entra en una línea */
+@media (max-width: 359px) {
+  .tarj-mini { gap: 0.8rem; padding-right: 0.85rem; }
+  .tarj-mini .tarj-visual { width: 84px; font-size: 5.2px; }
+  .tarj-mini-flecha { display: none; }
+}
+@media (min-width: 720px) {
+  .tarj-mini { width: calc(100% - 40px); max-width: 560px; gap: 1.2rem; padding: 0.95rem 1.2rem 0.95rem 0.95rem; }
+  .tarj-mini .tarj-visual { width: 132px; font-size: 8.2px; }
+  .tarj-mini-tit { font-size: 1.4rem; }
+  .tarj-mini:hover { filter: brightness(1.02); }
+}
+
+/* Hoja "Tarjeta de regalo" (sube desde abajo, como el carrito y "Armá tu combo") */
+.tarj-modal { z-index: 520; }
+.tarj-bajada { margin: -0.3rem 0 1.1rem; font-size: 0.98rem; line-height: 1.4; color: var(--text-mid); }
+.tarj-grande { width: min(100%, 330px); margin: 0 auto 1.3rem; font-size: calc(min(100vw - 40px, 330px) / 20.6); }
+.tarj-paso { margin: 0 0 0.6rem; font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--brown-dark); }
+.tarj-montos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; margin: 0 0 1.15rem; }
+.tarj-monto-btn { min-height: 52px; padding: 0 0.3rem; border: 0; border-radius: 14px; cursor: pointer; font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700;
+  color: var(--brown-dark); background: rgba(255, 255, 255, 0.55); box-shadow: inset 0 0 0 1.5px rgba(58, 36, 25, 0.16); -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s; }
+.tarj-monto-btn.on { background: #3A2419; color: #F2EAD8; box-shadow: 0 6px 16px rgba(58, 36, 25, 0.25); }
+.tarj-monto-btn:active { transform: scale(0.97); }
+.tarj-monto-btn.tarj-otro { grid-column: 1 / -1; min-height: 48px; font-size: 1rem; }
+.tarj-otro-campo { margin: -0.5rem 0 1.15rem; }
+.tarj-otro-campo[hidden] { display: none; }
+.tarj-otro-fila { display: flex; align-items: center; gap: 0.3rem; height: 56px; padding: 0 1rem; border-radius: 14px; cursor: text;
+  background: rgba(255, 255, 255, 0.7); box-shadow: inset 0 0 0 2px #3A2419; }
+.tarj-otro-fila > span, .tarj-otro-input { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 700; color: var(--brown-dark); }
+.tarj-otro-input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; outline: none; }
+.tarj-otro-input::placeholder { color: rgba(58, 36, 25, 0.35); font-weight: 400; }
+.tarj-otro-nota { margin: 0.45rem 0.2rem 0; font-size: 0.88rem; color: var(--brown-light); }
+.tarj-otro-nota.mal { color: var(--ember); font-weight: 700; }
+#tarjetaModal .arma-agregar:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+.tarj-como { list-style: none; margin: 0 0 1.1rem; padding: 0.9rem 1rem; display: grid; gap: 0.7rem; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.45); box-shadow: inset 0 0 0 1px rgba(58, 36, 25, 0.1); }
+.tarj-como li { display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.95rem; line-height: 1.38; color: var(--brown-dark); }
+.tarj-como .arma-mini-n { margin-top: 1px; }
+.tarj-nota { font-size: 0.8rem; font-weight: 600; color: var(--text-mid); }
+@media (min-width: 601px) {
+  .tarj-inner { max-width: 520px !important; }
+  .tarj-grande { font-size: 16px; }
+}
+
+/* En los resultados del buscador de regalos */
+.tarj-en-regalos { display: flex; align-items: center; gap: 0.85rem; box-sizing: border-box; width: 100%; margin: 0.9rem 0 0.3rem; padding: 0.75rem 0.9rem 0.75rem 0.75rem;
+  border: 0; border-radius: 16px; cursor: pointer; text-align: left; font: inherit; color: var(--brown-dark);
+  background: rgba(255, 255, 255, 0.6); box-shadow: inset 0 0 0 1.5px rgba(123, 78, 45, 0.22); -webkit-tap-highlight-color: transparent; }
+.tarj-en-regalos .tarj-visual { flex: none; width: 78px; font-size: 4.8px; border-radius: 8px; }
+.tarj-en-regalos .tarj-visual::before { inset: 3px; border-radius: 6px; }
+.tarj-en-regalos .tarj-sub { display: none; }
+.tarj-en-regalos .tarj-marca { top: 50%; transform: translateY(-50%); font-size: 1.5em; }
+.tarj-en-regalos .tarj-logo { top: 50%; transform: translateY(-50%); width: 3.4em; height: 3.4em; }
+.tarj-er-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.tarj-er-txt b { font-family: 'Playfair Display', serif; font-size: 1.02rem; color: var(--brown-dark); }
+.tarj-er-txt small { font-size: 0.86rem; line-height: 1.3; color: var(--text-mid); }
+.tarj-en-regalos > svg { flex: none; width: 18px; height: 18px; color: #7B4E2D; }
+.tarj-en-regalos:active { transform: scale(0.985); }
+
+/* Modo noche del celu */
+@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+  .tarj-visual { box-shadow: 0 1.1em 2.4em rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(212, 175, 112, 0.45); }
+  .tarj-mini, .tarj-en-regalos { background: rgba(242, 234, 216, 0.05); box-shadow: inset 0 0 0 1px rgba(212, 175, 112, 0.22); color: #F2EAD8; }
+  .tarj-mini-sup { color: #D4AF70; }
+  .tarj-mini-tit, .tarj-er-txt b, .tarj-paso { color: #F2EAD8; }
+  .tarj-mini-txt small, .tarj-er-txt small { color: #CDB895; }
+  .tarj-mini-flecha { background: #D4AF70; color: #2A1A10; }
+  .tarj-en-regalos > svg { color: #D4AF70; }
+  .tarj-monto-btn { background: rgba(242, 234, 216, 0.05); color: #F2EAD8; box-shadow: inset 0 0 0 1.5px rgba(212, 175, 112, 0.2); }
+  .tarj-monto-btn.on { background: #2E1D12; color: #F2EAD8; box-shadow: 0 0 0 2.5px #D4AF70, 0 8px 18px rgba(0, 0, 0, 0.4); }
+  .tarj-como { background: rgba(242, 234, 216, 0.05); box-shadow: inset 0 0 0 1px rgba(212, 175, 112, 0.16); }
+  .tarj-como li { color: #EADFC8; }
+  .tarj-otro-fila { background: rgba(242, 234, 216, 0.06); box-shadow: inset 0 0 0 2px #D4AF70; }
+  .tarj-otro-input::placeholder { color: rgba(242, 234, 216, 0.35); }
+}
+/* ── PATCH49: LETRA MÁS CÓMODA: los textos chicos de la tienda, un poco más grandes ── */
+.product-footer .product-action, .product-footer .add-to-cart-btn { font-size: 0.9rem; letter-spacing: 0.08em; }
+.product-footer .notify-back-btn { font-size: 0.84rem; }
+.filtro-barra .price-filter-label, .sort-btn small { font-size: 0.76rem; letter-spacing: 0.12em; }
+@container (max-width: 320px) {
+  .product-footer .product-action, .product-footer .add-to-cart-btn { letter-spacing: 0.04em; }
+}
+@media (max-width: 480px) {
+  .category-nav.seg .cat-btn { font-size: 0.82rem; letter-spacing: 0.03em; }
+  .cat-tile-sub { font-size: 0.8rem; }
+}
+@media (max-width: 359px) {
+  .category-nav.seg .cat-btn { font-size: 0.76rem; letter-spacing: 0.01em; }
+}
+/* ── PATCH50: BOTONES MÁS FÁCILES DE TOCAR: crece la zona que responde al dedo (44 px o más); el botón se ve igual ── */
+.nav-wa { position: relative; }
+.nav-wa::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; }
+.cart-qty-btn { position: relative; }
+.cart-qty-btn::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; }
+.cart-item-remove { position: relative; }
+.cart-item-remove::after { content: ''; position: absolute; inset: -8px 0; }
+.ficha-ampliar::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
+.price-filter input[type="range"] { height: 44px; margin-block: -7px; }
+/* ── PATCH51: «¿YA MANDASTE EL PEDIDO?» ── */
+.pedido-modal { z-index: 530; }
+.pedido-inner { text-align: center; padding-top: 2.1rem !important; }
+.pedido-ico { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 0.8rem; border-radius: 50%; background: var(--whatsapp, #25D366); box-shadow: 0 6px 16px rgba(37, 211, 102, 0.28); }
+.pedido-ico svg { width: 28px; height: 28px; fill: #fff; }
+.pedido-titulo { margin: 0 0 0.45rem; }
+.pedido-bajada { margin: 0 auto 1.3rem; max-width: 22rem; font-size: 0.98rem; line-height: 1.45; color: var(--brown-light); }
+.pedido-si, .pedido-no { display: block; width: 100%; min-height: 52px; border-radius: 14px; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pedido-si { border: 0; background: #3D2817; color: var(--cream); box-shadow: 0 6px 16px rgba(61, 40, 23, 0.25); }
+.pedido-no { margin-top: 0.6rem; border: 1.5px solid rgba(58, 36, 25, 0.22); background: rgba(255, 255, 255, 0.35); color: var(--brown-dark); }
+.pedido-si:active, .pedido-no:active { transform: scale(0.98); }
+@media (min-width: 601px) { .pedido-inner { max-width: 420px !important; } }
+@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+  .pedido-si { background: #C8AA6E; color: #2a1a0e; }
+  .pedido-no { background: rgba(242, 234, 216, 0.06); border-color: rgba(242, 234, 216, 0.2); }
+}
+/* ── PATCH52: CÓMO CURARLO (fila con el reel, en la ficha de cada mate) ── */
+.ficha-curar { display: flex; align-items: center; gap: 0.75rem; margin: -0.3rem 0 1.2rem; padding: 0.7rem 0.85rem; border-radius: 14px;
+  background: rgba(200, 170, 110, 0.14); border: 1px solid rgba(200, 170, 110, 0.5); color: var(--brown-dark); text-decoration: none;
+  -webkit-tap-highlight-color: transparent; transition: background 0.2s ease; }
+.ficha-curar[hidden] { display: none; }
+.ficha-curar:active { background: rgba(200, 170, 110, 0.26); }
+.ficha-curar-ico { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #3D2817; }
+.ficha-curar-ico svg { width: 15px; height: 15px; fill: #C8AA6E; margin-left: 2px; }
+.ficha-curar-txt { flex: 1; min-width: 0; display: grid; gap: 0.12rem; line-height: 1.25; }
+.ficha-curar-txt b { font-family: 'Playfair Display', serif; font-size: 0.98rem; font-weight: 700; }
+.ficha-curar-txt small { font-size: 0.82rem; color: var(--brown-light); }
+.ficha-curar-flecha { flex: none; font-size: 1.6rem; line-height: 1; color: var(--ember); }
+@media (hover: hover) { .ficha-curar:hover { background: rgba(200, 170, 110, 0.22); } }
+@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+  .ficha-curar { background: rgba(200, 170, 110, 0.1); border-color: rgba(200, 170, 110, 0.35); }
+  .ficha-curar-ico { background: rgba(200, 170, 110, 0.2); }
+}
 </style>
 </head>
 <body>
@@ -4821,8 +4981,8 @@ async function couponHash(code) {
 }
 let CART = [];
 let appliedCoupon = null;
-// Productos con precio ya rebajado: el cupón no se aplica sobre ellos (combos y pack Ronda Lista).
-function sinCupon(key) { return /^(combo_|ronda_lista)/.test(key || ''); }
+// Productos con precio ya rebajado (combos y pack Ronda Lista) y la tarjeta de regalo: el cupón no se aplica sobre ellos.
+function sinCupon(key) { return /^(combo_|ronda_lista|tarjeta_regalo)/.test(key || ''); }
 function couponBase() {
   return CART.filter(i => !sinCupon(i.key)).reduce((s, i) => s + i.price * i.qty, 0);
 }
@@ -5031,7 +5191,7 @@ function checkoutCart() {
     msg += `Total: ${fmtMoney(subtotal)}`;
   }
   const finalPedido = (appliedCoupon && base > 0 && base >= appliedCoupon.min) ? subtotal - base * appliedCoupon.pct / 100 : subtotal;
-  msg += envioInfo(finalPedido).gratis ? '\nEnvío: gratis a sucursal (pedido desde $50.000)' : '\nEnvío: a calcular';
+  msg += (window.fogonLineaEnvio ? window.fogonLineaEnvio(finalPedido) : envioInfo(finalPedido).gratis ? '\nEnvío: gratis a sucursal (pedido desde $50.000)' : '\nEnvío: a calcular');
   if (typeof window.fogonRegalo === 'function') msg += window.fogonRegalo();
   window.fogonTrack('wa-pedido-carrito');
   window.open(`https://wa.me/5491150998752?text=${encodeURIComponent(msg)}`, '_blank');
@@ -5916,7 +6076,7 @@ changeQty = function (key, delta) {
 // Tira de envío gratis: se ve con algo en el carrito (sin cupón) y se llena a medida que suma
 function envioTira() {
   const t = document.getElementById('envioTira'); if (!t) return;
-  const total = CART.reduce((a, i) => a + i.price * i.qty, 0);
+  const total = CART.reduce((a, i) => a + (/^tarjeta_regalo/.test(i.key) ? 0 : i.price * i.qty), 0); // la tarjeta de regalo no se envía
   // Con el carrito vacío aparece al pasar la portada, como aviso de desde cuánto es gratis
   const pasoPortada = window.scrollY > window.innerHeight * 0.7;
   t.classList.toggle('show', !appliedCoupon && (total > 0 || pasoPortada));
@@ -7547,7 +7707,7 @@ document.addEventListener('click', function (e) {
     function pintar() {
       const f = totalFinal();
       monto.textContent = fmtMoney(f);
-      envio.textContent = envioInfo(f).gratis ? '🎉 Ya incluye el envío gratis a sucursal de Correo Argentino.'
+      envio.textContent = envioInfo(f).sinEnvio ? '🎁 La tarjeta de regalo llega por WhatsApp: no hace falta envío.' : envioInfo(f).gratis ? '🎉 Ya incluye el envío gratis a sucursal de Correo Argentino.'
         : '📦 El envío se paga aparte: te lo pasamos por WhatsApp.';
     }
     function abrir(si, enfocar) {
@@ -7593,7 +7753,7 @@ document.addEventListener('click', function (e) {
       if (conCupon()) {
         m += `Subtotal: ${fmtMoney(s)}\nCupón ${appliedCoupon.code} (-${appliedCoupon.pct}% sobre ${fmtMoney(b)}${b < s ? ', sin combos ni packs' : ''}): -${fmtMoney(b * appliedCoupon.pct / 100)}\nTotal final: ${fmtMoney(f)}`;
       } else m += `Total: ${fmtMoney(s)}`;
-      m += envioInfo(f).gratis ? '\nEnvío: gratis a sucursal (pedido desde $50.000)' : '\nEnvío: a calcular';
+      m += (window.fogonLineaEnvio ? window.fogonLineaEnvio(f) : envioInfo(f).gratis ? '\nEnvío: gratis a sucursal (pedido desde $50.000)' : '\nEnvío: a calcular');
       if (typeof window.fogonRegalo === 'function') m += window.fogonRegalo();
       return m + '\n\nTe mando el comprobante.';
     }
@@ -8723,6 +8883,267 @@ document.addEventListener('click', function (e) {
   if (typeof agregarAntes === 'function') {
     window.addToCart = function (k, n, p, img, origen) { return agregarAntes.call(this, k, n, p, img, window.__origenBarra || origen); };
   }
+})();
+</script>
+<script>
+// ══ PATCH48 (13/12) ══ "Tarjeta de regalo Fogón": $20.000, $30.000, $50.000 u otro monto desde $20.000 (idea 2, la eligió Tomás).
+// Vale un año; si quien la recibe gasta menos, le queda el saldo a favor (decisión de Tomás, 13/12).
+// Un apartado chico debajo del buscador de regalos y una fila en sus resultados abren una hoja desde abajo.
+// La tarjeta va por WhatsApp con un código que Tomás canjea a mano. No lleva cupones (la clave empieza con "tarjeta_regalo")
+// y no suma para el envío gratis, porque no se manda por correo; si en el carrito hay solo tarjetas, no hace falta envío.
+(function () {
+  'use strict';
+  const MONTOS = [20000, 30000, 50000];
+  const PREFIJO = 'tarjeta_regalo_';
+  const FOTO = 'tarjeta-regalo.jpg'; // la foto chica del carrito: la misma tarjeta sobre fondo crema
+  const LOGO = 'logo1-256.png';
+  const dinero = n => '$' + Math.round(n).toLocaleString('es-AR');
+  const esTarjeta = k => String(k || '').indexOf(PREFIJO) === 0;
+  const carro = () => (typeof CART !== 'undefined' && Array.isArray(CART) ? CART : []);
+  const sumaTarjetas = () => carro().reduce((a, i) => a + (esTarjeta(i.key) ? i.price * i.qty : 0), 0);
+  const soloTarjetas = () => carro().length > 0 && carro().every(i => esTarjeta(i.key));
+  const contar = ev => { try { if (window.fogonTrack) window.fogonTrack(ev); } catch (e) {} };
+  const toque = () => { try { if (window.fogonToque) window.fogonToque(); } catch (e) {} };
+  const FLECHA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg>';
+  const dibujo = (clase, monto) => '<span class="tarj-visual ' + clase + '" aria-hidden="true"><span class="tarj-marca">FOGÓN</span>' +
+    '<img class="tarj-logo" src="' + LOGO + '" alt="" width="42" height="42"><span class="tarj-sub">Tarjeta de regalo</span>' +
+    (monto ? '<span class="tarj-monto">' + dinero(monto) + '</span>' : '') + '</span>';
+
+  // ── Envío: la tarjeta no viaja por correo, así que no cuenta para el envío gratis ──
+  if (typeof envioInfo === 'function') {
+    const envioAntes = envioInfo;
+    envioInfo = function (final) {
+      const t = sumaTarjetas();
+      if (!t) return envioAntes(final);
+      if (soloTarjetas()) return { gratis: false, sinEnvio: true, msg: '🎁 La tarjeta de regalo llega por WhatsApp: no hace falta envío.' };
+      return envioAntes(Math.max(0, final - t));
+    };
+  }
+  window.fogonLineaEnvio = function (f) {
+    const e = envioInfo(f);
+    if (e.sinEnvio) return '\nEnvío: no hace falta, la tarjeta de regalo va por WhatsApp';
+    return e.gratis ? '\nEnvío: gratis a sucursal (pedido desde $50.000)' : '\nEnvío: a calcular';
+  };
+  if (typeof recalcTotals === 'function') {
+    const totalesAntes = recalcTotals;
+    recalcTotals = function () {
+      const r = totalesAntes.apply(this, arguments);
+      try {
+        const t = sumaTarjetas(), barra = document.getElementById('envioProgreso');
+        if (t && barra) {
+          const s = cartSubtotal(), b = couponBase();
+          const f = (appliedCoupon && b > 0 && b >= appliedCoupon.min) ? s - b * appliedCoupon.pct / 100 : s;
+          barra.querySelector('i').style.width = Math.min(100, Math.max(0, f - t) / ENVIO_GRATIS_MIN * 100) + '%';
+          barra.style.display = (appliedCoupon || soloTarjetas()) ? 'none' : '';
+        }
+        // En el carrito, "Es para regalo": con solo tarjetas el mensaje va junto con la tarjeta, no en una escrita a mano
+        const nota = document.querySelector('.regalo46-txt small');
+        if (nota) nota.textContent = soloTarjetas() ? 'Escribí un mensaje y va junto con la tarjeta de regalo.' : 'Escribí un mensaje y va en una tarjeta escrita a mano.';
+      } catch (e) {}
+      return r;
+    };
+  }
+
+  // ── La hoja ──
+  const modal = document.createElement('div');
+  modal.className = 'cart-modal tarj-modal'; modal.id = 'tarjetaModal';
+  modal.setAttribute('aria-label', 'Tarjeta de regalo Fogón');
+  modal.innerHTML =
+    '<div class="cart-inner tarj-inner">' +
+      '<button class="cart-close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>' +
+      '<h3 class="cart-title">Tarjeta de regalo</h3>' +
+      '<p class="tarj-bajada">Para que elija su mate cuando quiera.</p>' +
+      dibujo('tarj-grande', MONTOS[1]) +
+      '<p class="tarj-paso">Elegí el monto</p>' +
+      '<div class="tarj-montos" role="radiogroup" aria-label="Monto de la tarjeta">' +
+        MONTOS.map(m => '<button type="button" class="tarj-monto-btn" role="radio" aria-checked="false" data-m="' + m + '">' + dinero(m) + '</button>').join('') +
+        '<button type="button" class="tarj-monto-btn tarj-otro" role="radio" aria-checked="false" data-m="otro">Otro monto</button>' +
+      '</div>' +
+      '<div class="tarj-otro-campo" hidden><label class="tarj-otro-fila"><span aria-hidden="true">$</span>' +
+        '<input class="tarj-otro-input" type="text" inputmode="numeric" maxlength="9" enterkeyhint="done" autocomplete="off" placeholder="Desde 20.000" aria-label="Monto de la tarjeta, desde $20.000"></label>' +
+        '<p class="tarj-otro-nota"></p></div>' +
+      '<ol class="tarj-como">' +
+        '<li><span class="arma-mini-n">1</span><span>Te la mandamos por WhatsApp con un código.</span></li>' +
+        '<li><span class="arma-mini-n">2</span><span>Quien la recibe elige su mate en la web. Tiene un año para usarla.</span></li>' +
+        '<li><span class="arma-mini-n">3</span><span>Al hacer su pedido nos pasa el código y se lo descontamos. Si le sobra, le queda a favor.</span></li>' +
+      '</ol>' +
+      '<div class="arma-pie"><div class="arma-precio" aria-live="polite"><span class="arma-total"></span><small class="tarj-nota">Va por WhatsApp, sin envío</small></div>' +
+        '<button type="button" class="arma-agregar">Agregar<span class="arma-agregar-largo"> al carrito</span></button></div>' +
+    '</div>';
+  document.body.appendChild(modal);
+  const $ = s => modal.querySelector(s);
+  const visual = $('.tarj-grande'), montoVisual = $('.tarj-grande .tarj-monto'), total = $('.arma-total'), boton = $('.arma-agregar');
+  // "Otro monto": quien regala escribe el que quiera, desde el mínimo ($20.000)
+  const MINIMO = MONTOS[0];
+  const campo = $('.tarj-otro-campo'), entrada = $('.tarj-otro-input'), notaOtro = $('.tarj-otro-nota');
+  let sel = MONTOS[1], otro = false, agregando = false;
+  const montoOtro = () => +(entrada.value.replace(/\D/g, '') || 0);
+  const actual = () => (otro ? montoOtro() : sel);
+  const animar = () => { if (montoVisual.animate) montoVisual.animate([{ opacity: 0.15, transform: 'translateY(0.3em)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' }); };
+  function pintar() {
+    modal.querySelectorAll('.tarj-monto-btn').forEach(b => {
+      const on = otro ? b.dataset.m === 'otro' : +b.dataset.m === sel;
+      b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    campo.hidden = !otro;
+    const m = actual(), txt = m > 0 ? dinero(m) : '$ —', bajo = otro && m > 0 && m < MINIMO;
+    montoVisual.textContent = txt; total.textContent = txt;
+    if (!agregando) boton.disabled = m < MINIMO;
+    notaOtro.classList.toggle('mal', bajo);
+    notaOtro.textContent = bajo ? 'El mínimo es ' + dinero(MINIMO) + '.' : 'Desde ' + dinero(MINIMO) + ', el monto que quieras.';
+  }
+  $('.tarj-montos').addEventListener('click', e => {
+    const b = e.target.closest('.tarj-monto-btn');
+    if (!b) return;
+    if (b.dataset.m === 'otro') {
+      if (!otro) { otro = true; if (!entrada.value) entrada.value = sel.toLocaleString('es-AR'); toque(); pintar(); }
+      try { entrada.focus(); entrada.setSelectionRange(0, entrada.value.length); } catch (er) {}
+      return;
+    }
+    if (!otro && +b.dataset.m === sel) return;
+    otro = false; sel = +b.dataset.m; toque(); pintar(); animar();
+  });
+  entrada.addEventListener('input', () => {
+    const d = entrada.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 7);
+    entrada.value = d ? (+d).toLocaleString('es-AR') : '';
+    pintar();
+  });
+  entrada.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); entrada.blur(); } });
+  boton.addEventListener('click', () => {
+    const m = actual();
+    if (agregando || m < MINIMO) return;
+    agregando = true; toque();
+    addToCart(PREFIJO + m, 'Tarjeta de regalo Fogón ' + dinero(m), m, FOTO, visual);
+    contar('tarjeta-regalo-' + (otro ? 'otro' : m));
+    boton.textContent = '✓ Agregada';
+    setTimeout(() => { if (modal.classList.contains('open')) window.closeTarjetaRegalo(); }, 650);
+  });
+  modal.addEventListener('click', e => { if (e.target === modal) window.closeTarjetaRegalo(); });
+  $('.cart-close').addEventListener('click', () => window.closeTarjetaRegalo());
+  window.openTarjetaRegalo = function (m) {
+    if (MONTOS.indexOf(m) >= 0) { sel = m; otro = false; }
+    agregando = false; boton.innerHTML = 'Agregar<span class="arma-agregar-largo"> al carrito</span>';
+    pintar();
+    modal.classList.add('open');
+    contar('tarjeta-regalo-abrir');
+  };
+  window.closeTarjetaRegalo = function () { modal.classList.remove('open'); };
+  // La misma animación, el deslizar para cerrar y el botón Atrás que el carrito
+  if (typeof window.fogonHoja === 'function') window.fogonHoja('tarjetaModal', 'openTarjetaRegalo', 'closeTarjetaRegalo', 'tarjeta');
+
+  // ── Apartado chico debajo del buscador de regalos ──
+  const gatillo = document.querySelector('.gift-finder-trigger');
+  if (gatillo) {
+    const mini = document.createElement('button');
+    mini.type = 'button'; mini.className = 'tarj-mini'; mini.id = 'tarjetaMini';
+    mini.innerHTML = dibujo('', 0) + '<span class="tarj-mini-txt"><span class="tarj-mini-sup">Tarjeta de regalo</span><b class="tarj-mini-tit">Que elija su mate</b>' +
+      '<small>Desde ' + dinero(MONTOS[0]) + '</small></span><span class="tarj-mini-flecha">' + FLECHA + '</span>';
+    gatillo.parentNode.insertBefore(mini, gatillo.nextSibling);
+    mini.addEventListener('click', () => window.openTarjetaRegalo());
+  }
+  // ── En los resultados del buscador de regalos ──
+  const grilla = document.getElementById('giftResultsGrid');
+  if (grilla) {
+    const fila = document.createElement('button');
+    fila.type = 'button'; fila.className = 'tarj-en-regalos';
+    fila.innerHTML = dibujo('', 0) + '<span class="tarj-er-txt"><b>¿No te decidís?</b><small>Regalá una tarjeta Fogón y que elija su mate.</small></span>' + FLECHA;
+    grilla.parentNode.insertBefore(fila, grilla.nextSibling);
+    fila.addEventListener('click', () => window.openTarjetaRegalo());
+  }
+})();
+</script>
+<script>
+/* ── PATCH51: «¿YA MANDASTE EL PEDIDO?»: al volver de WhatsApp con el mismo carrito, pregunta si vaciarlo ── */
+(function () {
+  if (typeof CART === 'undefined') return;
+  const CLAVE = 'fogon_pedido_wa';
+  const leer = () => { try { return JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch (e) { return null; } };
+  const anotar = v => { try { if (v) localStorage.setItem(CLAVE, JSON.stringify(v)); else localStorage.removeItem(CLAVE); } catch (e) {} };
+  const firma = () => CART.map(i => i.key + '*' + i.qty).sort().join('|');
+  const contar = n => { try { if (window.fogonTrack) window.fogonTrack(n); } catch (e) {} };
+  // «Enviar pedido por WhatsApp» y «Ya transferí» anotan qué carrito se mandó (queda solo en este celu)
+  document.addEventListener('click', e => {
+    const b = e.target && e.target.closest && e.target.closest('.cart-checkout-btn');
+    if (b && CART.length) anotar({ t: Date.now(), f: firma() });
+  }, true);
+
+  const modal = document.createElement('div');
+  modal.className = 'cart-modal pedido-modal'; modal.id = 'pedidoModal';
+  modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-label', '¿Ya mandaste el pedido?');
+  modal.innerHTML =
+    '<div class="cart-inner pedido-inner">' +
+      '<span class="pedido-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></span>' +
+      '<h3 class="cart-title pedido-titulo">¿Ya mandaste el pedido?</h3>' +
+      '<p class="pedido-bajada">Si ya nos escribiste por WhatsApp, vaciamos el carrito así no se repite.</p>' +
+      '<button type="button" class="pedido-si">Sí, vaciar carrito</button>' +
+      '<button type="button" class="pedido-no">Todavía no</button>' +
+    '</div>';
+  document.body.appendChild(modal);
+  window.abrirPreguntaPedido = function () { modal.classList.add('open'); contar('pedido-pregunta'); };
+  window.cerrarPreguntaPedido = function () { modal.classList.remove('open'); };
+  // La misma animación, el deslizar para cerrar y el botón Atrás que el carrito
+  if (typeof window.fogonHoja === 'function') window.fogonHoja('pedidoModal', 'abrirPreguntaPedido', 'cerrarPreguntaPedido', 'pedido');
+  const todaviaNo = () => { anotar(null); window.cerrarPreguntaPedido(); };
+  modal.addEventListener('click', e => { if (e.target === modal) todaviaNo(); });
+  modal.querySelector('.pedido-no').addEventListener('click', () => { todaviaNo(); contar('pedido-todavia-no'); });
+  modal.querySelector('.pedido-si').addEventListener('click', () => {
+    anotar(null);
+    CART.splice(0, CART.length);
+    // El mensaje de regalo era para ese pedido
+    const r = document.querySelector('.regalo46-si'); if (r && r.checked) { r.checked = false; r.dispatchEvent(new Event('change')); }
+    const a = document.querySelector('.regalo46-area'); if (a && a.value) { a.value = ''; a.dispatchEvent(new Event('input')); }
+    try { saveCart(); renderCart(); updateCartFabBadge(); } catch (e) {}
+    window.cerrarPreguntaPedido();
+    const cm = document.getElementById('cartModal');
+    if (cm && cm.classList.contains('open')) setTimeout(() => { try { closeCart(); } catch (e) {} }, 250);
+    contar('pedido-vaciado');
+    setTimeout(() => { try { stockToast('Listo, carrito vacío. ¡Gracias por tu pedido! 🧉'); } catch (e) {} }, 500);
+  });
+  // Al volver a la web: si el carrito es el mismo que se mandó, pregunta (una sola vez)
+  function preguntar() {
+    const v = leer(); if (!v) return;
+    if (!CART.length || v.f !== firma()) { anotar(null); return; }
+    if (Date.now() - v.t < 5000) return;   // volvió enseguida: no llegó a mandarlo
+    if (modal.classList.contains('open')) return;
+    window.abrirPreguntaPedido();
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(preguntar, 500); });
+  window.addEventListener('pageshow', e => { if (e.persisted) setTimeout(preguntar, 700); });
+  setTimeout(preguntar, 1600);
+})();
+</script>
+<script>
+/* ── PATCH52: CÓMO CURARLO: en la ficha de cada mate, el reel de cómo curarlo (calabaza o algarrobo) ── */
+(function () {
+  const VIDEOS = {
+    calabaza: { url: 'https://www.instagram.com/reel/DYxT6NKuyF9/', seg: 41, txt: 'Cómo curar tu mate de calabaza' },
+    algarrobo: { url: 'https://www.instagram.com/reel/DYs0_3_TwBE/', seg: 55, txt: 'Cómo curar tu mate de algarrobo' },
+  };
+  function tipo(key) {
+    let k = String(key || '');
+    const m = k.match(/^combo_arma__(.+?)__/); if (m) k = m[1];
+    if (/4_patas/.test(k)) return 'calabaza';
+    if (/camionero|imperial_premium|vaquita|algarrobo/.test(k)) return 'algarrobo';
+    if (/criollo|galleta|torpedo|imperial|mate_/.test(k)) return 'calabaza';
+    return null;
+  }
+  const desc = document.getElementById('galleryDetailDesc');
+  if (!desc) return;
+  const fila = document.createElement('a');
+  fila.className = 'ficha-curar'; fila.id = 'fichaCurar'; fila.target = '_blank'; fila.rel = 'noopener'; fila.hidden = true;
+  fila.innerHTML = '<span class="ficha-curar-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>' +
+    '<span class="ficha-curar-txt"><b></b><small></small></span><span class="ficha-curar-flecha" aria-hidden="true">›</span>';
+  desc.insertAdjacentElement('afterend', fila);
+  fila.addEventListener('click', () => { try { if (window.fogonTrack) window.fogonTrack('curar-video-' + (fila.dataset.tipo || '')); } catch (e) {} });
+  function pintar(key) {
+    const t = tipo(key), v = t && VIDEOS[t];
+    fila.hidden = !v; if (!v) return;
+    fila.dataset.tipo = t; fila.href = v.url;
+    fila.querySelector('b').textContent = v.txt;
+    fila.querySelector('small').textContent = 'Video de ' + v.seg + ' segundos en nuestro Instagram';
+  }
+  const orig = window.openProductDetail;
+  if (typeof orig === 'function') window.openProductDetail = function (key) { const r = orig.apply(this, arguments); try { pintar(key); } catch (e) {} return r; };
 })();
 </script>
 <script data-goatcounter="https://fogon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
