@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1C120B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1C120B" media="(prefers-color-scheme: dark) and (hover: none) and (pointer: coarse)">
 <meta name="theme-color" content="#F2EAD8">
 <meta name="google-site-verification" content="pQddaT3V3izqndNAbdZxaZxinTZEQPHYO6njQ4-djlQ" />
 <title>Fogón Mates — Mates de calabaza y algarrobo, combos y yerberas</title>
@@ -2831,7 +2831,7 @@ body:has(.cart-modal.open) .float-btns.cart-arriba { z-index: 300; }
 
 /* ══ patch44 · MODO NOCHE: si el celu o la compu están en modo oscuro, la web se viste con los colores de la noche de fogón
    (los mismos de Comunidad). Solo paleta Fogón: cafés de noche, crema, dorado y brasa. Las fotos no se tocan. ══ */
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
   /* Las superficies claras pasan a café de noche y los textos oscuros pasan a crema */
   :root {
     color-scheme: dark;
@@ -2970,6 +2970,241 @@ body:has(.cart-modal.open) .float-btns.cart-arriba { z-index: 300; }
     background-image: linear-gradient(100deg, rgba(242, 234, 216, 0) 30%, rgba(242, 234, 216, 0.07) 50%, rgba(242, 234, 216, 0) 70%);
   }
 }
+/* ══ PATCH45 (12/12) ══ Instagram con su logo en la compu, fotos que pasan sin cortes, cambio de color suave, nombres del mapa que
+   se prenden, "Lo que miraste" y el 360 bien a la vista. El modo noche quedó solo para celu y tablet (está en su @media). */
+
+/* Instagram arriba en la compu: el logo con sus colores, como WhatsApp al lado */
+.nav-cta.nav-ig { display: inline-flex; align-items: center; gap: 0.5rem; }
+.nav-cta.nav-ig svg { width: 16px; height: 16px; flex: none; }
+
+/* Cambio de color: la foto anterior queda quieta encima hasta que la nueva está lista */
+.color-anterior { position: absolute; z-index: 1; margin: 0; max-width: none; max-height: none; pointer-events: none; display: block; }
+.color-anterior-ficha { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.color-anterior-ficha > .ficha-slide { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Mapa: el nombre del lugar (y su provincia) se prenden con la brasa */
+.mapa-nuevo .mapa-nombre { transition: fill 0.25s ease; }
+.mapa-nuevo .mapa-nombre.activo { fill: #FFA54F; }
+.mapa-nuevo .mapa-prov.on { cursor: pointer; transition: fill 0.25s ease; }
+.mapa-nuevo .mapa-prov.on.activo { fill: rgba(255, 168, 92, 0.6); }
+.mapa-lista .mapa-lugar { transition: color 0.25s ease; }
+.mapa-lista li.activo .mapa-lugar { color: #FFA54F; }
+
+/* Lo que miraste: fila con lo último que abrió cada uno (queda solo en su celu) */
+.vistos { max-width: 760px; margin: 0 auto 2.1rem; }
+.vistos-titulo { text-align: center; font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--brown-dark); margin: 0 0 0.85rem; }
+.vistos-fila { display: flex; gap: 0.85rem; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+  padding: 0.15rem 0.2rem 0.5rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.vistos-fila::-webkit-scrollbar { display: none; }
+.vistos-fila > :first-child { margin-left: auto; }
+.vistos-fila > :last-child { margin-right: auto; }
+.visto { flex: 0 0 auto; width: 128px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: stretch; gap: 0.3rem; padding: 0;
+  border: 0; background: none; color: var(--brown-dark); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.visto-foto { display: flex; width: 100%; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: var(--parchment);
+  box-shadow: 0 1px 2px rgba(58, 36, 25, 0.06), 0 6px 16px rgba(58, 36, 25, 0.1); transition: transform 0.2s ease; }
+.visto-foto img { flex: 1 1 0; min-width: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(10%) contrast(1.04);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.visto-partes img + img { border-left: 1.5px solid rgba(242, 234, 216, 0.75); }
+.visto-nombre { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 0.98rem; line-height: 1.15; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.visto-precio { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 0.95rem; color: var(--ember); }
+.visto:active .visto-foto { transform: scale(0.96); }
+.visto:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; border-radius: 14px; }
+@media (hover: hover) { .visto:hover .visto-foto img { transform: scale(1.06); } }
+@media (min-width: 700px) { .visto { width: 148px; } }
+
+/* 360 en la tarjeta: los mates que se pueden girar lo avisan en la foto */
+.giro-insignia { position: absolute; left: 0.7rem; bottom: 0.7rem; z-index: 3; display: inline-flex; align-items: center; gap: 0.32rem; height: 28px;
+  padding: 0 0.7rem 0 0.5rem; border-radius: 999px; pointer-events: none; color: #F2EAD8; background: rgba(26, 15, 7, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
+  font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 0.88rem; letter-spacing: 0.06em; }
+.giro-insignia svg { width: 17px; height: 17px; flex: none; }
+
+/* 360 en la ficha: botón grande "Ver en 360°" que se hace notar, y el mate solo sobre un fondo de estudio crema */
+.giro-btn { height: 46px; padding: 0 1.15rem 0 0.9rem; gap: 0.5rem; font-size: 1.05rem; overflow: hidden; }
+.giro-btn svg { width: 22px; height: 22px; }
+.giro-btn::after { content: ''; position: absolute; top: 0; bottom: 0; left: -70%; width: 55%; pointer-events: none; opacity: 0;
+  background: linear-gradient(100deg, rgba(255, 244, 220, 0) 0%, rgba(255, 244, 220, 0.6) 50%, rgba(255, 244, 220, 0) 100%); transform: skewX(-18deg); }
+.giro-btn.giro-llama { animation: giroPulso 1.9s ease-out 0.15s 2; }
+.giro-btn.giro-llama::after { animation: giroBrillo 1.9s ease 0.15s 2; }
+@keyframes giroPulso { 0% { box-shadow: 0 0 0 0 rgba(212, 175, 112, 0.7), 0 2px 12px rgba(0, 0, 0, 0.18); }
+  70%, 100% { box-shadow: 0 0 0 16px rgba(212, 175, 112, 0), 0 2px 12px rgba(0, 0, 0, 0.18); } }
+@keyframes giroBrillo { 0% { left: -70%; opacity: 1; } 60%, 100% { left: 130%; opacity: 1; } }
+#fichaCarrusel.en-giro .giro-btn[aria-pressed="true"] { background: rgba(58, 36, 25, 0.88); color: #F2EAD8; border-color: rgba(58, 36, 25, 0.5); }
+.giro.giro-estudio { background: radial-gradient(120% 88% at 50% 42%, #FFFDF8 0%, #F7F0E2 46%, #E7D8BC 100%); }
+.giro.giro-estudio .giro-fondo { display: none; }
+.giro.giro-estudio .giro-carga, .giro.giro-estudio .giro-aviso { background: rgba(58, 36, 25, 0.78); border-color: rgba(58, 36, 25, 0.3); }
+@media (max-width: 600px) { .giro-btn { bottom: 28px; } }
+@media (prefers-reduced-motion: reduce) { .giro-btn.giro-llama, .giro-btn.giro-llama::after { animation: none; } }
+/* Celu: el aviso "Deslizá para girar" va a la derecha, en la misma línea que el botón (antes se pisaban) */
+@media (max-width: 600px) {
+  .giro-aviso { left: auto; right: 14px; bottom: 33px; transform: translate(0, 8px); }
+  .giro-aviso.ver { transform: translate(0, 0); }
+}
+@media (max-width: 360px) { .giro-aviso { bottom: 86px; } }
+/* ── PATCH46: ARMÁ TU COMBO, MENSAJE DE REGALO ── */
+/* Los combos fijos ya no van en la grilla: cualquier mate se arma en "Armá tu combo" */
+.products-grid .grid-group-title[data-group="combos"], .products-grid .combo-group-title,
+.products-grid .product-card[data-cat="combos"], #subNavCombos { display: none !important; }
+
+/* Apartado al principio de la tienda */
+.arma-mini { position: relative; box-sizing: border-box; width: calc(100% - 32px); max-width: 760px; margin: 0 auto 1.6rem; padding: 1.35rem 1.25rem 1.25rem; border-radius: 22px;
+  background: radial-gradient(120% 90% at 100% 0%, #5C3D2E 0%, #3A2419 58%, #2A1A10 100%); color: #F2EAD8; cursor: pointer;
+  box-shadow: 0 14px 34px rgba(42, 26, 16, 0.28), inset 0 0 0 1px rgba(212, 175, 112, 0.22); -webkit-tap-highlight-color: transparent; }
+.arma-mini-sup { margin: 0 0 0.25rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #D4AF70; }
+.arma-mini-tit { margin: 0 0 0.95rem; font-family: 'Playfair Display', serif; font-size: 1.42rem; font-weight: 700; line-height: 1.2; color: #F2EAD8; }
+.arma-mini-pasos { list-style: none; margin: 0 0 1.05rem; padding: 0; display: grid; gap: 0.55rem; }
+.arma-mini-pasos li { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+.arma-mini-n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 0.78rem; font-weight: 800;
+  background: #C8AA6E; color: #2A1A10; }
+.arma-mini-pasos img { flex: none; width: 46px; height: 46px; border-radius: 12px; object-fit: cover; box-shadow: 0 0 0 1px rgba(242, 234, 216, 0.18); }
+.arma-mini-txt { min-width: 0; display: flex; flex-direction: column; }
+.arma-mini-txt b { font-family: 'Playfair Display', serif; font-size: 1.02rem; font-weight: 700; color: #F2EAD8; line-height: 1.2; }
+.arma-mini-txt small { margin-top: 1px; font-size: 0.84rem; font-weight: 600; color: #D4AF70; line-height: 1.25; }
+.arma-mini-btn { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; min-height: 52px; padding: 0 1rem; border: 0; border-radius: 14px;
+  background: linear-gradient(180deg, #D4AF70 0%, #B8964E 100%); color: #2A1A10; cursor: pointer;
+  font-family: 'Cormorant Garamond', serif; font-size: 1.02rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); }
+.arma-mini-btn svg { width: 18px; height: 18px; }
+.arma-mini:active .arma-mini-btn, .arma-mini-btn:active { transform: scale(0.98); }
+/* Tablet y compu: título con el botón al lado y los tres pasos abajo, a lo ancho */
+@media (min-width: 720px) {
+  .arma-mini { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "sup btn" "tit btn" "pasos pasos";
+    column-gap: 1.6rem; align-items: center; width: calc(100% - 40px); max-width: 900px; padding: 1.6rem 1.8rem 1.7rem; }
+  .arma-mini-sup { grid-area: sup; }
+  .arma-mini-tit { grid-area: tit; margin: 0; font-size: 1.6rem; }
+  .arma-mini-btn { grid-area: btn; width: auto; padding: 0 1.7rem; }
+  .arma-mini-pasos { grid-area: pasos; margin: 1.2rem 0 0; gap: 0.6rem; }
+  .arma-mini-pasos li { padding: 0.6rem 0.75rem; border-radius: 16px; background: rgba(242, 234, 216, 0.05); box-shadow: inset 0 0 0 1px rgba(212, 175, 112, 0.16); }
+  .arma-mini:hover .arma-mini-btn { filter: brightness(1.06); }
+}
+@media (min-width: 1000px) {
+  .arma-mini-pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+}
+.cat-btn.cat-btn-arma { white-space: nowrap; }
+
+/* Hoja "Armá tu combo" (sube desde abajo en el celu, como el carrito) */
+.arma-modal { z-index: 520; }
+.arma-inner { padding-bottom: 0 !important; }
+.arma-titulo { margin-bottom: 0.3rem; }
+.arma-bajada { margin: 0 2.4rem 1.1rem 0; font-size: 0.95rem; line-height: 1.35; color: var(--text-mid); }
+.arma-paso { display: flex; align-items: center; gap: 0.55rem; margin: 0 0 0.6rem; font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--brown-dark); }
+.arma-paso .arma-mini-n { width: 22px; height: 22px; font-family: system-ui, -apple-system, sans-serif; font-size: 0.74rem; }
+.arma-mates { display: flex; gap: 0.6rem; margin: 0 -1.25rem 0.35rem; padding: 0.35rem 1.25rem 0.55rem; overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-padding: 0 1.25rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.arma-mates::-webkit-scrollbar { display: none; }
+.arma-mate { position: relative; flex: none; width: 106px; padding: 0 0 0.5rem; border: 0; border-radius: 16px; background: rgba(255, 255, 255, 0.5); text-align: left;
+  cursor: pointer; scroll-snap-align: start; box-shadow: 0 0 0 1.5px rgba(58, 36, 25, 0.12); color: var(--brown-dark); font: inherit; }
+.arma-mate img { display: block; width: 106px; height: 106px; border-radius: 16px 16px 10px 10px; object-fit: cover; background: #E8DCC8; }
+.arma-mate-nombre { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0.4rem 0.5rem 0.15rem;
+  font-family: 'Playfair Display', serif; font-size: 0.8rem; font-weight: 700; line-height: 1.2; min-height: 2.4em; }
+.arma-mate-precio { display: block; margin: 0 0.5rem; font-size: 0.82rem; font-weight: 700; color: var(--ember-dark); }
+.arma-mate-check { position: absolute; top: 7px; right: 7px; width: 24px; height: 24px; border-radius: 50%; display: none; place-items: center;
+  background: var(--brown-dark); color: var(--cream); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
+.arma-mate-check svg { width: 13px; height: 13px; }
+.arma-mate.on { background: #fff; box-shadow: 0 0 0 2.5px var(--brown-dark), 0 8px 18px rgba(58, 36, 25, 0.16); }
+.arma-mate.on .arma-mate-check { display: grid; }
+.arma-mate.agotado { cursor: not-allowed; }
+.arma-mate.agotado img { filter: grayscale(0.85); opacity: 0.55; }
+.arma-mate-agotado { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); padding: 0.2rem 0.55rem; border-radius: 999px;
+  background: rgba(42, 26, 16, 0.82); color: #F2EAD8; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.arma-colores { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin: 0.1rem 0 0.7rem; }
+.arma-colores[hidden] { display: none; }
+.arma-colores .color-pick-label { font-size: 0.88rem; color: var(--text-mid); }
+.arma-extra { display: flex; align-items: center; gap: 0.8rem; width: 100%; margin: 0 0 1rem; padding: 0.55rem 0.7rem 0.55rem 0.55rem; border: 0; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.5); box-shadow: 0 0 0 1.5px rgba(58, 36, 25, 0.12); text-align: left; cursor: pointer; color: var(--brown-dark); font: inherit; }
+.arma-extra img { flex: none; width: 54px; height: 54px; border-radius: 12px; object-fit: cover; }
+.arma-extra-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.arma-extra-txt b { font-family: 'Playfair Display', serif; font-size: 0.98rem; font-weight: 700; line-height: 1.2; }
+.arma-extra-txt small { margin-top: 2px; font-size: 0.84rem; font-weight: 600; color: var(--text-mid); }
+.arma-extra-txt small em { font-style: normal; color: var(--ember-dark); }
+.arma-extra-sw { flex: none; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 36px; padding: 0 0.85rem; border-radius: 999px;
+  font-family: 'Cormorant Garamond', serif; font-size: 0.86rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  background: rgba(58, 36, 25, 0.08); color: var(--brown-dark); }
+.arma-extra-sw svg { width: 13px; height: 13px; display: none; }
+.arma-extra.on { background: #fff; box-shadow: 0 0 0 2.5px var(--brown-dark), 0 8px 18px rgba(58, 36, 25, 0.14); }
+.arma-extra.on .arma-extra-sw { background: var(--brown-dark); color: var(--cream); }
+.arma-extra.on .arma-extra-sw svg { display: inline; }
+.arma-extra:disabled { opacity: 0.55; cursor: not-allowed; }
+.arma-pie { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 0.9rem; margin: 0.2rem -1.25rem 0;
+  padding: 0.85rem 1.25rem calc(0.95rem + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, rgba(236, 224, 200, 0.94), #EADBC0); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(58, 36, 25, 0.12); }
+.arma-precio { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+.arma-precio .product-price-old { margin: 0; font-size: 0.85rem; }
+.arma-total { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 900; line-height: 1.1; color: var(--brown-dark); }
+.arma-total.vacio { font-size: 1rem; font-weight: 700; color: var(--text-mid); }
+.arma-precio .product-ahorro { margin-top: 3px; }
+.arma-agregar { flex: none; min-height: 52px; padding: 0 1.2rem; border: 0; border-radius: 14px; cursor: pointer;
+  background: var(--brown-dark); color: var(--cream); box-shadow: 0 8px 20px rgba(58, 36, 25, 0.28);
+  font-family: 'Cormorant Garamond', serif; font-size: 0.98rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.arma-agregar:disabled { background: rgba(58, 36, 25, 0.25); color: rgba(58, 36, 25, 0.6); box-shadow: none; cursor: default; }
+.arma-agregar:not(:disabled):active { transform: scale(0.97); }
+/* Celus comunes: el botón dice solo "Agregar" para que el precio y el "Ahorrás" entren en una línea */
+@media (max-width: 413px) {
+  .arma-pie { gap: 0.7rem; }
+  .arma-agregar { padding: 0 1.05rem; }
+  .arma-agregar-largo { display: none; }
+}
+@media (min-width: 601px) {
+  .arma-inner { max-width: 560px !important; }
+  .arma-pie { margin: 0.2rem -2rem 0; padding: 1rem 2rem 1.2rem; border-radius: 0 0 22px 22px; }
+  .arma-mates { margin: 0 -2rem 0.35rem; padding: 0.35rem 2rem 0.55rem; scroll-padding: 0 2rem; }
+}
+
+/* En la ficha de cada mate: "Armá tu combo con este mate" */
+.arma-ficha { display: flex; align-items: center; gap: 0.75rem; width: 100%; margin: 0.9rem 0 0.2rem; padding: 0.7rem 0.8rem; border: 0; border-radius: 16px;
+  background: rgba(200, 170, 110, 0.16); box-shadow: inset 0 0 0 1.5px rgba(184, 150, 78, 0.55); color: var(--brown-dark); text-align: left; cursor: pointer; font: inherit; }
+.arma-ficha[hidden] { display: none; }
+.arma-ficha-icono { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #C8AA6E; color: #2A1A10; }
+.arma-ficha-icono svg { width: 16px; height: 16px; }
+.arma-ficha-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.arma-ficha-txt b { font-family: 'Playfair Display', serif; font-size: 0.98rem; font-weight: 700; line-height: 1.2; }
+.arma-ficha-txt small { margin-top: 2px; font-size: 0.82rem; font-weight: 600; color: var(--text-mid); line-height: 1.25; }
+.arma-ficha-flecha { flex: none; font-size: 1.5rem; line-height: 1; color: var(--gold); }
+.arma-ficha:active { transform: scale(0.985); }
+
+/* Carrito: mensaje de regalo */
+.regalo46 { margin: 0.2rem 0 0.9rem; padding: 0.75rem 0.85rem; border-radius: 14px; background: rgba(255, 255, 255, 0.45); box-shadow: inset 0 0 0 1px rgba(58, 36, 25, 0.12); }
+.regalo46-fila { display: flex; align-items: center; gap: 0.7rem; cursor: pointer; }
+.regalo46-fila input { position: absolute; opacity: 0; pointer-events: none; }
+.regalo46-tilde { flex: none; position: relative; width: 46px; height: 28px; border-radius: 999px; background: rgba(58, 36, 25, 0.2); transition: background 0.2s; }
+.regalo46-tilde::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25); transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1); }
+.regalo46-fila input:checked + .regalo46-tilde { background: var(--brown-dark); }
+.regalo46-fila input:checked + .regalo46-tilde::after { transform: translateX(18px); }
+.regalo46-fila input:focus-visible + .regalo46-tilde { outline: 2px solid var(--ember); outline-offset: 2px; }
+.regalo46-txt { display: flex; flex-direction: column; min-width: 0; }
+.regalo46-txt b { font-size: 0.98rem; color: var(--brown-dark); }
+.regalo46-txt small { margin-top: 1px; font-size: 0.82rem; line-height: 1.3; color: var(--text-mid); }
+.regalo46-msg { position: relative; margin-top: 0.7rem; }
+.regalo46-msg[hidden] { display: none; }
+.regalo46-area { display: block; width: 100%; box-sizing: border-box; min-height: 84px; padding: 0.65rem 0.75rem 1.4rem; border: 1.5px solid rgba(58, 36, 25, 0.22);
+  border-radius: 12px; background: #fff; color: #2A1A10; font: 16px/1.35 system-ui, -apple-system, sans-serif; resize: vertical; }
+.regalo46-area:focus { outline: none; border-color: var(--brown-dark); }
+.regalo46-cuenta { position: absolute; right: 10px; bottom: 7px; font-size: 0.72rem; color: #8B6B4A; }
+
+/* Modo noche del celu: tarjetas de café oscuro con borde dorado, nada blanco */
+@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+  .arma-mate, .arma-extra { background: rgba(242, 234, 216, 0.05); box-shadow: 0 0 0 1.5px rgba(212, 175, 112, 0.16); }
+  .arma-mate img { background: #2E1D12; }
+  .arma-mate.on, .arma-extra.on { background: #2E1D12; box-shadow: 0 0 0 2.5px #D4AF70, 0 8px 18px rgba(0, 0, 0, 0.4); }
+  .arma-mate-check, .arma-extra.on .arma-extra-sw { background: #D4AF70; color: #2A1A10; }
+  .arma-mate-precio, .arma-extra-txt small em { color: #E0874F; }
+  .arma-extra-sw { background: rgba(242, 234, 216, 0.08); }
+  .arma-pie { background: linear-gradient(180deg, rgba(36, 23, 14, 0.94), #1C120B); border-top-color: rgba(212, 175, 112, 0.16); }
+  .arma-agregar { background: linear-gradient(180deg, #E8CB92, #C9A462); color: #3A2419; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); }
+  .arma-agregar:disabled { background: rgba(242, 234, 216, 0.1); color: rgba(242, 234, 216, 0.45); }
+  .arma-ficha { background: rgba(212, 175, 112, 0.1); box-shadow: inset 0 0 0 1.5px rgba(212, 175, 112, 0.4); }
+  .arma-ficha-flecha { color: #D4AF70; }
+  .regalo46 { background: rgba(242, 234, 216, 0.05); box-shadow: inset 0 0 0 1px rgba(212, 175, 112, 0.18); }
+  .regalo46-tilde { background: rgba(242, 234, 216, 0.18); }
+  .regalo46-fila input:checked + .regalo46-tilde { background: #C9A462; }
+  .regalo46-area { background: #2E1D12; color: #F2EAD8; border-color: rgba(212, 175, 112, 0.3); }
+  .regalo46-area:focus { border-color: #D4AF70; }
+  .regalo46-cuenta { color: #B19B7C; }
+}
 </style>
 </head>
 <body>
@@ -2986,7 +3221,7 @@ body:has(.cart-modal.open) .float-btns.cart-arriba { z-index: 300; }
     <li><a href="#ronda-fogonera" title="Ronda Fogonera">Comunidad</a></li>
     <li><a href="#contacto">Contacto</a></li>
     <li><a href="https://wa.me/5491150998752?text=Hola%20Fog%C3%B3n!%20Quiero%20consultar%20por%20los%20productos%20y%20combos%20que%20vi%20en%20la%20web." target="_blank" rel="noopener" class="nav-wa-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a></li>
-    <li><a href="https://www.instagram.com/fogonmates/" target="_blank" rel="noopener" class="nav-cta">Instagram</a></li>
+    <li><a href="https://www.instagram.com/fogonmates/" target="_blank" rel="noopener" class="nav-cta nav-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igDegradeNav" cx="0.3" cy="1.07" r="1.5"><stop offset="0" stop-color="#fdf497"/><stop offset="0.05" stop-color="#fdf497"/><stop offset="0.45" stop-color="#fd5949"/><stop offset="0.6" stop-color="#d6249f"/><stop offset="0.9" stop-color="#285AEB"/></radialGradient></defs><path fill="url(#igDegradeNav)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>Instagram</a></li>
   </ul>
   <a href="https://wa.me/5491150998752?text=Hola%20Fog%C3%B3n!%20Quiero%20consultar%20por%20los%20productos%20y%20combos%20que%20vi%20en%20la%20web." target="_blank" rel="noopener" class="nav-wa" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
   <button class="nav-hamburger" id="hamburger" aria-label="Menú">
@@ -3078,7 +3313,7 @@ body:has(.cart-modal.open) .float-btns.cart-arriba { z-index: 300; }
       </button>
       <button type="button" class="cat-tile" data-go="combos">
         <span class="cat-tile-img split"><img loading="lazy" decoding="async" src="mate-camionero-algarrobo-1.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/mate-camionero-algarrobo-1-640.jpg 640w, chicas/mate-camionero-algarrobo-1-1080.jpg 1080w, mate-camionero-algarrobo-1.jpeg 1350w" alt=""><span class="tile-plus"></span><img loading="lazy" decoding="async" src="Bombilla_pico_de_loro__inoxidable_.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/Bombilla_pico_de_loro__inoxidable_-640.jpg 640w, chicas/Bombilla_pico_de_loro__inoxidable_-1080.jpg 1080w, Bombilla_pico_de_loro__inoxidable_.jpeg 1536w" alt=""></span>
-        <span class="cat-tile-name">Combos</span><span class="cat-tile-sub">Packs con descuento</span>
+        <span class="cat-tile-name">Armá tu combo</span><span class="cat-tile-sub">Mate, bombilla y yerbera</span>
       </button>
       <button type="button" class="cat-tile" data-go="accesorios">
         <span class="cat-tile-img"><img decoding="async" src="yerbera.jpeg" sizes="(max-width: 480px) calc(100vw - 38px), (max-width: 900px) calc(50vw - 29px), calc(33.4vw - 59px)" srcset="chicas/yerbera-640.jpg 640w, chicas/yerbera-1080.jpg 1080w, yerbera.jpeg 1536w" alt=""></span>
@@ -3088,7 +3323,7 @@ body:has(.cart-modal.open) .float-btns.cart-arriba { z-index: 300; }
     <div class="category-nav">
       <button class="cat-btn active" data-cat="todos">Todos</button>
       <button class="cat-btn" data-cat="mates">Mates</button>
-      <button class="cat-btn" data-cat="combos">Combos</button>
+      <button class="cat-btn cat-btn-arma" data-cat="combos">Tu combo</button>
       <button class="cat-btn" data-cat="accesorios">Accesorios</button>
     </div>
     <div class="sub-nav" id="subNavMates" hidden>
@@ -4097,13 +4332,13 @@ function consultarProducto(nombre, precio) {
 
 /* ── GALERÍA DE PRODUCTO ── */
 const PRODUCT_GALLERIES = {
-  ronda_lista_criollo: ['mate-criollo-calabaza-cuero-1.jpeg', 'mate-criollo-calabaza-cuero-2.jpeg', 'bombilla-pico-de-loro-acero-inoxidable.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg'],
-  ronda_lista_4_patas: ['mate-camionero-4-patas-1.jpeg', 'mate-camionero-4-patas-2.jpeg', 'bombilla-pico-de-loro-acero-inoxidable.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg'],
-  ronda_lista_camionero: ['mate-camionero-algarrobo-1.jpeg', 'mate-camionero-algarrobo-2.jpeg', 'bombilla-pico-de-loro-acero-inoxidable.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg'],
-  combo_criollo_yerbera: ['mate-criollo-calabaza-cuero-1.jpeg', 'mate-criollo-calabaza-cuero-2.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg'],
-  combo_galleta_yerbera: ['mate-galleta-1.jpeg', 'mate-galleta-2.jpeg', 'mate-galleta-3.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg'],
-  combo_4_patas_yerbera: ['mate-camionero-4-patas-1.jpeg', 'mate-camionero-4-patas-2.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg'],
-  combo_camionero_yerbera: ['mate-camionero-algarrobo-1.jpeg', 'mate-camionero-algarrobo-2.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg'],
+  ronda_lista_criollo: ['mate-criollo-calabaza-cuero-1.jpeg', 'mate-criollo-calabaza-cuero-2.jpeg', 'bombilla-pico-de-loro-acero-inoxidable.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg', 'yerbera-fogon-gamuza-4.jpeg'],
+  ronda_lista_4_patas: ['mate-camionero-4-patas-1.jpeg', 'mate-camionero-4-patas-2.jpeg', 'bombilla-pico-de-loro-acero-inoxidable.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg', 'yerbera-fogon-gamuza-4.jpeg'],
+  ronda_lista_camionero: ['mate-camionero-algarrobo-1.jpeg', 'mate-camionero-algarrobo-2.jpeg', 'bombilla-pico-de-loro-acero-inoxidable.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg', 'yerbera-fogon-gamuza-4.jpeg'],
+  combo_criollo_yerbera: ['mate-criollo-calabaza-cuero-1.jpeg', 'mate-criollo-calabaza-cuero-2.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg', 'yerbera-fogon-gamuza-4.jpeg'],
+  combo_galleta_yerbera: ['mate-galleta-1.jpeg', 'mate-galleta-2.jpeg', 'mate-galleta-3.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg', 'yerbera-fogon-gamuza-4.jpeg'],
+  combo_4_patas_yerbera: ['mate-camionero-4-patas-1.jpeg', 'mate-camionero-4-patas-2.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg', 'yerbera-fogon-gamuza-4.jpeg'],
+  combo_camionero_yerbera: ['mate-camionero-algarrobo-1.jpeg', 'mate-camionero-algarrobo-2.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg', 'yerbera-fogon-gamuza-4.jpeg'],
   canasta_negra: ['canasta-matera-negra-1.jpg', 'canasta-matera-negra-2.jpg', 'canasta-matera-negra-3.jpg'],
   canasta_marron: ['canasta-matera-marron-1.jpg', 'canasta-matera-marron-2.jpg', 'canasta-matera-marron-3.jpg'],
   yerbera: ['yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg', 'yerbera-fogon-gamuza-3.jpeg', 'yerbera-fogon-gamuza-4.jpeg'],
@@ -4113,7 +4348,7 @@ const PRODUCT_GALLERIES = {
   criollo_calabaza: ['mate-criollo-calabaza-cuero-1.jpeg', 'mate-criollo-calabaza-cuero-2.jpeg'],
   mate_galleta: ['mate-galleta-1.jpeg', 'mate-galleta-2.jpeg', 'mate-galleta-3.jpeg'],
   combo_galleta: ['mate-galleta-1.jpeg', 'mate-galleta-2.jpeg', 'mate-galleta-3.jpeg', 'bombilla-pico-de-loro-acero-inoxidable.jpeg'],
-  ronda_lista_galleta: ['mate-galleta-1.jpeg', 'mate-galleta-2.jpeg', 'mate-galleta-3.jpeg', 'bombilla-pico-de-loro-acero-inoxidable.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg'],
+  ronda_lista_galleta: ['mate-galleta-1.jpeg', 'mate-galleta-2.jpeg', 'mate-galleta-3.jpeg', 'bombilla-pico-de-loro-acero-inoxidable.jpeg', 'yerbera-fogon-gamuza-1.jpeg', 'yerbera-fogon-gamuza-2.jpeg', 'yerbera-fogon-gamuza-4.jpeg'],
   imperial_premium: ['mate-imperial-algarrobo-1.jpeg', 'mate-imperial-algarrobo-2.jpeg', 'mate-imperial-algarrobo-3.jpeg'],
   imperial_calabaza: ['mate-imperial-calabaza-cuero-negro-1.jpeg', 'mate-imperial-calabaza-cuero-negro-2.jpeg'],
   imperial_cuero_crudo: ['mate-imperial-cuero-crudo-con-base-1.jpeg', 'mate-imperial-cuero-crudo-con-base-2.jpeg', 'mate-imperial-cuero-crudo-con-base-3.jpeg'],
@@ -4218,53 +4453,98 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeGallery();
 });
 
-/* ── CICLO AUTOMÁTICO DE FOTOS AL HACER HOVER EN LA VIDRIERA ── */
+/* ── CICLO AUTOMÁTICO DE FOTOS AL HACER HOVER EN LA VIDRIERA ──
+   PATCH45 (12/12): dos capas que se turnan arriba de la foto de portada. Cada foto nueva termina de bajar antes de aparecer y
+   se funde sobre la anterior. La portada nunca se cambia: al sacar el mouse (haya cambiado de foto o no) las capas se apagan
+   suave y queda la portada, sin cortes. Si se abre la ficha, arranca en la foto que se estaba viendo. */
 function initHoverCycle() {
+  const ESPERA = 2400, FUNDIDO = 650;
+  const conMouse = window.matchMedia ? window.matchMedia('(hover: hover)') : { matches: true };
   document.querySelectorAll('.product-img-wrap.has-gallery[data-gallery-key]').forEach(wrap => {
-    const key = wrap.dataset.galleryKey;
-    const imgs = PRODUCT_GALLERIES[key];
+    const imgs = PRODUCT_GALLERIES[wrap.dataset.galleryKey];
     if (!imgs || imgs.length < 2) return;
     const mainImg = wrap.querySelector('.product-img');
     if (!mainImg) return;
-    const originalSrc = mainImg.getAttribute('src');
-    let hoverLayer = document.createElement('img');
-    hoverLayer.className = 'product-img-hover-layer';
-    if (mainImg.classList.contains('product-img-vertical')) hoverLayer.classList.add('product-img-vertical');
-    wrap.appendChild(hoverLayer);
-
-    let preloaded = false;
-    function preloadAll() {
-      if (preloaded) return;
-      preloaded = true;
-      imgs.forEach(src => { const im = new Image(); im.src = src; if (window.fogonFotoLiviana) window.fogonFotoLiviana(im); });
+    const capas = [0, 1].map(() => {
+      const c = document.createElement('img');
+      c.className = 'product-img-hover-layer';
+      c.alt = '';
+      c.setAttribute('aria-hidden', 'true');
+      c.decoding = 'async';
+      if (mainImg.classList.contains('product-img-vertical')) c.classList.add('product-img-vertical');
+      wrap.appendChild(c);
+      return c;
+    });
+    const precargadas = {};
+    function precargar(g) {
+      g.forEach(src => {
+        if (precargadas[src]) return;
+        const im = new Image();
+        im.decoding = 'async';
+        im.src = src;
+        if (window.fogonFotoLiviana) window.fogonFotoLiviana(im);
+        precargadas[src] = im;
+      });
     }
-
-    let idx = 0;
-    let interval = null;
-    let leaveTimer = null;
+    // Espera a que la capa tenga su foto lista para pintar (o se rinde a los 2,5 s)
+    function lista(im) {
+      return new Promise(listo => {
+        let fin = false;
+        const ya = () => { if (!fin) { fin = true; listo(im.complete && im.naturalWidth > 0); } };
+        setTimeout(ya, 2500);
+        requestAnimationFrame(() => {
+          const decodificar = () => (im.decode ? im.decode() : Promise.resolve()).then(ya, ya);
+          if (im.complete && im.naturalWidth) decodificar();
+          else { im.addEventListener('load', decodificar, { once: true }); im.addEventListener('error', ya, { once: true }); }
+        });
+      });
+    }
+    const sinPista = () => !wrap.querySelector('.tarjeta-pista');
+    let idx = 0, arriba = -1, timer = 0, vuelta = 0, adentro = false;
+    function siguiente() {
+      const g = PRODUCT_GALLERIES[wrap.dataset.galleryKey] || imgs;
+      if (!adentro || g.length < 2) return;
+      const k = (idx + 1) % g.length, mia = ++vuelta;
+      const nueva = capas[arriba === 0 ? 1 : 0], vieja = arriba >= 0 ? capas[arriba] : null;
+      nueva.style.transition = 'none';
+      nueva.style.opacity = '0';
+      nueva.style.zIndex = '';
+      nueva.src = g[k];
+      if (window.fogonFotoLiviana) window.fogonFotoLiviana(nueva);
+      lista(nueva).then(ok => {
+        if (mia !== vuelta || !adentro) return;
+        if (!ok) { timer = setTimeout(siguiente, ESPERA); return; }
+        nueva.style.transition = '';
+        nueva.style.zIndex = '1';
+        if (vieja) vieja.style.zIndex = '';
+        void nueva.offsetWidth;
+        nueva.style.opacity = '1';
+        idx = k; arriba = capas.indexOf(nueva);
+        if (sinPista()) wrap.dataset.fotoFicha = String(k);
+        setTimeout(() => { if (mia === vuelta && vieja) vieja.style.opacity = '0'; }, FUNDIDO);
+        timer = setTimeout(siguiente, ESPERA);
+      });
+    }
     wrap.addEventListener('mouseenter', () => {
-      clearTimeout(leaveTimer);
-      preloadAll();
-      idx = 0;
-      interval = setInterval(() => {
-        const g = PRODUCT_GALLERIES[wrap.dataset.galleryKey] || imgs;
-        idx = (idx + 1) % g.length;
-        hoverLayer.src = g[idx];
-        requestAnimationFrame(() => { hoverLayer.style.opacity = '1'; });
-        setTimeout(() => {
-          mainImg.src = g[idx];
-          hoverLayer.style.opacity = '0';
-        }, 650);
-      }, 2400);
+      if (!conMouse.matches || document.documentElement.classList.contains('tarjetas-deslizan')) return;
+      adentro = true;
+      vuelta++;
+      clearTimeout(timer);
+      precargar(PRODUCT_GALLERIES[wrap.dataset.galleryKey] || imgs);
+      idx = 0; arriba = -1;
+      capas.forEach(c => { c.style.opacity = '0'; c.style.zIndex = ''; });
+      if (sinPista()) wrap.dataset.fotoFicha = '0';
+      timer = setTimeout(siguiente, ESPERA);
     });
     wrap.addEventListener('mouseleave', () => {
-      clearInterval(interval);
-      hoverLayer.style.opacity = '0';
-      mainImg.style.opacity = '0';
-      leaveTimer = setTimeout(() => {
-        mainImg.src = wrap.dataset.cover || originalSrc;
-        mainImg.style.opacity = '1';
-      }, 350);
+      if (!adentro) return;
+      adentro = false;
+      vuelta++;
+      clearTimeout(timer);
+      // Solo se apagan las capas: la portada sigue abajo, quieta
+      capas.forEach(c => { c.style.transition = ''; c.style.opacity = '0'; });
+      idx = 0; arriba = -1;
+      if (sinPista()) wrap.dataset.fotoFicha = '0';
     });
   });
 }
@@ -4724,6 +5004,7 @@ function checkoutCart() {
   }
   const finalPedido = (appliedCoupon && base > 0 && base >= appliedCoupon.min) ? subtotal - base * appliedCoupon.pct / 100 : subtotal;
   msg += envioInfo(finalPedido).gratis ? '\nEnvío: gratis a sucursal (pedido desde $50.000)' : '\nEnvío: a calcular';
+  if (typeof window.fogonRegalo === 'function') msg += window.fogonRegalo();
   window.fogonTrack('wa-pedido-carrito');
   window.open(`https://wa.me/5491150998752?text=${encodeURIComponent(msg)}`, '_blank');
 }
@@ -6110,6 +6391,8 @@ document.addEventListener('click', function (e) {
   function fotoTarjeta(w) {
     const p = w.querySelector('.tarjeta-pista');
     if (p) { const s = p.children[parseInt(w.dataset.fotoTarjeta || '0', 10) || 0], im = s && s.querySelector('img'); if (im) return im; }
+    const capa = [...w.querySelectorAll('.product-img-hover-layer')].find(c => c.style.zIndex === '1' && c.complete && parseFloat(getComputedStyle(c).opacity) > 0.5);
+    if (capa) return capa;
     return w.querySelector('.product-img') || w.querySelector('img');
   }
   // Una copia de la foto de la tarjeta queda un instante encima y se funde con la de la ficha
@@ -6595,6 +6878,7 @@ document.addEventListener('click', function (e) {
     inner.addEventListener('touchcancel', () => soltarDedo(true));
     return h;
   }
+  window.fogonHoja = hoja;
   hoja('cartModal', 'openCart', 'closeCart', 'carrito');
   const regalo = hoja('giftModal', 'openGiftFinder', 'closeGiftFinder', 'regalo');
   // Al elegir un regalo, la ficha sube por encima (en el celular el buscador se va recién cuando la ficha lo tapó)
@@ -6972,6 +7256,9 @@ document.addEventListener('click', function (e) {
   function marcar(i, si) {
     const p = pines[i];
     if (p) p.g.classList.toggle('activo', si);
+    if (p && p.t) p.t.classList.toggle('activo', si);
+    // Cada provincia queda prendida si alguno de sus lugares está marcado
+    svg.querySelectorAll('.mapa-prov.on').forEach(e => e.classList.toggle('activo', pines.some(q => q.provs && q.provs.includes(e) && q.g.classList.contains('activo'))));
     if (lista && lista.children[i]) lista.children[i].classList.toggle('activo', si);
   }
   function pintar() {
@@ -7012,12 +7299,15 @@ document.addEventListener('click', function (e) {
       g.addEventListener('mouseleave', soltar); g.addEventListener('blur', soltar);
       g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ver(); } });
       capa.appendChild(g);
-      pines.push({ g, x, y, r, l });
+      const provs = (PROV[norm(l.nombre)] || '').split(' ').map(c => c && svg.querySelector('.mapa-prov[data-prov="' + c + '"]')).filter(Boolean);
+      pines.push({ g, x, y, r, l, ver, soltar, provs });
     });
     // Nombres al lado de cada brasa: a la izquierda si entra; si no, a la derecha, arriba o abajo (sin pisarse)
     const tam = chico.matches ? 11.5 : 9.5, ocupado = pines.map(({ x, y, r }) => [x - r - 1, y - r - 1, x + r + 1, y + r + 1]);
-    pines.forEach(({ x, y, r, l }) => {
+    pines.forEach(pin => {
+      const { x, y, r, l } = pin;
       const t = nuevo('text', { class: 'mapa-nombre', 'aria-hidden': 'true' });
+      pin.t = t;
       t.style.fontSize = tam + 'px';
       t.textContent = l.nombre;
       capa.appendChild(t);
@@ -7051,6 +7341,18 @@ document.addEventListener('click', function (e) {
       lista.hidden = !pines.length;
     }
   }
+  // Pasar el mouse o tocar una provincia encendida marca su lugar con más fogoneros (la lista ya va de mayor a menor)
+  svg.querySelectorAll('.mapa-prov').forEach(path => {
+    const cual = () => pines.findIndex(p => p.provs && p.provs.includes(path));
+    path.addEventListener('mouseenter', () => { const i = cual(); if (i >= 0) pines[i].ver(); });
+    path.addEventListener('mouseleave', () => { const i = cual(); if (i >= 0) pines[i].soltar(); });
+    path.addEventListener('click', e => { const i = cual(); if (i < 0) return; e.stopPropagation(); pines[i].ver(); });
+  });
+  // Tocar afuera del mapa apaga lo marcado (en el celu no hay "sacar el mouse")
+  document.addEventListener('click', e => {
+    if (!e.target.closest || e.target.closest('.map-pin-group, .mapa-prov, #rondaMapLista')) return;
+    pines.forEach((_, k) => marcar(k, false));
+  });
   document.addEventListener('fogonlugares', pintar);
   if (chico.addEventListener) chico.addEventListener('change', pintar); else if (chico.addListener) chico.addListener(pintar);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(pintar).catch(() => {});
@@ -7264,6 +7566,7 @@ document.addEventListener('click', function (e) {
         m += `Subtotal: ${fmtMoney(s)}\nCupón ${appliedCoupon.code} (-${appliedCoupon.pct}% sobre ${fmtMoney(b)}${b < s ? ', sin combos ni packs' : ''}): -${fmtMoney(b * appliedCoupon.pct / 100)}\nTotal final: ${fmtMoney(f)}`;
       } else m += `Total: ${fmtMoney(s)}`;
       m += envioInfo(f).gratis ? '\nEnvío: gratis a sucursal (pedido desde $50.000)' : '\nEnvío: a calcular';
+      if (typeof window.fogonRegalo === 'function') m += window.fogonRegalo();
       return m + '\n\nTe mando el comprobante.';
     }
     listo.addEventListener('click', () => {
@@ -7570,8 +7873,9 @@ document.addEventListener('click', function (e) {
   // Solo aparece en los productos que tienen su giro cargado acá abajo (cuadros sacados de un video del mate girando).
   (function () {
     const GIROS = Object.assign({
-      // 'clave_del_producto': { n: cantidad de cuadros, ruta: 'giro/clave_del_producto/', sentido: 1 o -1 }
+      // 'clave_del_producto': { n: cantidad de cuadros, ruta: 'giro/clave_del_producto/', sentido: 1 o -1, ext: 'webp' (mate solo, sin fondo) }
     }, window.FOGON_GIROS || {});
+    window.fogonGiros = GIROS;
     const carrusel = document.getElementById('fichaCarrusel'), modal = document.getElementById('galleryModal');
     if (!carrusel || !modal || typeof window.openProductDetail !== 'function') return;
     const ICONO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -7581,7 +7885,7 @@ document.addEventListener('click', function (e) {
     btn.className = 'giro-btn ficha-vidrio';
     btn.hidden = true;
     btn.setAttribute('aria-pressed', 'false');
-    btn.innerHTML = ICONO + '<span>360°</span>';
+    btn.innerHTML = ICONO + '<span>Ver en 360°</span>';
     const capa = document.createElement('div');
     capa.className = 'giro';
     capa.hidden = true;
@@ -7595,10 +7899,10 @@ document.addEventListener('click', function (e) {
     const fondo = capa.querySelector('.giro-fondo'), carga = capa.querySelector('.giro-carga'), aviso = capa.querySelector('.giro-aviso');
     const conMouse = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
     let clave = null, g = null, cuadros = [], listos = 0, pos = 0, abierto = false, mostrado = false, cuadro = 0, avisoT = 0;
-    let arrastre = null, inercia = 0;
+    let arrastre = null, inercia = 0, llamaT = 0, previos = [];
 
     const n = () => (g ? g.n : 1);
-    const url = i => g.ruta + String(i + 1).padStart(2, '0') + '.jpg';
+    const url = i => g.ruta + String(i + 1).padStart(2, '0') + '.' + (g.ext || 'jpg');
     // Orden de descarga: primero uno de cada 8, después se completa (así se puede girar enseguida)
     function orden(total) {
       const out = [], visto = new Set();
@@ -7642,7 +7946,7 @@ document.addEventListener('click', function (e) {
       for (let d = 1; !im && d <= total / 2; d++) im = cuadros[(i + d) % total] || cuadros[(i - d + total) % total];
       if (!im || (!forzar && im === cuadro)) return;
       cuadro = im;
-      const W = lienzo.width, H = lienzo.height, s = Math.min(W / im.naturalWidth, H / im.naturalHeight);
+      const W = lienzo.width, H = lienzo.height, s = Math.min(W / im.naturalWidth, H / im.naturalHeight) * (g && g.ext === 'webp' ? 0.9 : 1);
       const w = im.naturalWidth * s, h = im.naturalHeight * s;
       ctx.clearRect(0, 0, W, H);
       ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
@@ -7653,7 +7957,7 @@ document.addEventListener('click', function (e) {
       mostrado = true;
       const fin = () => mostrarAviso();
       if (quieto.matches) { fin(); return; }
-      const desde = pos, total = n(), dur = 1900, t0 = performance.now();
+      const desde = pos, total = n(), dur = 2300, t0 = performance.now();
       const paso = t => {
         const x = Math.min(1, (t - t0) / dur), e = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
         pos = desde + (g.sentido || 1) * total * e;
@@ -7676,7 +7980,10 @@ document.addEventListener('click', function (e) {
       carrusel.classList.add('en-giro');
       btn.setAttribute('aria-pressed', 'true');
       btn.setAttribute('aria-label', 'Volver a las fotos');
-      fondo.style.backgroundImage = 'url("' + url(0) + '")';
+      btn.querySelector('span').textContent = 'Ver fotos';
+      btn.classList.remove('giro-llama');
+      capa.classList.toggle('giro-estudio', g.ext === 'webp');
+      if (g.ext !== 'webp') fondo.style.backgroundImage = 'url("' + url(0) + '")';
       cargar();
       medir();
       if (listos === n()) { carga.classList.add('listo'); if (!mostrado) muestra(); }
@@ -7691,6 +7998,7 @@ document.addEventListener('click', function (e) {
       aviso.classList.remove('ver');
       btn.setAttribute('aria-pressed', 'false');
       btn.setAttribute('aria-label', 'Ver el mate en 360 grados');
+      btn.querySelector('span').textContent = 'Ver en 360°';
     }
     function preparar(key) {
       cerrar360();
@@ -7698,6 +8006,14 @@ document.addEventListener('click', function (e) {
       if (key !== clave) { cuadros = []; listos = 0; pos = 0; cuadro = 0; mostrado = false; carga.classList.remove('listo'); }
       clave = nuevo ? key : null; g = nuevo;
       btn.hidden = !g;
+      btn.classList.remove('giro-llama');
+      clearTimeout(llamaT);
+      if (g) {
+        // El botón se hace notar apenas abre la ficha, y los primeros cuadros ya van bajando para que gire al instante
+        llamaT = setTimeout(() => { if (clave === key && !abierto) btn.classList.add('giro-llama'); }, 700);
+        const ahorro = navigator.connection && navigator.connection.saveData;
+        if (!ahorro && !cuadros.length) previos = [0, 8, 16, 24, 32, 40].filter(i => i < n()).map(i => { const im = new Image(); im.src = url(i); return im; });
+      }
       if (g) {
         btn.setAttribute('aria-label', 'Ver el mate en 360 grados');
         lienzo.setAttribute('aria-label', 'El mate en 360 grados. ' + (conMouse.matches ? 'Arrastrá' : 'Deslizá') + ' para girarlo.');
@@ -7758,6 +8074,580 @@ document.addEventListener('click', function (e) {
       return r;
     };
   })();
+})();
+</script>
+<script>
+// ══ PATCH45 (12/12) ══ Cambio de color suave (canasta y 4 patas), "Lo que miraste" y el 360 bien a la vista.
+(function () {
+  const quieto = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const leer = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+  // Espera a que una foto esté lista para pintarse (o se rinde a los 2,5 s)
+  function lista(im) {
+    return new Promise(listo => {
+      let fin = false;
+      const ya = () => { if (!fin) { fin = true; listo(); } };
+      setTimeout(ya, 2500);
+      if (!im) { ya(); return; }
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const decodificar = () => (im.decode ? im.decode() : Promise.resolve()).then(ya, ya);
+        if (im.complete && im.naturalWidth) decodificar();
+        else { im.addEventListener('load', decodificar, { once: true }); im.addEventListener('error', ya, { once: true }); }
+      }));
+    });
+  }
+  function apagar(capa) {
+    if (!capa || capa._apagando) return;
+    capa._apagando = true;
+    const sacar = () => capa.remove();
+    if (quieto.matches || !capa.animate) { sacar(); return; }
+    const a = capa.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease' });
+    a.onfinish = a.oncancel = sacar;
+    setTimeout(sacar, 900);
+  }
+
+  // ── 1) CAMBIO DE COLOR SUAVE: al elegir otro color, la foto anterior queda quieta hasta que la nueva está lista y se funde
+  // (antes se veía un instante el recuadro vacío). Vale para la tarjeta y para los colores de adentro de la ficha.
+  function fotoVisible(wrap) {
+    const p = wrap.querySelector('.tarjeta-pista');
+    if (p) {
+      const s = p.children[parseInt(wrap.dataset.fotoTarjeta || '0', 10) || 0], im = s && s.querySelector('img');
+      if (im) return im;
+    }
+    return wrap.querySelector('.product-img');
+  }
+  function congelar(wrap) {
+    let capa = wrap.querySelector('.color-anterior');
+    if (capa && !capa._apagando) return capa;
+    const im = fotoVisible(wrap);
+    if (!im || !im.complete || !im.naturalWidth) return null;
+    const r = im.getBoundingClientRect(), R = wrap.getBoundingClientRect(), cs = getComputedStyle(im);
+    if (!r.width || !R.width) return null;
+    capa = document.createElement('img');
+    capa.className = 'color-anterior';
+    capa.alt = '';
+    capa.setAttribute('aria-hidden', 'true');
+    capa.src = im.currentSrc || im.src;
+    Object.assign(capa.style, {
+      left: (r.left - R.left) + 'px', top: (r.top - R.top) + 'px', width: r.width + 'px', height: r.height + 'px',
+      objectFit: cs.objectFit, objectPosition: cs.objectPosition, filter: cs.filter === 'none' ? '' : cs.filter
+    });
+    wrap.appendChild(capa);
+    return capa;
+  }
+  ['elegirColorCanasta', 'elegirColor4Patas'].forEach(nombre => {
+    const orig = window[nombre];
+    if (typeof orig !== 'function') return;
+    window[nombre] = function (chip) {
+      const card = chip && chip.closest ? chip.closest('.product-card') : null;
+      const wrap = card && card.querySelector('.product-img-wrap[data-gallery-key]');
+      if (!wrap || chip.classList.contains('active')) return orig.apply(this, arguments);
+      const capa = congelar(wrap);
+      const r = orig.apply(this, arguments);
+      if (capa) {
+        const turno = (capa._turno || 0) + 1;
+        capa._turno = turno;
+        lista(fotoVisible(wrap)).then(() => { if (capa._turno === turno) apagar(capa); });
+      }
+      return r;
+    };
+  });
+  // Adentro de la ficha: se congela la foto que se ve y se suelta cuando la del otro color ya bajó
+  const carrusel = document.getElementById('fichaCarrusel'), pista = document.getElementById('fichaPista');
+  ['galleryColorPick', 'galleryColorPick4p'].forEach(id => {
+    const pick = document.getElementById(id);
+    if (!pick || !carrusel || !pista) return;
+    pick.addEventListener('click', e => {
+      const chip = e.target && e.target.closest ? e.target.closest('.color-chip') : null;
+      if (!chip || chip.classList.contains('active')) return;
+      const k = Math.round(pista.scrollLeft / Math.max(1, pista.clientWidth)), s = pista.children[k];
+      if (!s) return;
+      carrusel.querySelectorAll('.color-anterior-ficha').forEach(c => c.remove());
+      const capa = document.createElement('div');
+      capa.className = 'color-anterior-ficha';
+      capa.setAttribute('aria-hidden', 'true');
+      const copia = s.cloneNode(true);
+      copia.removeAttribute('role'); copia.removeAttribute('aria-label');
+      capa.appendChild(copia);
+      carrusel.appendChild(capa);
+      // Después de que la ficha se arma con el color nuevo
+      setTimeout(() => {
+        const nuevo = pista.children[0], im = nuevo && nuevo.querySelector('img:not(.ficha-ia):not(.ficha-previa)');
+        lista(im).then(() => apagar(capa));
+      }, 0);
+    }, true);
+  });
+  // Los otros colores se bajan antes, cuando la tarjeta está por aparecer: así el cambio es al instante
+  const OTRAS = { 'canasta-matera': ['canasta-matera-negra-1.jpg', 'canasta-matera-marron-1.jpg'],
+    'camionero-4-patas': ['mate-camionero-4-patas-1.jpeg', 'mate-camionero-4-patas-4.jpeg', 'mate-camionero-4-patas-3.jpeg'] };
+  const bajadas = [];
+  function bajar(id) {
+    const card = document.getElementById(id), im0 = card && card.querySelector('.product-img');
+    (OTRAS[id] || []).forEach(src => {
+      const im = new Image();
+      im.decoding = 'async';
+      if (im0 && im0.sizes) im.sizes = im0.sizes;
+      im.src = src;
+      if (window.fogonFotoLiviana) window.fogonFotoLiviana(im);
+      bajadas.push(im);
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      bajar(e.target.id);
+    }), { rootMargin: '400px 0px' });
+    Object.keys(OTRAS).forEach(id => { const c = document.getElementById(id); if (c) io.observe(c); });
+  }
+
+  // ── 2) LO QUE MIRASTE: los últimos productos que alguien abrió quedan guardados en su celu (nadie más los ve) y, cuando
+  // vuelve, aparecen en una fila arriba del catálogo para retomarlos con un toque. Precio y foto salen en vivo de las tarjetas.
+  const CLAVE = 'fogon_vistos', MAX = 8;
+  const leerVistos = () => {
+    try { const v = JSON.parse(leer(CLAVE) || '[]'); return Array.isArray(v) ? v.filter(x => x && typeof x.k === 'string') : []; } catch (e) { return []; }
+  };
+  const alAbrir = leerVistos();
+  const COLOR = /^(canasta|camionero_4_patas)_(negra|marron|negro|bordo|suela)$/;
+  function tarjetaDe(k) {
+    const w = document.querySelector('.product-img-wrap[data-gallery-key="' + k + '"]');
+    if (w) return w.closest('.product-card');
+    const m = COLOR.exec(k);
+    if (m) return document.getElementById(m[1] === 'canasta' ? 'canasta-matera' : 'camionero-4-patas');
+    return null;
+  }
+  function datos(k) {
+    const card = tarjetaDe(k);
+    if (!card) return null;
+    const m = COLOR.exec(k);
+    let nombre = (card.querySelector('.product-name') || {}).textContent || '';
+    let foto = (PRODUCT_GALLERIES[k] || [])[0];
+    if (m && m[1] === 'canasta') nombre = m[2] === 'marron' ? 'Canasta matera marrón' : 'Canasta matera negra';
+    if (m && m[1] === 'camionero_4_patas' && typeof COLORES_4P !== 'undefined' && COLORES_4P[m[2]]) { nombre = COLORES_4P[m[2]][0]; foto = COLORES_4P[m[2]][1]; }
+    if (m && m[1] === 'canasta') foto = 'canasta-matera-' + m[2] + '-1.jpg';
+    // Los combos se ven como en su tarjeta: las fotos de cada parte una al lado de la otra
+    const partes = [...card.querySelectorAll('.combo-img-split .split-img')].map(im => im.getAttribute('src')).filter(Boolean);
+    const w = card.querySelector('.product-img-wrap'), tapa = card.querySelector('.product-img');
+    const fotos = partes.length && !m ? partes : [m ? foto : ((w && w.dataset.cover) || (tapa && tapa.getAttribute('src')) || foto)].filter(Boolean);
+    const precio = Number(card.dataset.price);
+    return { card, nombre: nombre.trim(), fotos, precio: precio > 0 ? priceFmt(precio) : '' };
+  }
+  let seccion = null;
+  function armarVistos() {
+    const items = alAbrir.map(v => v.k).filter((k, i, a) => a.indexOf(k) === i).map(k => ({ k, d: datos(k) })).filter(x => x.d).slice(0, MAX);
+    if (!items.length) return;
+    const ancla = document.querySelector('#productos .cat-tiles-title');
+    if (!ancla) return;
+    seccion = document.createElement('div');
+    seccion.className = 'vistos';
+    seccion.innerHTML = '<p class="vistos-titulo">Lo que miraste</p><div class="vistos-fila" role="list"></div>';
+    const fila = seccion.querySelector('.vistos-fila');
+    items.forEach(({ k, d }) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'visto';
+      b.setAttribute('role', 'listitem');
+      b.dataset.key = k;
+      b.innerHTML = '<span class="visto-foto"></span><span class="visto-nombre"></span><span class="visto-precio"></span>';
+      const marco = b.querySelector('.visto-foto');
+      if (d.fotos.length > 1) marco.classList.add('visto-partes');
+      d.fotos.forEach(src => {
+        const im = document.createElement('img');
+        im.alt = ''; im.decoding = 'async'; im.loading = 'lazy';
+        im.src = src;
+        if (window.fogonFotoLiviana) window.fogonFotoLiviana(im);
+        im.sizes = d.fotos.length > 1 ? '80px' : '160px';
+        marco.appendChild(im);
+      });
+      b.querySelector('.visto-nombre').textContent = d.nombre;
+      b.querySelector('.visto-precio').textContent = d.precio;
+      b.setAttribute('aria-label', d.nombre + (d.precio ? ', ' + d.precio : ''));
+      b.addEventListener('click', () => {
+        const m = COLOR.exec(k);
+        if (m) {
+          const card = tarjetaDe(k), chip = card && card.querySelector('.color-chip[data-color="' + m[2] + '"]');
+          if (chip && !chip.classList.contains('active')) {
+            if (m[1] === 'canasta' && typeof elegirColorCanasta === 'function') elegirColorCanasta(chip);
+            if (m[1] === 'camionero_4_patas' && typeof elegirColor4Patas === 'function') elegirColor4Patas(chip);
+          }
+        }
+        window.openProductDetail(k);
+      });
+      fila.appendChild(b);
+    });
+    ancla.parentNode.insertBefore(seccion, ancla);
+  }
+  // Los precios llegan del Sheet después: la fila los toma de nuevo
+  let cuadro = 0;
+  function refrescar() {
+    if (!seccion || cuadro) return;
+    cuadro = requestAnimationFrame(() => {
+      cuadro = 0;
+      seccion.querySelectorAll('.visto').forEach(b => {
+        const d = datos(b.dataset.key);
+        if (!d) return;
+        b.querySelector('.visto-precio').textContent = d.precio;
+        b.setAttribute('aria-label', d.nombre + (d.precio ? ', ' + d.precio : ''));
+      });
+    });
+  }
+  ['applyPrices', 'applyStockToCards'].forEach(nombre => {
+    const orig = window[nombre];
+    if (typeof orig !== 'function') return;
+    window[nombre] = function () { const r = orig.apply(this, arguments); refrescar(); return r; };
+  });
+  try { armarVistos(); } catch (e) {}
+  // Cada ficha abierta se anota (queda para la próxima visita)
+  const abrir = window.openProductDetail;
+  if (typeof abrir === 'function') {
+    window.openProductDetail = function (key) {
+      const r = abrir.apply(this, arguments);
+      try {
+        const modal = document.getElementById('galleryModal');
+        if (typeof key === 'string' && key && modal && modal.classList.contains('open')) {
+          const v = leerVistos().filter(x => x.k !== key);
+          v.unshift({ k: key, t: Date.now() });
+          guardar(CLAVE, JSON.stringify(v.slice(0, 12)));
+        }
+      } catch (e) {}
+      return r;
+    };
+  }
+
+  // ── 3) 360 A LA VISTA: los mates que se pueden girar llevan "360°" en la foto de la tarjeta
+  const giros = window.fogonGiros || {};
+  Object.keys(giros).forEach(k => {
+    const w = document.querySelector('.product-img-wrap[data-gallery-key="' + k + '"]');
+    if (!w || w.querySelector('.giro-insignia')) return;
+    const s = document.createElement('span');
+    s.className = 'giro-insignia';
+    s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="9.5" ry="4.2"/><path d="M16.5 4.6 19 7.2l-3.1 1.5"/></svg>360°';
+    w.appendChild(s);
+  });
+})();
+</script>
+<script>
+// PATCH46 (13/12): "Armá tu combo": cualquier mate con bombilla y/o yerbera y el mismo descuento para todos (regla de Tomás del 04/12),
+// un apartado al principio de la tienda y una hoja que sube desde abajo. Los combos fijos salen de la grilla (si algo los abre, se
+// abre "Armá tu combo" ya armado). En la ficha de cada mate, "Armá tu combo con este mate". En el carrito, el mensaje de regalo.
+(function () {
+  'use strict';
+  const DESCUENTO = { b: 2500, y: 2000, by: 3500 }; // con bombilla / con yerbera / con las dos (Ronda Lista)
+  const RESPALDO = { bombilla: 6500, yerbera: 16000 };
+  const PREFIJO = 'combo_arma__'; // empieza con "combo_": los cupones de la Ronda no se aplican
+  const MATE_DE_FILA = { 'CRIOLLOS': 'criollo_calabaza', 'GALLETAS': 'mate_galleta', 'CAMIONEROS': 'camionero_clasico', 'CAMIONERO 4 PATAS': 'camionero_4_patas_negro' };
+  const COLORES = [['negro', 'Negro', '#1d1b1a'], ['bordo', 'Bordó', '#6b1f24'], ['suela', 'Suela', '#b5733d']];
+  const ES_4P = k => /^camionero_4_patas(_(negro|bordo|suela))?$/.test(k || '');
+  const TILDE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7"/></svg>';
+  const MAS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+  const dinero = n => '$' + Math.round(n).toLocaleString('es-AR');
+  // Variables de la web (precios, stock y carrito) leídas por su nombre, sin romper si alguna falta
+  const C4 = () => (typeof COLORES_4P !== 'undefined' ? COLORES_4P : null);
+  const carro = () => (typeof CART !== 'undefined' && Array.isArray(CART) ? CART : []);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // ── Datos de la tienda (precios y stock en vivo del Sheet) ──
+  function tarjetaDe(k) {
+    if (ES_4P(k)) return document.getElementById('camionero-4-patas');
+    const w = document.querySelector('.products-grid [data-gallery-key="' + k + '"]');
+    return w ? w.closest('.product-card') : null;
+  }
+  function precio(k) {
+    if (typeof PRICES !== 'undefined' && PRICES && PRICES[k] !== undefined) return PRICES[k];
+    const c = tarjetaDe(k), v = c ? Number(c.dataset.price) : NaN;
+    return v > 0 ? v : (RESPALDO[k] || 0);
+  }
+  function hay(k) { try { return typeof stockFor === 'function' ? stockFor(k) : null; } catch (e) { return null; } }
+  const chica = src => src && !/^(https?:|data:|chicas\/)/.test(src) ? 'chicas/' + src.replace(/\.(jpe?g|png)$/i, '') + '-640.jpg' : src;
+  function fotoDe(k) {
+    const col = C4();
+    if (ES_4P(k) && col) { const c = k.split('_').pop(); if (col[c]) return col[c][1]; }
+    const c = tarjetaDe(k), im = c && c.querySelector('.product-img');
+    return im ? im.getAttribute('src') : '';
+  }
+  function img(src, alt) {
+    const ch = chica(src);
+    return '<img src="' + esc(ch) + '" alt="' + esc(alt || '') + '" loading="lazy" decoding="async"' +
+      (ch !== src ? ' onerror="this.onerror=null;this.src=\'' + esc(src).replace(/'/g, '&#39;') + '\'"' : '') + '>';
+  }
+  function nombreDe(k) {
+    const col = C4();
+    if (ES_4P(k) && col) { const c = k.split('_').pop(); if (col[c]) return col[c][0]; }
+    const c = tarjetaDe(k);
+    return ((c && c.querySelector('.product-name')) || {}).textContent ? c.querySelector('.product-name').textContent.trim() : k;
+  }
+  function listaMates() {
+    const out = [], vistos = new Set();
+    if (typeof cardGroup !== 'function' || typeof cardKey !== 'function') return out;
+    document.querySelectorAll('.products-grid .product-card').forEach(c => {
+      if (cardGroup(c) !== 'mates') return;
+      const k = cardKey(c); if (!k) return;
+      const base = ES_4P(k) ? 'camionero_4_patas' : k;
+      if (vistos.has(base)) return; vistos.add(base);
+      out.push({ base, nombre: base === 'camionero_4_patas' ? 'Camionero 4 patas' : nombreDe(k), k4: ES_4P(k) ? k : null });
+    });
+    return out;
+  }
+  function stockMate(base) {
+    if (base !== 'camionero_4_patas') return hay(base);
+    const t = hay('camionero_4_patas');
+    if (t === 0 || COLORES.every(([c]) => hay('camionero_4_patas_' + c) === 0)) return 0;
+    return t;
+  }
+
+  // ── Lo elegido ──
+  const sel = { base: null, color: 'negro', b: false, y: false };
+  const parteMate = () => sel.base === 'camionero_4_patas' ? 'camionero_4_patas_' + sel.color : sel.base;
+  function cuenta() {
+    if (!sel.base) return null;
+    const pm = precio(parteMate()), suma = pm + (sel.b ? precio('bombilla') : 0) + (sel.y ? precio('yerbera') : 0);
+    const d = sel.b && sel.y ? DESCUENTO.by : sel.b ? DESCUENTO.b : sel.y ? DESCUENTO.y : 0;
+    let total = suma - d;
+    if (d) total = Math.floor((total + 1) / 500) * 500 - 1; // termina en 499 o 999: si da redondo, baja $1
+    return { pm, suma, total, ahorro: d ? Math.floor((suma - total) / 100) * 100 : 0, antes: d ? Math.ceil(suma / 500) * 500 : 0 };
+  }
+  function partesDe(clave) {
+    if (clave.indexOf(PREFIJO) !== 0) return [clave];
+    const [, mate, flags] = clave.split('__');
+    const p = [mate].concat(flags.indexOf('b') >= 0 ? ['bombilla'] : [], flags.indexOf('y') >= 0 ? ['yerbera'] : []);
+    if (ES_4P(mate)) p.push('camionero_4_patas');
+    return p;
+  }
+  function stockDe(clave) {
+    const v = partesDe(clave).map(hay).filter(x => x !== null);
+    return v.length ? Math.min.apply(null, v) : null;
+  }
+  const claveSel = () => (sel.b || sel.y) ? PREFIJO + parteMate() + '__' + (sel.b ? 'b' : '') + (sel.y ? 'y' : '') : parteMate();
+  const nombreSel = () => nombreDe(parteMate()) + (sel.b ? ' + bombilla' : '') + (sel.y ? ' + yerbera' : '');
+
+  // ── La hoja ──
+  const modal = document.createElement('div');
+  modal.className = 'cart-modal arma-modal'; modal.id = 'armaModal';
+  modal.setAttribute('aria-label', 'Armá tu combo');
+  modal.innerHTML =
+    '<div class="cart-inner arma-inner">' +
+      '<button class="cart-close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>' +
+      '<h3 class="cart-title arma-titulo">Armá tu combo</h3>' +
+      '<p class="arma-bajada">Elegí tu mate y sumale bombilla y yerbera. Cuanto más sumás, más ahorrás.</p>' +
+      '<p class="arma-paso"><span class="arma-mini-n">1</span>Elegí tu mate</p>' +
+      '<div class="arma-mates" role="radiogroup" aria-label="Mate"></div>' +
+      '<div class="arma-colores" role="group" aria-label="Color" hidden></div>' +
+      '<p class="arma-paso"><span class="arma-mini-n">2</span>Sumale bombilla</p>' +
+      '<button type="button" class="arma-extra" data-x="b" aria-pressed="false"></button>' +
+      '<p class="arma-paso"><span class="arma-mini-n">3</span>Sumale yerbera</p>' +
+      '<button type="button" class="arma-extra" data-x="y" aria-pressed="false"></button>' +
+      '<div class="arma-pie"><div class="arma-precio" aria-live="polite"></div><button type="button" class="arma-agregar" disabled>Elegí tu mate</button></div>' +
+    '</div>';
+  document.body.appendChild(modal);
+  const $ = s => modal.querySelector(s);
+  const cajaMates = $('.arma-mates'), cajaColores = $('.arma-colores'), extraB = $('[data-x="b"]'), extraY = $('[data-x="y"]');
+  const pie = $('.arma-precio'), boton = $('.arma-agregar');
+
+  function pintarMates() {
+    cajaMates.innerHTML = listaMates().map(m => {
+      const n = stockMate(m.base), agotado = n === 0, on = sel.base === m.base;
+      const foto = m.base === 'camionero_4_patas' ? fotoDe('camionero_4_patas_' + (on ? sel.color : 'negro')) : fotoDe(m.base);
+      return '<button type="button" role="radio" class="arma-mate' + (on ? ' on' : '') + (agotado ? ' agotado' : '') + '" data-base="' + esc(m.base) + '"' +
+        ' aria-checked="' + on + '"' + (agotado ? ' aria-disabled="true"' : '') + '>' + img(foto, m.nombre) +
+        (agotado ? '<span class="arma-mate-agotado">Agotado</span>' : '') +
+        '<span class="arma-mate-nombre">' + esc(m.nombre) + '</span><span class="arma-mate-precio">' +
+        dinero(precio(m.base === 'camionero_4_patas' ? 'camionero_4_patas_negro' : m.base)) + '</span><span class="arma-mate-check">' + TILDE + '</span></button>';
+    }).join('');
+  }
+  function pintarColores() {
+    const ver = sel.base === 'camionero_4_patas';
+    cajaColores.hidden = !ver;
+    if (!ver) return;
+    cajaColores.innerHTML = '<span class="color-pick-label">Color:</span>' + COLORES.map(([c, nom, hex]) => {
+      const sin = hay('camionero_4_patas_' + c) === 0;
+      return '<button type="button" class="color-chip' + (sel.color === c ? ' active' : '') + (sin ? ' chip-agotado' : '') + '" data-color="' + c + '" aria-pressed="' + (sel.color === c) + '"' +
+        (sin ? ' disabled title="Agotado"' : '') + '><i style="background:' + hex + '"></i>' + nom + '</button>';
+    }).join('');
+  }
+  function pintarExtra(el, k, on, nombre, desc) {
+    const n = hay(k), sin = n === 0;
+    if (sin && on) { if (k === 'bombilla') sel.b = false; else sel.y = false; on = false; }
+    el.disabled = sin;
+    el.classList.toggle('on', on);
+    el.setAttribute('aria-pressed', on);
+    el.innerHTML = img(fotoDe(k), nombre) + '<span class="arma-extra-txt"><b>' + nombre + '</b><small>+ ' + dinero(precio(k)) +
+      (sin ? ' · <em>Agotada</em>' : ' · <em>' + desc + '</em>') + '</small></span><span class="arma-extra-sw">' + TILDE + (sin ? 'Agotada' : on ? 'Sumada' : 'Sumar') + '</span>';
+  }
+  function pintarPie() {
+    const c = cuenta();
+    if (!c) {
+      pie.innerHTML = '<span class="arma-total vacio">Ahorrás hasta ' + dinero(DESCUENTO.by) + '</span>';
+      boton.disabled = true; boton.textContent = 'Elegí tu mate';
+      return;
+    }
+    const n = stockDe(claveSel()), sin = n === 0;
+    pie.innerHTML = (c.antes > c.total ? '<span class="product-price-old">' + dinero(c.antes) + '</span>' : '') +
+      '<span class="arma-total">' + dinero((sel.b || sel.y) ? c.total : c.pm) + '</span>' +
+      (c.ahorro > 0 ? '<span class="product-ahorro">Ahorrás ' + dinero(c.ahorro) + '</span>' : '');
+    boton.disabled = sin;
+    boton.innerHTML = sin ? 'Sin stock' : 'Agregar<span class="arma-agregar-largo"> al carrito</span>';
+  }
+  function pintar() {
+    if (sel.base && stockMate(sel.base) === 0) sel.base = null;
+    if (sel.base === 'camionero_4_patas' && hay('camionero_4_patas_' + sel.color) === 0) {
+      const otro = COLORES.find(([c]) => hay('camionero_4_patas_' + c) !== 0); if (otro) sel.color = otro[0];
+    }
+    pintarMates(); pintarColores();
+    pintarExtra(extraB, 'bombilla', sel.b, 'Bombilla pico de loro', 'ahorrás ' + dinero(DESCUENTO.b));
+    pintarExtra(extraY, 'yerbera', sel.y, 'Yerbera Fogón', sel.b ? 'con las dos ahorrás ' + dinero(DESCUENTO.by) : 'ahorrás ' + dinero(DESCUENTO.y));
+    pintarPie();
+  }
+  const abierta = () => modal.classList.contains('open');
+
+  cajaMates.addEventListener('click', e => {
+    const b = e.target.closest('.arma-mate'); if (!b || b.classList.contains('agotado')) return;
+    sel.base = b.dataset.base; pintar();
+  });
+  cajaColores.addEventListener('click', e => {
+    const b = e.target.closest('.color-chip'); if (!b || b.disabled) return;
+    sel.color = b.dataset.color; pintar();
+  });
+  extraB.addEventListener('click', () => { if (!extraB.disabled) { sel.b = !sel.b; pintar(); } });
+  extraY.addEventListener('click', () => { if (!extraY.disabled) { sel.y = !sel.y; pintar(); } });
+  modal.addEventListener('click', e => { if (e.target === modal) window.closeArmaCombo(); });
+  $('.cart-close').addEventListener('click', () => window.closeArmaCombo());
+
+  boton.addEventListener('click', () => {
+    const c = cuenta(); if (!c || boton.disabled) return;
+    const clave = claveSel(), combo = clave.indexOf(PREFIJO) === 0;
+    const n = stockDe(clave);
+    if (combo && n !== null && typeof STOCK !== 'undefined') STOCK[clave] = n;
+    const antes = carro().reduce((a, i) => a + i.qty, 0);
+    window.addToCart(clave, nombreSel(), combo ? c.total : c.pm, fotoDe(parteMate()), boton);
+    const ahora = carro().reduce((a, i) => a + i.qty, 0);
+    if (ahora > antes) {
+      try { if (combo && window.fogonTrack) window.fogonTrack('armar-combo-' + (sel.b ? 'b' : '') + (sel.y ? 'y' : '')); } catch (e) {}
+      boton.textContent = '✓ Agregado';
+      setTimeout(() => { if (abierta()) window.closeArmaCombo(); }, 650);
+    }
+  });
+
+  // Abrir y cerrar (la hoja del carrito pone la animación, el deslizar para cerrar y el botón Atrás)
+  window.openArmaCombo = function (pre) {
+    pre = pre || {};
+    if (pre.k) {
+      if (ES_4P(pre.k)) { sel.base = 'camionero_4_patas'; if (/_(negro|bordo|suela)$/.test(pre.k)) sel.color = pre.k.split('_').pop(); }
+      else sel.base = pre.k;
+    }
+    if (pre.b !== undefined) sel.b = !!pre.b;
+    if (pre.y !== undefined) sel.y = !!pre.y;
+    pintar();
+    modal.classList.add('open');
+    requestAnimationFrame(() => {
+      const on = cajaMates.querySelector('.arma-mate.on');
+      cajaMates.scrollLeft = on ? Math.max(0, on.offsetLeft - cajaMates.clientWidth / 2 + on.offsetWidth / 2) : 0;
+    });
+  };
+  window.closeArmaCombo = function () { modal.classList.remove('open'); };
+  if (typeof window.fogonHoja === 'function') window.fogonHoja('armaModal', 'openArmaCombo', 'closeArmaCombo', 'combo');
+  const abrirArma = pre => window.openArmaCombo(pre);
+
+  // Precio o stock nuevos del Sheet: se repinta y los combos armados del carrito respetan el stock de sus partes
+  if (typeof applyStockToCards === 'function') {
+    const aplicarAntes = applyStockToCards;
+    applyStockToCards = function () {
+      const r = aplicarAntes.apply(this, arguments);
+      try {
+        if (typeof STOCK !== 'undefined') carro().forEach(i => { if (String(i.key).indexOf(PREFIJO) === 0) { const n = stockDe(i.key); if (n !== null) STOCK[i.key] = n; } });
+        if (abierta()) pintar();
+      } catch (e) {}
+      return r;
+    };
+  }
+
+  // ── Apartado al principio de la tienda ──
+  const ancla = document.querySelector('.gift-finder-trigger') || document.querySelector('.products-section');
+  if (ancla) {
+    const mini = document.createElement('section');
+    mini.className = 'arma-mini'; mini.id = 'armaMini'; mini.setAttribute('aria-label', 'Armá tu combo');
+    const primero = listaMates().find(m => stockMate(m.base) !== 0) || listaMates()[0];
+    const fotoMate = fotoDe('camionero_clasico') || (primero ? fotoDe(primero.k4 || primero.base) : '');
+    mini.innerHTML = '<p class="arma-mini-sup">Armá tu combo</p><h3 class="arma-mini-tit">Tu mate, con bombilla y yerbera</h3>' +
+      '<ol class="arma-mini-pasos">' +
+        '<li><span class="arma-mini-n">1</span>' + img(fotoMate, '') + '<span class="arma-mini-txt"><b>Elegí tu mate</b><small>El que más te guste</small></span></li>' +
+        '<li><span class="arma-mini-n">2</span>' + img(fotoDe('bombilla'), '') + '<span class="arma-mini-txt"><b>Sumale bombilla</b><small>Ahorrás ' + dinero(DESCUENTO.b) + '</small></span></li>' +
+        '<li><span class="arma-mini-n">3</span>' + img(fotoDe('yerbera'), '') + '<span class="arma-mini-txt"><b>Sumale yerbera</b><small>Ahorrás ' + dinero(DESCUENTO.y) + ' · con las dos, ' + dinero(DESCUENTO.by) + '</small></span></li>' +
+      '</ol><button type="button" class="arma-mini-btn">Armar mi combo ' + MAS + '</button>';
+    ancla.parentNode.insertBefore(mini, ancla);
+    mini.addEventListener('click', () => abrirArma({}));
+  }
+  // La baldosa y el botón "Combos" de la tienda abren "Armá tu combo"
+  document.addEventListener('click', e => {
+    const b = e.target && e.target.closest ? e.target.closest('.cat-btn[data-cat="combos"], .cat-tile[data-go="combos"]') : null;
+    if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    abrirArma({});
+  }, true);
+
+  // ── En la ficha de cada mate ──
+  const pick4 = document.getElementById('galleryColorPick4p');
+  const desc = document.getElementById('galleryDetailDesc');
+  const enFicha = document.createElement('button');
+  enFicha.type = 'button'; enFicha.className = 'arma-ficha'; enFicha.hidden = true;
+  enFicha.innerHTML = '<span class="arma-ficha-icono">' + MAS + '</span><span class="arma-ficha-txt"><b>Armá tu combo con este mate</b>' +
+    '<small>Sumale bombilla o yerbera y ahorrás hasta ' + dinero(DESCUENTO.by) + '</small></span><span class="arma-ficha-flecha" aria-hidden="true">›</span>';
+  if (desc) desc.parentNode.insertBefore(enFicha, desc);
+  let claveFicha = null;
+  enFicha.addEventListener('click', () => {
+    let k = claveFicha;
+    if (ES_4P(k) && pick4) { const a = pick4.querySelector('.color-chip.active'); if (a) k = 'camionero_4_patas_' + a.dataset.color; }
+    abrirArma({ k, b: false, y: false });
+  });
+
+  // Los combos fijos (buscador de regalos, "Lo que miraste", links viejos) abren "Armá tu combo" ya armado
+  const FIJOS = {};
+  try {
+    const CP = typeof COMBO_PARTS !== 'undefined' ? COMBO_PARTS : {};
+    Object.keys(CP).forEach(k => {
+      const filas = CP[k], m = filas.map(f => MATE_DE_FILA[f]).find(Boolean);
+      if (m) FIJOS[k] = { k: m, b: filas.indexOf('BOMBILLAS') >= 0, y: filas.indexOf('YERBERAS') >= 0 };
+    });
+  } catch (e) {}
+  const abrirFichaAntes = window.openProductDetail;
+  if (typeof abrirFichaAntes === 'function') {
+    window.openProductDetail = function (clave) {
+      if (FIJOS[clave]) { abrirArma(FIJOS[clave]); return; }
+      claveFicha = clave;
+      const r = abrirFichaAntes.apply(this, arguments);
+      const esMate = listaMates().some(m => m.base === clave || (m.base === 'camionero_4_patas' && ES_4P(clave)));
+      enFicha.hidden = !esMate;
+      return r;
+    };
+  }
+
+  // ── Carrito: mensaje de regalo (llega en el pedido de WhatsApp) ──
+  const GUARDA = 'fogon_regalo';
+  let regalo = { si: false, txt: '' };
+  try { regalo = Object.assign(regalo, JSON.parse(localStorage.getItem(GUARDA) || '{}')); } catch (e) {}
+  const guardar = () => { try { localStorage.setItem(GUARDA, JSON.stringify(regalo)); } catch (e) {} };
+  // Va arriba de los botones de pago (antes de "Pagar con transferencia", que se arma al cargar la página)
+  const pagar = document.querySelector('#cartSummary > .pago-transf') || document.querySelector('#cartSummary > .cart-checkout-btn');
+  if (pagar) {
+    const caja = document.createElement('div');
+    caja.className = 'regalo46';
+    caja.innerHTML = '<label class="regalo46-fila"><input type="checkbox" class="regalo46-si"><span class="regalo46-tilde" aria-hidden="true"></span>' +
+      '<span class="regalo46-txt"><b>🎁 Es para regalo</b><small>Escribí un mensaje y va en una tarjeta escrita a mano.</small></span></label>' +
+      '<div class="regalo46-msg" hidden><textarea class="regalo46-area" maxlength="200" rows="3" aria-label="Mensaje para la tarjeta" placeholder="Ej.: ¡Feliz cumple, Juli! Que lo estrenes con una buena ronda."></textarea>' +
+      '<span class="regalo46-cuenta">0/200</span></div>';
+    pagar.parentNode.insertBefore(caja, pagar);
+    const si = caja.querySelector('.regalo46-si'), msg = caja.querySelector('.regalo46-msg'), area = caja.querySelector('.regalo46-area'), cuenta200 = caja.querySelector('.regalo46-cuenta');
+    const mostrar = () => { si.checked = !!regalo.si; msg.hidden = !regalo.si; area.value = regalo.txt || ''; cuenta200.textContent = area.value.length + '/200'; };
+    si.addEventListener('change', () => { regalo.si = si.checked; guardar(); mostrar(); if (si.checked) setTimeout(() => { try { area.focus({ preventScroll: false }); } catch (e) {} }, 60); });
+    area.addEventListener('input', () => { regalo.txt = area.value.slice(0, 200); cuenta200.textContent = regalo.txt.length + '/200'; guardar(); });
+    mostrar();
+  }
+  window.fogonRegalo = function () {
+    if (!regalo.si) return '';
+    const t = String(regalo.txt || '').replace(/\s+/g, ' ').trim();
+    return '\n\n🎁 Es para regalo' + (t ? '. Mensaje para la tarjeta: "' + t + '"' : ' (sin mensaje)');
+  };
 })();
 </script>
 <script data-goatcounter="https://fogon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
