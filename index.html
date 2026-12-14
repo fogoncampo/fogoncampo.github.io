@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1C120B" media="(prefers-color-scheme: dark) and (hover: none) and (pointer: coarse)">
+<meta name="theme-color" content="#1C120B" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F2EAD8">
 <meta name="google-site-verification" content="pQddaT3V3izqndNAbdZxaZxinTZEQPHYO6njQ4-djlQ" />
 <title>Fogón Mates — Mates de calabaza y algarrobo, combos y yerberas</title>
@@ -2831,7 +2831,7 @@ body:has(.cart-modal.open:not(.cmp-modal)) .float-btns.cart-arriba { z-index: 30
 
 /* ══ patch44 · MODO NOCHE: si el celu o la compu están en modo oscuro, la web se viste con los colores de la noche de fogón
    (los mismos de Comunidad). Solo paleta Fogón: cafés de noche, crema, dorado y brasa. Las fotos no se tocan. ══ */
-@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+@media (prefers-color-scheme: dark) {
   /* Las superficies claras pasan a café de noche y los textos oscuros pasan a crema */
   :root {
     color-scheme: dark;
@@ -2971,7 +2971,7 @@ body:has(.cart-modal.open:not(.cmp-modal)) .float-btns.cart-arriba { z-index: 30
   }
 }
 /* ══ PATCH45 (12/12) ══ Instagram con su logo en la compu, fotos que pasan sin cortes, cambio de color suave, nombres del mapa que
-   se prenden, "Lo que miraste" y el 360 bien a la vista. El modo noche quedó solo para celu y tablet (está en su @media). */
+   se prenden, "Lo que miraste" y el 360 bien a la vista. El modo noche quedó solo para celu y tablet (PATCH59: ahora también en la compu; está en su @media). */
 
 /* Instagram arriba en la compu: el logo con sus colores, como WhatsApp al lado */
 .nav-cta.nav-ig { display: inline-flex; align-items: center; gap: 0.5rem; }
@@ -3187,7 +3187,7 @@ body:has(.cart-modal.open:not(.cmp-modal)) .float-btns.cart-arriba { z-index: 30
 .regalo46-cuenta { position: absolute; right: 10px; bottom: 7px; font-size: 0.72rem; color: #8B6B4A; }
 
 /* Modo noche del celu: tarjetas de café oscuro con borde dorado, nada blanco */
-@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+@media (prefers-color-scheme: dark) {
   .arma-mate, .arma-extra { background: rgba(242, 234, 216, 0.05); box-shadow: 0 0 0 1.5px rgba(212, 175, 112, 0.16); }
   .arma-mate img { background: #2E1D12; }
   .arma-mate.on, .arma-extra.on { background: #2E1D12; box-shadow: 0 0 0 2.5px #D4AF70, 0 8px 18px rgba(0, 0, 0, 0.4); }
@@ -3228,7 +3228,7 @@ body:has(.cart-modal.open:not(.cmp-modal)) .float-btns.cart-arriba { z-index: 30
   background: #3A2419; color: #F2EAD8; box-shadow: 0 6px 16px rgba(58, 36, 25, 0.28);
   font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .barra-agregar-btn:active { transform: scale(0.96); }
-@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+@media (prefers-color-scheme: dark) {
   .barra-agregar { background: rgba(28, 18, 11, 0.88); border-top-color: rgba(212, 175, 112, 0.18); box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.4); }
   .barra-agregar-nombre { color: #F2EAD8; }
   .barra-agregar-precio { color: #E0874F; }
@@ -3323,7 +3323,7 @@ body:has(.cart-modal.open:not(.cmp-modal)) .float-btns.cart-arriba { z-index: 30
 .tarj-en-regalos:active { transform: scale(0.985); }
 
 /* Modo noche del celu */
-@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+@media (prefers-color-scheme: dark) {
   .tarj-visual { box-shadow: 0 1.1em 2.4em rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(212, 175, 112, 0.45); }
   .tarj-mini, .tarj-en-regalos { background: rgba(242, 234, 216, 0.05); box-shadow: inset 0 0 0 1px rgba(212, 175, 112, 0.22); color: #F2EAD8; }
   .tarj-mini-sup { color: #D4AF70; }
@@ -3373,7 +3373,7 @@ body:has(.cart-modal.open:not(.cmp-modal)) .float-btns.cart-arriba { z-index: 30
 .pedido-no { margin-top: 0.6rem; border: 1.5px solid rgba(58, 36, 25, 0.22); background: rgba(255, 255, 255, 0.35); color: var(--brown-dark); }
 .pedido-si:active, .pedido-no:active { transform: scale(0.98); }
 @media (min-width: 601px) { .pedido-inner { max-width: 420px !important; } }
-@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+@media (prefers-color-scheme: dark) {
   .pedido-si { background: #C8AA6E; color: #2a1a0e; }
   .pedido-no { background: rgba(242, 234, 216, 0.06); border-color: rgba(242, 234, 216, 0.2); }
 }
@@ -3383,13 +3383,13 @@ body:has(.cart-modal.open:not(.cmp-modal)) .float-btns.cart-arriba { z-index: 30
   -webkit-tap-highlight-color: transparent; transition: background 0.2s ease; }
 .ficha-curar[hidden] { display: none; }
 .ficha-curar:active { background: rgba(200, 170, 110, 0.26); }
-.ficha-curar-ico { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #3D2817; }
-.ficha-curar-ico svg { width: 15px; height: 15px; fill: #C8AA6E; margin-left: 2px; }
+.ficha-curar-ico { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #3D2817; }
+.ficha-curar-ico svg { width: 24px; height: 24px; fill: #C8AA6E; stroke: #C8AA6E; stroke-width: 1.6; stroke-linejoin: round; }
 .ficha-curar-txt { flex: 1; min-width: 0; display: grid; gap: 0.12rem; line-height: 1.25; }
 .ficha-curar-txt b { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; text-wrap: balance; }
 .ficha-curar-flecha { flex: none; font-size: 1.6rem; line-height: 1; color: var(--ember); }
 @media (hover: hover) { .ficha-curar:hover { background: rgba(200, 170, 110, 0.22); } }
-@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+@media (prefers-color-scheme: dark) {
   .ficha-curar { background: rgba(200, 170, 110, 0.1); border-color: rgba(200, 170, 110, 0.35); }
   .ficha-curar-ico { background: rgba(200, 170, 110, 0.2); }
 }
@@ -3405,7 +3405,7 @@ a.cart-checkout-btn { text-decoration: none; color: #fff; }
 .cart-ig-nota.ok { color: var(--ember-dark); font-weight: 600; }
 .cart-ig-nota[hidden] { display: none; }
 .pedido-modal.ig .pedido-ico { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); box-shadow: 0 6px 16px rgba(131, 58, 180, 0.28); }
-@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+@media (prefers-color-scheme: dark) {
   .cart-ig-nota.ok { color: #E39A62; }
 }
 
@@ -3518,7 +3518,7 @@ html.letra-sistema .nav-wa-link svg { margin-right: 7.2px; }
   font-size: 1rem; background: #3D2817; color: #F2EAD8; box-shadow: 0 6px 16px rgba(61, 40, 23, 0.25); }
 .qr-listo:hover { filter: brightness(1.12); }
 
-@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+@media (prefers-color-scheme: dark) {
   #cartModal .cart-pie { background: rgba(28, 18, 11, 0.9); border-top-color: rgba(212, 175, 112, 0.16); box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.35); }
   .pie-envio.ok .pie-envio-txt, .ficha-en-carrito { color: #D4AF70; }
   .en-carrito { background: rgba(28, 18, 11, 0.86); color: #F2EAD8; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(212, 175, 112, 0.25); }
@@ -3544,7 +3544,7 @@ html.letra-sistema .nav-wa-link svg { margin-right: 7.2px; }
 .regalo56-frase[aria-pressed="true"] { background: #3A2419; color: #F2EAD8; box-shadow: none; }
 .regalo56-frase:active { transform: scale(0.96); }
 @media (hover: hover) { .regalo56-frase:hover { background: rgba(200, 170, 110, 0.28); } .regalo56-frase[aria-pressed="true"]:hover { background: #3A2419; } }
-@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+@media (prefers-color-scheme: dark) {
   .regalo56-nombre { background: #2E1D12; color: #F2EAD8; border-color: rgba(212, 175, 112, 0.3); }
   .regalo56-nombre:focus { border-color: #D4AF70; }
   .regalo56-nombre::placeholder { color: #9C8A70; }
@@ -3569,9 +3569,8 @@ html.letra-sistema .nav-wa-link svg { margin-right: 7.2px; }
   background: rgba(255, 255, 255, 0.75); box-shadow: inset 0 0 0 1.5px rgba(58, 36, 25, 0.18); color: var(--brown-dark); cursor: pointer; }
 .cmp-sel-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: 'Playfair Display', serif; font-size: 0.86rem; font-weight: 700; }
 .cmp-sel svg { flex: none; width: 14px; height: 14px; color: #C4622D; }
-.cmp-sel select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; font-size: 16px; cursor: pointer;
-  -webkit-appearance: none; appearance: none; }
-.cmp-sel:focus-within { box-shadow: inset 0 0 0 2px #C4622D; }
+.cmp-sel:focus { outline: none; }
+.cmp-sel:focus-visible, .cmp-sel.abierto { box-shadow: inset 0 0 0 2px #C4622D; }
 .cmp-cabeza { margin-top: 0.5rem; align-items: start; }
 .cmp-col { display: flex; flex-direction: column; min-width: 0; }
 @supports (grid-template-rows: subgrid) {
@@ -3618,7 +3617,7 @@ html.letra-sistema .nav-wa-link svg { margin-right: 7.2px; }
 @media (hover: hover) { .cmp-ficha:hover { background: rgba(200, 170, 110, 0.14); } }
 
 /* Modo noche del celu */
-@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+@media (prefers-color-scheme: dark) {
   .cmp-elegir { background: rgba(36, 23, 14, 0.9); }
   .cmp-sel { background: rgba(242, 234, 216, 0.06); box-shadow: inset 0 0 0 1.5px rgba(212, 175, 112, 0.3); }
   .cmp-sel svg { color: #D4AF70; }
@@ -3704,9 +3703,240 @@ html.letra-sistema .nav-wa-link svg { margin-right: 7.2px; }
 .pago-otras b { color: var(--brown-dark); font-weight: 700; }
 .pago-transf-btn[hidden] ~ .pago-otras { display: none; }
 .pago-otras.brilla { background: rgba(200, 170, 110, 0.2); box-shadow: 0 0 0 1.5px rgba(200, 170, 110, 0.7); transition: none; }
-@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+@media (prefers-color-scheme: dark) {
   .pago-otras b { color: #F2EAD8; }
   .pago-otras.brilla { background: rgba(212, 175, 112, 0.14); box-shadow: 0 0 0 1.5px rgba(212, 175, 112, 0.55); }
+}
+/* ── PATCH58 (14/12) ── */
+/* 1) Pedido por Instagram: el pedido se copia y este paso muestra cómo pegarlo en el chat */
+.igp-modal { z-index: 535; }
+.igp-inner { text-align: center; }
+@media (min-width: 601px) { .igp-inner { max-width: 440px !important; } }
+.igp-modal .igp-titulo { margin: 0 0 0.9rem; padding: 0 2.2rem; text-wrap: balance; }
+.igp-modal.copiado .igp-titulo::before { content: '✓'; margin-right: 0.4rem; color: #8A6A2E; }
+.igp-bajada { margin: 0 auto 0.85rem; max-width: 24rem; font-size: 0.98rem; line-height: 1.45; color: var(--brown-light); text-wrap: balance; }
+.igp-demo { position: relative; height: 150px; margin: 0 0 0.95rem; border-radius: 18px; overflow: hidden; text-align: left;
+  background: rgba(58, 36, 25, 0.06); box-shadow: inset 0 0 0 1px rgba(58, 36, 25, 0.08); }
+.igp-cabeza { position: absolute; top: 10px; left: 12px; display: flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; font-weight: 700;
+  color: var(--brown-dark); }
+.igp-avatar { width: 24px; height: 24px; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); }
+.igp-avatar::after { content: ''; display: block; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; border: 2px solid #F2EAD8; background: #3D2817; }
+.igp-burbuja { position: absolute; top: 44px; right: 12px; max-width: 72%; padding: 0.45rem 0.75rem; border-radius: 16px 16px 4px 16px;
+  background: linear-gradient(135deg, #833ab4, #c13584 60%, #e1306c); color: #fff; font-size: 0.8rem; line-height: 1.3; opacity: 0; }
+.igp-barra { position: absolute; left: 12px; right: 12px; bottom: 12px; height: 42px; display: flex; align-items: center; gap: 8px; }
+.igp-campo { position: relative; flex: 1; min-width: 0; height: 100%; border-radius: 21px; border: 1px solid rgba(58, 36, 25, 0.18); background: #fff;
+  font-size: 0.88rem; }
+.igp-campo i { position: absolute; left: 14px; right: 12px; top: 50%; transform: translateY(-50%); font-style: normal; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; }
+.igp-ph { color: #9A8468; }
+.igp-txt { color: #2A1A10; opacity: 0; }
+.igp-enviar { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); }
+.igp-enviar svg, .igp-mini svg { width: 18px; height: 18px; }
+.igp-menu { position: absolute; left: 22px; bottom: 64px; padding: 0.42rem 0.9rem; border-radius: 9px; background: #2B1D14; color: #F2EAD8;
+  font-size: 0.88rem; font-weight: 600; box-shadow: 0 6px 16px rgba(30, 19, 11, 0.28); transform-origin: 24px 100%; }
+.igp-menu::after { content: ''; position: absolute; left: 18px; bottom: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: #2B1D14; }
+.igp-menu.igp-teclas { display: flex; gap: 4px; padding: 0.3rem 0.4rem; background: none; box-shadow: none; }
+.igp-menu.igp-teclas::after { display: none; }
+.igp-dedo { position: absolute; left: 34px; bottom: 18px; width: 30px; height: 30px; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: rgba(58, 36, 25, 0.2); box-shadow: 0 0 0 2px rgba(58, 36, 25, 0.35); }
+kbd.igp-k { display: inline-grid; place-items: center; min-width: 1.7em; height: 1.7em; padding: 0 0.35em; border-radius: 6px; background: #fff; color: #2A1A10;
+  font: 600 0.85rem/1 system-ui, -apple-system, sans-serif; box-shadow: 0 2px 0 rgba(58, 36, 25, 0.28), 0 0 0 1px rgba(58, 36, 25, 0.16); }
+.igp-pasos { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.2rem; text-align: left; }
+.igp-pasos li { display: flex; align-items: center; gap: 0.7rem; min-height: 42px; padding: 0.3rem 0.6rem; border-radius: 12px; font-size: 1rem;
+  line-height: 1.3; color: var(--brown-dark); }
+.igp-n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #3D2817; color: #F2EAD8;
+  font-size: 0.85rem; font-weight: 700; }
+.igp-pill { display: inline-block; padding: 0.12rem 0.55rem; border-radius: 7px; background: #2B1D14; color: #F2EAD8; font-size: 0.9rem; font-weight: 600; }
+.igp-mini { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; vertical-align: middle; color: #fff;
+  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); }
+.igp-mini svg { width: 14px; height: 14px; }
+.igp-copia { margin: 0 0 1rem; }
+.igp-copia[hidden] { display: none; }
+.igp-texto { display: block; width: 100%; box-sizing: border-box; min-height: 7.6em; padding: 0.6rem 0.75rem; border-radius: 12px; resize: none;
+  border: 1.5px solid rgba(58, 36, 25, 0.2); background: #fff; color: #2A1A10; font: 15px/1.4 system-ui, -apple-system, sans-serif; }
+.igp-copiar { display: block; width: 100%; min-height: 48px; margin-top: 0.5rem; border: 0; border-radius: 12px; background: #3D2817; color: #F2EAD8;
+  font: inherit; font-weight: 700; cursor: pointer; }
+.igp-modal .igp-abrir { margin-top: 0; }
+/* La animación: mantener apretado, «Pegar», enviar (se repite) */
+@media (prefers-reduced-motion: no-preference) {
+  .igp-modal.open .igp-dedo { animation: igpDedo 7s ease-in-out infinite; }
+  .igp-modal.open .igp-menu { animation: igpMenu 7s ease-in-out infinite; }
+  .igp-modal.open .igp-ph { animation: igpPh 7s linear infinite; }
+  .igp-modal.open .igp-txt { animation: igpTxt 7s linear infinite; }
+  .igp-modal.open .igp-enviar { animation: igpEnviar 7s ease-in-out infinite; }
+  .igp-modal.open .igp-burbuja { animation: igpBurbuja 7s ease-out infinite; }
+  .igp-modal.open .igp-pasos li:nth-child(1) { animation: igpPaso1 7s linear infinite; }
+  .igp-modal.open .igp-pasos li:nth-child(2) { animation: igpPaso2 7s linear infinite; }
+  .igp-modal.open .igp-pasos li:nth-child(3) { animation: igpPaso3 7s linear infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .igp-modal .igp-dedo, .igp-modal .igp-burbuja { display: none; } }
+@media (max-width: 359px), (max-height: 640px) { .igp-demo { height: 132px; margin-bottom: 0.8rem; } .igp-burbuja { top: 40px; } .igp-pasos li { min-height: 38px; } }
+@keyframes igpDedo {
+  0%, 3% { opacity: 0; transform: scale(1.4); left: 34px; bottom: 18px; }
+  6% { opacity: 1; transform: scale(1); left: 34px; bottom: 18px; }
+  9%, 18% { transform: scale(0.8); box-shadow: 0 0 0 9px rgba(58, 36, 25, 0.1); left: 34px; bottom: 18px; }
+  21% { transform: scale(1); box-shadow: 0 0 0 2px rgba(58, 36, 25, 0.35); left: 34px; bottom: 18px; }
+  27% { transform: scale(1); left: 36px; bottom: 69px; }
+  29% { transform: scale(0.8); left: 36px; bottom: 69px; }
+  31% { transform: scale(1); left: 36px; bottom: 69px; }
+  41% { transform: scale(1); left: calc(100% - 53px); bottom: 18px; opacity: 1; }
+  44% { transform: scale(0.8); left: calc(100% - 53px); bottom: 18px; }
+  47% { transform: scale(1); left: calc(100% - 53px); bottom: 18px; opacity: 1; }
+  52%, 100% { opacity: 0; transform: scale(1); left: calc(100% - 53px); bottom: 18px; }
+}
+@keyframes igpMenu {
+  0%, 19% { opacity: 0; transform: scale(0.85); }
+  22%, 28% { opacity: 1; transform: scale(1); }
+  30% { opacity: 1; transform: scale(0.96); }
+  33%, 100% { opacity: 0; transform: scale(0.96); }
+}
+@keyframes igpPh { 0%, 31% { opacity: 1; } 32%, 47% { opacity: 0; } 49%, 100% { opacity: 1; } }
+@keyframes igpTxt { 0%, 31% { opacity: 0; } 32%, 47% { opacity: 1; } 48%, 100% { opacity: 0; } }
+@keyframes igpEnviar { 0%, 43% { transform: scale(1); } 45% { transform: scale(1.14); } 48%, 100% { transform: scale(1); } }
+@keyframes igpBurbuja {
+  0%, 47% { opacity: 0; transform: translateY(10px) scale(0.96); }
+  52%, 90% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: none; }
+}
+@keyframes igpPaso1 { 0%, 4% { background: transparent; } 6%, 21% { background: rgba(200, 170, 110, 0.2); } 23%, 100% { background: transparent; } }
+@keyframes igpPaso2 { 0%, 21% { background: transparent; } 23%, 32% { background: rgba(200, 170, 110, 0.2); } 34%, 100% { background: transparent; } }
+@keyframes igpPaso3 { 0%, 34% { background: transparent; } 36%, 52% { background: rgba(200, 170, 110, 0.2); } 54%, 100% { background: transparent; } }
+@media (prefers-color-scheme: dark) {
+  .igp-modal.copiado .igp-titulo::before { color: #D4AF70; }
+  .igp-demo { background: rgba(242, 234, 216, 0.05); box-shadow: inset 0 0 0 1px rgba(242, 234, 216, 0.1); }
+  .igp-campo { background: rgba(242, 234, 216, 0.08); border-color: rgba(242, 234, 216, 0.18); }
+  .igp-ph { color: rgba(242, 234, 216, 0.5); }
+  .igp-txt { color: #F2EAD8; }
+  .igp-menu { background: #F2EAD8; color: #2A1A0E; }
+  .igp-menu::after { border-top-color: #F2EAD8; }
+  .igp-pill { background: #F2EAD8; color: #2A1A0E; }
+  .igp-dedo { background: rgba(242, 234, 216, 0.22); box-shadow: 0 0 0 2px rgba(242, 234, 216, 0.4); }
+  .igp-n { background: #C8AA6E; color: #2A1A0E; }
+  .igp-avatar::after { border-color: #1C120B; }
+  .igp-texto { background: rgba(242, 234, 216, 0.06); border-color: rgba(242, 234, 216, 0.2); color: #F2EAD8; }
+  .igp-copiar { background: #C8AA6E; color: #2A1A0E; }
+}
+
+/* 5) Ronda: «Su mate: … Ver» debajo de la frase de cada foto */
+.pswp.pswp--fogon .pswp__fogon-pie .ronda-mate { pointer-events: auto; display: inline-flex; align-items: center; gap: 0.55rem; margin: 12px auto 0;
+  max-width: min(100%, 440px); min-height: 46px; padding: 0.4rem 0.45rem 0.4rem 1rem; border: 1px solid rgba(212, 175, 112, 0.45); border-radius: 999px;
+  background: rgba(28, 18, 11, 0.72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #F2EAD8; font: inherit; text-align: left;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.15s ease, background 0.2s ease; }
+.pswp.pswp--fogon .pswp__fogon-pie .ronda-mate[hidden] { display: none; }
+.ronda-mate small { flex: none; font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic; color: rgba(242, 234, 216, 0.78); }
+.ronda-mate strong { min-width: 0; font-family: 'Playfair Display', serif; font-size: 0.98rem; font-weight: 700; line-height: 1.2; color: #F2EAD8; text-wrap: balance; }
+.ronda-mate em { flex: none; display: inline-flex; align-items: center; gap: 0.2rem; min-height: 34px; padding: 0 0.85rem; border-radius: 999px;
+  background: #C8AA6E; color: #2A1A0E; font-style: normal; font-weight: 700; font-size: 0.92rem; }
+.ronda-mate:active { transform: scale(0.97); }
+@media (hover: hover) { .ronda-mate:hover { background: rgba(28, 18, 11, 0.88); } .ronda-mate:hover em { background: #D4AF70; } }
+
+/* 7) «¡Volvió!» en la foto de lo que alguien esperaba (tocó «Avisame cuando vuelva» y ya hay stock) */
+.volvio { position: absolute; top: 10px; left: 10px; z-index: 3; display: inline-flex; align-items: center; padding: 0.3rem 0.7rem; border-radius: 999px;
+  background: linear-gradient(135deg, #E6CB91, #C8AA6E); color: #2A1A0E; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase;
+  white-space: nowrap; box-shadow: 0 2px 10px rgba(30, 19, 11, 0.28); pointer-events: none; animation: fogonMarca 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.product-card.is-soldout .volvio, .product-img-wrap .en-carrito ~ .volvio { display: none; }
+@media (prefers-reduced-motion: reduce) { .volvio { animation: none; } }
+/* ══ PATCH59 (14/12, los «detallitos» de Tomás a las 00:02) ══
+   1) Ficha: letra más grande y más oscura en precio, stock, «Armá tu combo», «Cómo curar», «Comparar» y envío.
+      La descripción queda como estaba (en segundo plano). Menos espacio entre el nombre y el precio.
+   2) Comparar: letra más grande y una lista propia para elegir cada mate (el selector del sistema «parecía un Word 2007»).
+   3) Íconos: Comparar con una balanza (antes parecía «pausa») y el play de «Cómo curar» más grande y centrado.
+   El modo noche ahora también va en la compu: sigue lo que tenga elegido el sistema (claro u oscuro). */
+
+/* ── 1) La ficha ── */
+#galleryModal .gallery-detail-name { margin-bottom: 0.3rem; }
+#galleryModal .gallery-detail-rule { display: none; }
+#galleryModal .gallery-detail-price { font-size: 1.85rem; line-height: 1.2; margin-bottom: 1.05rem; }
+#galleryModal .ficha-precio-viejo { font-size: 1.2rem; }
+#galleryModal .ficha-ahorro { font-size: 0.86rem; }
+#galleryModal #galleryDetailStock { font-size: 1rem; letter-spacing: 0.1em; padding: 0.38rem 0.85rem; margin: -0.15rem 0 0.95rem; }
+@media (min-width: 601px) {
+  #galleryModal .gallery-detail-name { font-size: 2.1rem; }
+}
+@media (max-width: 600px) {
+  #galleryModal .gallery-detail-name { font-size: 1.6rem; }
+  #galleryModal .gallery-detail-price { font-size: 1.55rem; }
+}
+
+/* Las tres filas (combo, cómo curar y comparar): títulos más grandes y la bajada oscura, no gris */
+#galleryModal .arma-ficha, #galleryModal .ficha-curar, #galleryModal .cmp-ficha { gap: 0.85rem; padding: 0.8rem 0.9rem; }
+#galleryModal .arma-ficha-icono { width: 42px; height: 42px; }
+#galleryModal .arma-ficha-icono svg { width: 19px; height: 19px; }
+#galleryModal .arma-ficha-txt b, #galleryModal .cmp-ficha-txt b { font-size: 1.22rem; line-height: 1.2; color: var(--brown-dark); text-wrap: balance; }
+#galleryModal .ficha-curar-txt b { font-size: 1.26rem; color: var(--brown-dark); }
+#galleryModal .arma-ficha-txt small, #galleryModal .cmp-ficha-txt small { margin-top: 3px; font-size: 1.05rem; font-weight: 600; line-height: 1.3;
+  color: var(--brown-dark); }
+#galleryModal .arma-ficha-flecha, #galleryModal .ficha-curar-flecha, #galleryModal .cmp-ficha-flecha { font-size: 1.8rem; }
+
+/* Comparar: la balanza (el play de «Cómo curar» se cambió en su lugar, en el CSS del PATCH52) */
+#galleryModal .cmp-ficha-ico { width: 42px; height: 42px; }
+#galleryModal .cmp-ficha-ico svg { width: 24px; height: 24px; }
+
+/* Envío gratis, formas de pago y los botones */
+#galleryModal .ficha-ventajas { font-size: 1.06rem; gap: 0.55rem; padding: 1rem 1.1rem; }
+#galleryModal .gallery-detail-wa, #galleryModal .gallery-detail-cart-btn, #galleryModal .gallery-detail-notify { font-size: 1rem; }
+
+/* ── 2) Comparar ── */
+.cmp-bajada { font-size: 1.1rem; }
+.cmp-sel { width: 100%; height: auto; min-height: 50px; padding: 0.35rem 12px 0.35rem 16px; border: 0; font: inherit; text-align: left;
+  -webkit-tap-highlight-color: transparent; transition: box-shadow 0.2s ease, background 0.2s ease; }
+.cmp-sel-txt { display: block; max-height: 2.4em; font-size: 0.98rem; line-height: 1.2; white-space: normal; text-wrap: balance; }
+.cmp-sel svg { width: 16px; height: 16px; transition: transform 0.25s ease; }
+.cmp-sel.abierto svg { transform: rotate(180deg); }
+@media (hover: hover) { .cmp-sel:hover { background: #fff; } }
+.cmp-nombre { font-size: 1.12rem; }
+.cmp-precio { font-size: 1.2rem; }
+.cmp-stock { font-size: 0.98rem; }
+.cmp-agotado { font-size: 0.68rem; }
+.cmp-col .cmp-agregar, .cmp-col .cmp-color { font-size: 0.92rem; }
+.cmp-col .cmp-avisar { font-size: 1.04rem; }
+.cmp-etq { font-size: 0.78rem; }
+.cmp-vals p { font-size: 1.16rem; line-height: 1.38; }
+
+/* La lista para elegir: foto entera, nombre y precio; el que está elegido, con su tilde */
+.cmp-lista { position: absolute; z-index: 6; width: min(340px, calc(100% - 16px)); overflow-y: auto; overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch; padding: 6px; border-radius: 18px; background: #FBF6EC;
+  box-shadow: 0 0 0 1px rgba(58, 36, 25, 0.1), 0 22px 54px rgba(42, 26, 16, 0.3), 0 4px 12px rgba(42, 26, 16, 0.12); transform-origin: top center; }
+@media (prefers-reduced-motion: no-preference) {
+  .cmp-lista { animation: cmpLista 0.2s cubic-bezier(0.2, 0.9, 0.3, 1); }
+}
+@keyframes cmpLista { from { opacity: 0; transform: translateY(-6px) scale(0.97); } to { opacity: 1; transform: none; } }
+.cmp-op { display: grid; grid-template-columns: 42px minmax(0, 1fr) 22px; align-items: center; column-gap: 12px; width: 100%; min-height: 64px;
+  margin: 0; padding: 5px 10px 5px 6px; border: 0; border-radius: 12px; background: none; color: var(--brown-dark); text-align: left; font: inherit;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cmp-op + .cmp-op { margin-top: 2px; }
+.cmp-op-foto { width: 42px; height: 56px; border-radius: 9px; overflow: hidden; background: #E8DCC8; }
+.cmp-op-foto img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cmp-op-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cmp-op-txt b { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.cmp-op-txt small { font-size: 1rem; font-weight: 700; line-height: 1.2; color: var(--ember-dark); }
+.cmp-op.agotado .cmp-op-txt small { color: var(--brown-light); }
+.cmp-op-tilde { display: grid; place-items: center; color: var(--ember); }
+.cmp-op-tilde svg { width: 20px; height: 20px; }
+.cmp-op.es { background: rgba(200, 170, 110, 0.22); }
+.cmp-op:focus { outline: none; }
+.cmp-op:focus-visible { box-shadow: inset 0 0 0 2px var(--ember); }
+@media (hover: hover) {
+  .cmp-op:hover { background: rgba(200, 170, 110, 0.15); }
+  .cmp-op.es:hover { background: rgba(200, 170, 110, 0.28); }
+}
+.cmp-op:active { background: rgba(200, 170, 110, 0.3); }
+
+/* Modo noche (celu y compu) */
+@media (prefers-color-scheme: dark) {
+  @media (hover: hover) { .cmp-sel:hover { background: rgba(242, 234, 216, 0.1); } }
+  .cmp-lista { background: #2A1B10; box-shadow: 0 0 0 1px rgba(212, 175, 112, 0.24), 0 22px 54px rgba(0, 0, 0, 0.6); }
+  .cmp-op-foto { background: #3A2618; }
+  .cmp-op-txt small { color: #E0874F; }
+  .cmp-op.agotado .cmp-op-txt small { color: var(--brown-light); }
+  .cmp-op.es { background: rgba(212, 175, 112, 0.16); }
+  .cmp-op-tilde { color: #E8CB92; }
+  @media (hover: hover) {
+    .cmp-op:hover { background: rgba(242, 234, 216, 0.07); }
+    .cmp-op.es:hover { background: rgba(212, 175, 112, 0.22); }
+  }
+  .cmp-op:active { background: rgba(242, 234, 216, 0.1); }
 }
 </style>
 <script>
@@ -3871,11 +4101,10 @@ html.letra-sistema .nav-wa-link svg { margin-right: 7.2px; }
         <option value="relevantes">Más relevantes</option>
         <option value="precio-asc">Menor precio</option>
         <option value="precio-desc">Mayor precio</option>
-        <option value="descuento">Mayor descuento</option>
         <option value="novedades">Novedades</option>
       </select>
       <button type="button" class="sort-btn" id="sortBtn"><small>Ordenar</small><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg><em id="sortBtnTxt" style="font-style:normal">Más relevantes</em></span></button>
-      <div class="sort-menu" id="sortMenu"><button type="button" data-v="relevantes">Más relevantes</button><button type="button" data-v="precio-asc">Menor precio</button><button type="button" data-v="precio-desc">Mayor precio</button><button type="button" data-v="descuento">Mayor descuento</button><button type="button" data-v="novedades">Novedades</button></div>
+      <div class="sort-menu" id="sortMenu"><button type="button" data-v="relevantes">Más relevantes</button><button type="button" data-v="precio-asc">Menor precio</button><button type="button" data-v="precio-desc">Mayor precio</button><button type="button" data-v="novedades">Novedades</button></div>
     </div>
     <div class="price-filter">
       <label for="priceRange" class="price-filter-label">Hasta <span id="priceRangeVal">$50.000</span></label>
@@ -6342,9 +6571,6 @@ changeQty = function (key, delta) {
    ['accesorios', head('.grid-group-title[data-group="accesorios"]'), c => grupo(c) === 'accesorios']
   ].forEach(([n, h, test]) => { if (h) bloques.push({ h, cards: allCards.filter(test) }); });
   const precio = c => Number(c.dataset.price) || 0;
-  const precioViejo = c => { const o = c.querySelector('.product-price-old'); const n = o ? Number(o.textContent.replace(/[^0-9]/g, '')) : 0; return n > precio(c) ? n : 0; };
-  const descuento = c => { const o = precioViejo(c); return o ? (o - precio(c)) / o : 0; };
-  const ahorro = c => { const a = Number(c.dataset.ahorro) || 0; if (a > 0) return a; const o = precioViejo(c); return o ? o - precio(c) : 0; };
   const key = c => { const w = c.querySelector('[data-gallery-key]'); return w ? w.dataset.galleryKey : ''; };
   // Orden automático: relevantes.json lo arma cada lunes una acción de GitHub con los clics de GoatCounter
   // (carrito x3 + ver). Solo trae el orden, sin cifras. Si no está o falla, queda el orden de RELEVANCIA.
@@ -6371,7 +6597,6 @@ changeQty = function (key, delta) {
     relevantes: (a, b) => agotado(a) - agotado(b) || relevancia(a) - relevancia(b) || base(a) - base(b),
     'precio-asc': (a, b) => precio(a) - precio(b) || base(a) - base(b),
     'precio-desc': (a, b) => precio(b) - precio(a) || base(a) - base(b),
-    descuento: (a, b) => ahorro(b) - ahorro(a) || agotado(a) - agotado(b) || descuento(b) - descuento(a) || base(a) - base(b),
     novedades: (a, b) => novedad(a) - novedad(b) || agotado(a) - agotado(b) || base(a) - base(b)
   };
   // "Más relevantes" respeta los bloques con sus títulos; el resto ordena todo junto y oculta los títulos
@@ -7162,7 +7387,7 @@ document.addEventListener('click', function (e) {
         dataSource: datos,
         index: Math.min(Math.max(0, k), datos.length - 1),
         mainClass: 'pswp--fogon pswp--ronda'
-      }, esCel.matches ? {} : enCompu(150))));
+      }, esCel.matches ? {} : enCompu(typeof window.fogonRondaMate === 'function' ? 214 : 150))));
       // Medidas reales de cada foto (las tarjetas de más abajo cargan recién cuando hace falta)
       v.addFilter('itemData', d => {
         const im = d && d.element;
@@ -7189,6 +7414,8 @@ document.addEventListener('click', function (e) {
           onInit: (el, p) => {
             const u = document.createElement('b'), c = document.createElement('span');
             el.appendChild(u); el.appendChild(c);
+            const m = typeof window.fogonRondaMate === 'function' ? window.fogonRondaMate(p) : null;
+            if (m) el.appendChild(m);
             // En el celular la frase nunca queda cortada por el borde de la foto: va debajo si entra; si no, sobre el final de la foto
             const ubicar = () => {
               const s = p.currSlide, vp = p.viewportSize;
@@ -7200,12 +7427,12 @@ document.addEventListener('click', function (e) {
               const libre = Math.max(0, Math.round(vp.y - fin));
               const pts = p.element && p.element.querySelector('.pswp__fogon-puntos');
               const tope = pts && pts.offsetHeight ? pts.getBoundingClientRect().top : vp.y - 50;
-              if (fin + 16 + u.offsetHeight + c.offsetHeight + 4 + 14 <= tope) {
+              if (fin + 16 + u.offsetHeight + c.offsetHeight + (m && !m.hidden ? m.offsetHeight + 12 : 0) + 4 + 14 <= tope) {
                 el.classList.add('pswp__fogon-pie--debajo');
                 el.style.top = Math.round(fin + 16) + 'px';
               } else el.style.setProperty('--libre', libre + 'px');
             };
-            const pintarP = () => { const d = datos[p.potentialIndex] || {}; u.textContent = d.user || ''; c.textContent = d.caption || ''; ubicar(); };
+            const pintarP = () => { const d = datos[p.potentialIndex] || {}; u.textContent = d.user || ''; c.textContent = d.caption || ''; if (m) m.pintar(d); ubicar(); };
             p.on('change', pintarP);
             p.on('fogonDestino', pintarP);
             p.on('initialZoomPan', e => { if (e.slide === p.currSlide) ubicar(); });
@@ -9509,7 +9736,7 @@ document.addEventListener('click', function (e) {
   if (!desc) return;
   const fila = document.createElement('a');
   fila.className = 'ficha-curar'; fila.id = 'fichaCurar'; fila.target = '_blank'; fila.rel = 'noopener'; fila.hidden = true;
-  fila.innerHTML = '<span class="ficha-curar-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>' +
+  fila.innerHTML = '<span class="ficha-curar-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.4 5.2v13.6L19.9 12z"/></svg></span>' +
     '<span class="ficha-curar-txt"><b></b></span><span class="ficha-curar-flecha" aria-hidden="true">›</span>';
   desc.insertAdjacentElement('afterend', fila);
   fila.addEventListener('click', () => { try { if (window.fogonTrack) window.fogonTrack('curar-video-' + (fila.dataset.tipo || '')); } catch (e) {} });
@@ -9554,35 +9781,11 @@ document.addEventListener('click', function (e) {
     ig.className = 'cart-checkout-btn cart-checkout-ig';
     ig.href = 'https://ig.me/m/fogonmates'; ig.target = '_blank'; ig.rel = 'noopener';
     ig.innerHTML = IG + 'Finalizar pedido por Instagram';
-    const NOTA = 'Por Instagram también copiamos tu pedido: si no aparece escrito en el chat, pegalo.';
-    const nota = document.createElement('p');
-    nota.className = 'cart-ig-nota'; nota.textContent = NOTA;
-    fin.after(ig); ig.after(nota);
-    const igual = () => { ig.hidden = fin.hidden; nota.hidden = fin.hidden; };
+    fin.after(ig);
+    // PATCH58: al tocarlo copia el pedido y muestra el paso «pegalo en el chat» (Instagram no deja que llegue escrito)
+    const igual = () => { ig.hidden = fin.hidden; };
     new MutationObserver(igual).observe(fin, { attributes: true, attributeFilter: ['hidden'] });
     igual();
-    function aMano(t) {
-      const a = document.createElement('textarea');
-      a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
-      document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length);
-      let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-      a.remove();
-      return ok;
-    }
-    ig.addEventListener('click', e => {
-      const msg = pedidoTexto();
-      if (!msg) { e.preventDefault(); return; }
-      ig.href = 'https://ig.me/m/fogonmates?text=' + encodeURIComponent(msg);
-      if (!aMano(msg) && navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(() => {});
-      contar('ig-pedido-carrito');
-      nota.textContent = '✓ Pedido copiado. Si no aparece escrito, en el chat mantené apretado y tocá «Pegar».';
-      nota.classList.add('ok');
-    });
-    const abrirAntes = window.openCart;
-    if (typeof abrirAntes === 'function') window.openCart = function () {
-      nota.textContent = NOTA; nota.classList.remove('ok');
-      return abrirAntes.apply(this, arguments);
-    };
   }
 
   // 3) Movimiento suave: al cambiar de pestaña, de tipo u ordenar, los productos se acomodan deslizándose
@@ -10075,7 +10278,9 @@ document.addEventListener('click', function (e) {
       vaquita_ranchero: ['Madera de algarrobo', '', '', 'Incorporada', 'Mediano a grande', 'Pintada a mano, clavos de acero inspirados en la Cruz del Sur']
     };
     const FILAS = [['Material', '—'], ['Virola', 'Sin virola'], ['Guarda', 'Sin guarda'], ['Base', '—'], ['Tamaño', '—'], ['Detalle', '—']];
-    const ICONO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4.5" width="7.5" height="15" rx="2"/><rect x="13.5" y="4.5" width="7.5" height="15" rx="2"/></svg>';
+    const ICONO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M12 3.5V20M8.5 20h7M5 6.5h14"/><path d="M5 6.5 2.6 13M5 6.5 7.4 13M19 6.5l-2.4 6.5M19 6.5l2.4 6.5"/>' +
+      '<path d="M2.4 13a2.6 2.6 0 0 0 5.2 0zM16.4 13a2.6 2.6 0 0 0 5.2 0z"/></svg>';
     const ABRE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
     const CRUZ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
     const dinero = n => '$' + Math.round(n).toLocaleString('es-AR');
@@ -10144,7 +10349,10 @@ document.addEventListener('click', function (e) {
       return out.slice(0, 3);
     }
 
+    // PATCH59: lo último que se pintó (para armar la lista de cada columna) y la lista abierta
+    var cmpUlt = null, cmpAbierta = null;
     function pintar() {
+      cerrarLista(true);
       const lista = mates(), porBase = {};
       lista.forEach(m => { porBase[m.base] = m; });
       sel = sel.filter(b => porBase[b]);
@@ -10160,11 +10368,9 @@ document.addEventListener('click', function (e) {
       inner.style.setProperty('--cmp-k', conAviso ? '5' : '4');
       // Arriba: qué mate va en cada columna (queda a la vista al bajar)
       cajaElegir.innerHTML = cols.map((c, j) =>
-        '<label class="cmp-sel"><span class="cmp-sel-txt">' + esc(c.i.nombre) + '</span>' + ABRE +
-        '<select aria-label="Mate ' + (j + 1) + '" data-col="' + j + '">' +
-          lista.map(m => '<option value="' + esc(m.base) + '"' + (m.base === c.m.base ? ' selected' : '') + '>' +
-            esc(datos[m.base].nombre) + (datos[m.base].n === 0 ? ' · Agotado' : '') + '</option>').join('') +
-        '</select></label>').join('');
+        '<button type="button" class="cmp-sel" data-col="' + j + '" aria-haspopup="listbox" aria-expanded="false" aria-label="Cambiar el mate ' + (j + 1) +
+        ' (ahora: ' + esc(c.i.nombre) + ')"><span class="cmp-sel-txt">' + esc(c.i.nombre) + '</span>' + ABRE + '</button>').join('');
+      cmpUlt = { lista, datos, N };
       // Foto entera, nombre, precio y botón
       cajaCabeza.innerHTML = cols.map(c => {
         const i = c.i, agotado = i.n === 0, av = aviso(i);
@@ -10188,15 +10394,108 @@ document.addEventListener('click', function (e) {
       }).join('');
     }
 
-    cajaElegir.addEventListener('change', e => {
-      const s = e.target.closest ? e.target.closest('select') : null;
-      if (!s) return;
-      const j = Number(s.dataset.col), nuevo = s.value, viejo = sel[j], otra = sel.indexOf(nuevo);
+    function elegir(j, nuevo) {
+      const viejo = sel[j], otra = sel.indexOf(nuevo);
+      if (!nuevo || nuevo === viejo) return;
       if (otra >= 0 && otra !== j) sel[otra] = viejo; // si ya estaba en otra columna, se cambian de lugar
       sel[j] = nuevo;
       pintar();
       contar('comparar-elige-' + nuevo);
+    }
+    // La lista para elegir cada mate (PATCH59; Tomás, 14/12: el selector del sistema «se mete como si dijera un Word 2007»).
+    // Baja de su botón, con la foto entera, el nombre y el precio de cada mate; el que está elegido lleva su tilde.
+    const TILDE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"/></svg>';
+    const enfocar = el => { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } };
+    function cerrarLista(sinFoco) {
+      const a = cmpAbierta;
+      if (!a) return;
+      cmpAbierta = null;
+      a.lista.remove();
+      a.btn.classList.remove('abierto'); a.btn.setAttribute('aria-expanded', 'false');
+      if (!sinFoco && a.btn.isConnected) enfocar(a.btn);
+    }
+    function abrirLista(btn) {
+      const u = cmpUlt, j = Number(btn.dataset.col);
+      if (!u) return;
+      const actual = sel[j];
+      const lista = document.createElement('div');
+      lista.className = 'cmp-lista'; lista.setAttribute('role', 'listbox'); lista.setAttribute('aria-label', 'Elegí el mate ' + (j + 1));
+      lista.innerHTML = u.lista.map(m => {
+        const d = u.datos[m.base], es = m.base === actual, ag = d.n === 0;
+        return '<button type="button" class="cmp-op' + (es ? ' es' : '') + (ag ? ' agotado' : '') + '" role="option" aria-selected="' + es +
+          '" data-b="' + esc(m.base) + '"><span class="cmp-op-foto">' + foto(d.src, '') + '</span>' +
+          '<span class="cmp-op-txt"><b>' + esc(d.nombre) + '</b><small>' + (ag ? 'Agotado · ' : '') + dinero(d.precio) + '</small></span>' +
+          '<span class="cmp-op-tilde">' + (es ? TILDE : '') + '</span></button>';
+      }).join('');
+      // Deslizar dentro de la lista la recorre y no cierra la hoja
+      lista.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
+      cajaElegir.appendChild(lista);
+      cmpAbierta = { lista, btn, j };
+      btn.classList.add('abierto'); btn.setAttribute('aria-expanded', 'true');
+      // Debajo de su botón: la primera columna hacia la derecha, la última hacia la izquierda y la del medio centrada
+      const cr = cajaElegir.getBoundingClientRect(), br = btn.getBoundingClientRect(), w = lista.offsetWidth;
+      let x = br.left - cr.left;
+      if (u.N > 1 && j === u.N - 1) x = br.right - cr.left - w;
+      else if (j > 0) x = br.left - cr.left + (br.width - w) / 2;
+      x = Math.max(8, Math.min(x, cr.width - w - 8));
+      lista.style.left = Math.round(x) + 'px';
+      lista.style.top = Math.round(br.bottom - cr.top + 6) + 'px';
+      const abajo = Math.min(inner.getBoundingClientRect().bottom, window.innerHeight);
+      lista.style.maxHeight = Math.max(200, Math.min(440, Math.floor(abajo - br.bottom - 18))) + 'px';
+      const esta = lista.querySelector('.cmp-op.es') || lista.querySelector('.cmp-op');
+      if (esta) {
+        // Arranca desde arriba; solo baja si el elegido quedaría escondido
+        const tapado = esta.offsetTop + esta.offsetHeight + 6 > lista.clientHeight;
+        lista.scrollTop = tapado ? Math.max(0, esta.offsetTop - (lista.clientHeight - esta.offsetHeight) / 2) : 0;
+        enfocar(esta);
+      }
+    }
+    cajaElegir.addEventListener('click', e => {
+      const op = e.target.closest ? e.target.closest('.cmp-op') : null;
+      if (op) {
+        if (!cmpAbierta) return;
+        const j = cmpAbierta.j;
+        cerrarLista(true);
+        elegir(j, op.dataset.b);
+        const b = cajaElegir.querySelector('.cmp-sel[data-col="' + j + '"]');
+        if (b) enfocar(b);
+        return;
+      }
+      const btn = e.target.closest ? e.target.closest('.cmp-sel') : null;
+      if (!btn) return;
+      const ya = cmpAbierta && cmpAbierta.btn === btn;
+      cerrarLista(true);
+      if (!ya) abrirLista(btn);
     });
+    // Teclado: flechas para moverse, Enter para elegir y Esc para cerrar la lista (sin cerrar la comparación)
+    cajaElegir.addEventListener('keydown', e => {
+      if (!cmpAbierta) {
+        const b = e.target.closest ? e.target.closest('.cmp-sel') : null;
+        if (b && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); abrirLista(b); }
+        return;
+      }
+      if (e.key === 'Tab') { cerrarLista(true); return; }
+      const L = cmpAbierta.lista, ops = Array.prototype.slice.call(L.querySelectorAll('.cmp-op'));
+      const i = ops.indexOf(document.activeElement);
+      const k = e.key === 'ArrowDown' ? Math.min(ops.length - 1, i + 1) : e.key === 'ArrowUp' ? Math.max(0, i - 1)
+        : e.key === 'Home' ? 0 : e.key === 'End' ? ops.length - 1 : -1;
+      if (k < 0 || !ops[k]) return;
+      e.preventDefault();
+      const op = ops[k];
+      enfocar(op);
+      if (op.offsetTop < L.scrollTop) L.scrollTop = op.offsetTop - 6;
+      else if (op.offsetTop + op.offsetHeight > L.scrollTop + L.clientHeight) L.scrollTop = op.offsetTop + op.offsetHeight - L.clientHeight + 6;
+    });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && cmpAbierta) { e.preventDefault(); e.stopImmediatePropagation(); cerrarLista(); }
+    }, true);
+    // Tocar o hacer clic afuera la cierra
+    document.addEventListener('pointerdown', e => {
+      if (!cmpAbierta) return;
+      const t = e.target;
+      if (cmpAbierta.lista.contains(t) || cmpAbierta.btn.contains(t)) return;
+      cerrarLista(true);
+    }, true);
     cajaCabeza.addEventListener('click', e => {
       const b = e.target.closest ? e.target.closest('[data-a]') : null, col = b && b.closest('.cmp-col');
       if (!col) return;
@@ -10215,7 +10514,7 @@ document.addEventListener('click', function (e) {
       pintar();
       modal.classList.add('open');
     };
-    window.cerrarComparar = function () { modal.classList.remove('open'); };
+    window.cerrarComparar = function () { cerrarLista(true); modal.classList.remove('open'); };
     // Sube desde abajo, se cierra deslizando, con la X, con Esc o con Atrás (igual que el carrito)
     window.fogonHoja('compararModal', 'abrirComparar', 'cerrarComparar', 'comparar');
     modal.addEventListener('click', e => { if (e.target === modal) window.cerrarComparar(); });
@@ -10231,7 +10530,7 @@ document.addEventListener('click', function (e) {
       const material = mat.split(/, (?:con|trabajado)\b/)[0];
       const segundo = vir ? (gua ? 'Virola y guarda de ' : 'Virola de ') + vir.toLowerCase()
         : det ? det.split(',')[0] : 'Base ' + bas.split(',')[0].toLowerCase();
-      return [material, segundo, tam].filter(Boolean).join(' · ');
+      return [material, segundo, tam].filter(Boolean).join('\u00a0· ');
     }
 
     // ── En la ficha de cada mate: «Comparar con otro mate», con sus datos clave abajo ──
@@ -10422,6 +10721,221 @@ document.addEventListener('click', function (e) {
       });
       contar('pago-otra-forma');
     });
+  })();
+})();
+</script>
+<script>
+/* ── PATCH58 (14/12): pedido por Instagram en dos pasos, «Su mate» en la Ronda y «¡Volvió!» ── */
+(function () {
+  const contar = n => { try { if (window.fogonTrack) window.fogonTrack(n); } catch (e) {} };
+
+  // ── 1) PEDIDO POR INSTAGRAM: Instagram no deja que el mensaje llegue escrito (solo WhatsApp lo permite). Al tocar
+  // «Finalizar por Instagram» el pedido se copia y aparece este paso: cómo pegarlo en el chat, con una animación corta.
+  (function () {
+    const ig = document.querySelector('#cartPie .cart-checkout-ig') || document.querySelector('.cart-checkout-ig');
+    if (!ig || typeof pedidoTexto !== 'function') return;
+    const CLAVE = 'fogon_pedido_wa';
+    const leer = () => { try { return JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch (e) { return null; } };
+    const compu = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+    const mac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || '') || /Mac OS X|Macintosh/.test(navigator.userAgent || '');
+    const ICONO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>' +
+      '<circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>';
+    const AVION = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.2 13.8M21 3l-6.8 18-4-7.2L3 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+    const CRUZ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
+    const teclas = mac ? '<kbd class="igp-k">⌘</kbd><kbd class="igp-k">V</kbd>' : '<kbd class="igp-k">Ctrl</kbd><kbd class="igp-k">V</kbd>';
+    const pasos = compu
+      ? ['Hacé clic donde dice «Mensaje…»', 'Pegalo con ' + teclas, 'Mandalo con <kbd class="igp-k">Enter</kbd>']
+      : ['Mantené apretado donde dice «Mensaje…»', 'Tocá <span class="igp-pill">Pegar</span>', 'Tocá <span class="igp-mini">' + AVION + '</span> para mandarlo'];
+    const modal = document.createElement('div');
+    modal.className = 'cart-modal igp-modal'; modal.id = 'igModal';
+    modal.setAttribute('aria-label', 'Mandar el pedido por Instagram');
+    modal.innerHTML =
+      '<div class="cart-inner igp-inner">' +
+        '<button class="cart-close" type="button" aria-label="Cerrar">' + CRUZ + '</button>' +
+        '<h3 class="cart-title igp-titulo">Tu pedido ya está copiado</h3>' +
+        '<div class="igp-demo" aria-hidden="true">' +
+          '<div class="igp-cabeza"><span class="igp-avatar"></span>fogonmates</div>' +
+          '<div class="igp-burbuja">Hola Fogón! Quiero hacer este pedido:</div>' +
+          (compu ? '<span class="igp-menu igp-teclas">' + teclas + '</span>' : '<span class="igp-menu">Pegar</span>') +
+          '<div class="igp-barra"><span class="igp-campo"><i class="igp-ph">Mensaje…</i><i class="igp-txt">Hola Fogón! Quiero hacer este pedido:</i></span>' +
+            '<span class="igp-enviar">' + AVION + '</span></div>' +
+          '<span class="igp-dedo"></span>' +
+        '</div>' +
+        '<p class="igp-bajada"></p>' +
+        '<ol class="igp-pasos">' + pasos.map((t, i) => '<li><span class="igp-n">' + (i + 1) + '</span><span>' + t + '</span></li>').join('') + '</ol>' +
+        '<div class="igp-copia" hidden><textarea class="igp-texto" readonly rows="5" aria-label="Tu pedido"></textarea>' +
+          '<button type="button" class="igp-copiar">Copiar pedido</button></div>' +
+        '<a class="cart-checkout-btn cart-checkout-ig igp-abrir" href="https://ig.me/m/fogonmates" target="_blank" rel="noopener">' + ICONO + 'Abrir el chat de Instagram</a>' +
+      '</div>';
+    document.body.appendChild(modal);
+    const titulo = modal.querySelector('.igp-titulo'), bajada = modal.querySelector('.igp-bajada');
+    const caja = modal.querySelector('.igp-copia'), area = modal.querySelector('.igp-texto'), abrir = modal.querySelector('.igp-abrir');
+    window.abrirPasoIg = function () { modal.classList.add('open'); };
+    window.cerrarPasoIg = function () { modal.classList.remove('open'); };
+    // La misma animación, el deslizar para cerrar y el botón Atrás que el carrito
+    if (typeof window.fogonHoja === 'function') window.fogonHoja('igModal', 'abrirPasoIg', 'cerrarPasoIg', 'instagram');
+    modal.addEventListener('click', e => { if (e.target === modal) window.cerrarPasoIg(); });
+    modal.querySelector('.cart-close').addEventListener('click', () => window.cerrarPasoIg());
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) window.cerrarPasoIg(); });
+
+    function aMano(t) {
+      const a = document.createElement('textarea');
+      a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;';
+      document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length);
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      a.remove();
+      return ok;
+    }
+    function conApi(t) {
+      if (!(navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText)) return Promise.resolve(false);
+      try { return navigator.clipboard.writeText(t).then(() => true, () => false); } catch (e) { return Promise.resolve(false); }
+    }
+    function estado(copiado) {
+      modal.classList.toggle('copiado', copiado);
+      titulo.textContent = copiado ? 'Tu pedido ya está copiado' : 'Copiá tu pedido';
+      bajada.textContent = copiado ? 'Instagram no deja que el mensaje llegue escrito. Cuando se abra el chat:'
+        : 'Instagram no deja que el mensaje llegue escrito. Copialo con este botón y, cuando se abra el chat:';
+      caja.hidden = copiado;
+    }
+    ig.addEventListener('click', e => {
+      e.preventDefault();
+      const msg = pedidoTexto();
+      if (!msg) return;
+      // «¿Ya mandaste el pedido?» se anota recién cuando abre el chat de verdad (botón de abajo)
+      try { const v = leer(); if (v && v.c === 'ig') localStorage.removeItem(CLAVE); } catch (err) {}
+      area.value = msg;
+      const ok = aMano(msg);
+      estado(ok);
+      if (!ok) conApi(msg).then(r => { if (r) estado(true); });
+      window.abrirPasoIg();
+      contar('ig-pedido-carrito');
+    });
+    abrir.addEventListener('click', () => {
+      const msg = pedidoTexto() || area.value;
+      if (msg && !aMano(msg)) conApi(msg);
+      contar('ig-abrir-chat');
+    });
+    modal.querySelector('.igp-copiar').addEventListener('click', () => {
+      area.focus(); area.select(); area.setSelectionRange(0, area.value.length);
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      if (ok) estado(true); else conApi(area.value).then(r => { if (r) estado(true); });
+    });
+    // Al volver de Instagram después de un rato, el paso se va solo y aparece «¿Ya mandaste el pedido?»
+    const alVolver = () => {
+      if (!modal.classList.contains('open')) return;
+      const v = leer();
+      if (v && v.c === 'ig' && Date.now() - v.t >= 5000) window.cerrarPasoIg();
+    };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') alVolver(); });
+    window.addEventListener('pageshow', e => { if (e.persisted) alVolver(); });
+  })();
+
+  // ── 5) RONDA: en el visor, debajo de la frase de cada fogonero, «Su mate: … Ver» abre la ficha de ese modelo ──
+  const RONDA_MATE = {
+    'ronda_rama_nunez.jpeg': 'imperial_premium',
+    'ronda_santivillagarcia.jpeg': 'torpedo',
+    'ronda_tomyandress.jpeg': 'criollo_calabaza',
+    'ronda_agustina_palermo.jpeg': 'torpedo',
+    'ronda_valendevanna.jpeg': 'imperial_cuero_crudo',
+    'ronda_mariagrigera.jpeg': 'camionero_clasico',
+    'ronda_jenerik_b.jpeg': 'imperial_premium',
+    'ronda_vickabossi.jpeg': 'criollo_calabaza'
+  };
+  const nombreDe = k => {
+    const w = document.querySelector('.products-grid .product-img-wrap[data-gallery-key="' + k + '"]');
+    const n = w && w.closest('.product-card') && w.closest('.product-card').querySelector('.product-name');
+    return n ? n.textContent.trim() : '';
+  };
+  window.fogonRondaMate = function (p) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ronda-mate'; b.hidden = true;
+    b.innerHTML = '<small>Su mate</small><strong></strong><em>Ver<span aria-hidden="true">›</span></em>';
+    // El visor no tiene que tomar este toque como un deslizar de la foto
+    ['pointerdown', 'mousedown', 'touchstart'].forEach(n => b.addEventListener(n, e => e.stopPropagation(), { passive: true }));
+    b.pintar = d => {
+      const src = String((d && d.src) || '').split('/').pop();
+      const k = RONDA_MATE[src], nombre = k ? nombreDe(k) : '';
+      b.hidden = !nombre;
+      if (!nombre) return;
+      b.dataset.key = k;
+      b.querySelector('strong').textContent = nombre;
+      b.setAttribute('aria-label', 'Su mate: ' + nombre + '. Ver');
+    };
+    b.addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      const k = b.dataset.key;
+      if (!k || typeof window.openProductDetail !== 'function') return;
+      contar('ronda-su-mate-' + k);
+      let hecho = false;
+      const ir = () => { if (hecho) return; hecho = true; try { window.openProductDetail(k); } catch (err) {} };
+      // Primero la foto vuelve a su tarjeta y enseguida sube la ficha del mate
+      try { p.on('destroy', () => setTimeout(ir, 40)); p.close(); } catch (err) { ir(); }
+      setTimeout(ir, 1000);
+    });
+    return b;
+  };
+
+  // ── 7) «¡VOLVIÓ!»: si alguien tocó «Avisame cuando vuelva» y otro día ya hay stock, la foto de ese producto se lo dice.
+  // Queda solo en su celu (nadie más lo ve) y el aviso por WhatsApp sigue igual. Se va al agregarlo al carrito o a los 10 días.
+  (function () {
+    const CLAVE = 'fogon_avisame', DIA = 864e5;
+    const leer = () => {
+      try { const v = JSON.parse(localStorage.getItem(CLAVE) || '[]'); return Array.isArray(v) ? v.filter(x => x && typeof x.k === 'string' && x.t > 0) : []; }
+      catch (e) { return []; }
+    };
+    const guardar = v => { try { if (v.length) localStorage.setItem(CLAVE, JSON.stringify(v)); else localStorage.removeItem(CLAVE); } catch (e) {} };
+    let fichaKey = '';
+    const fichaAntes = window.openProductDetail;
+    if (typeof fichaAntes === 'function') window.openProductDetail = function (key) { fichaKey = String(key || ''); return fichaAntes.apply(this, arguments); };
+    function claveDe(nombre) {
+      nombre = String(nombre || '').trim();
+      if (!nombre) return null;
+      const ficha = document.getElementById('galleryModal'), nf = document.getElementById('galleryDetailName');
+      if (fichaKey && ficha && ficha.classList.contains('open') && nf && nf.textContent.trim() === nombre) return fichaKey;
+      const tarjetas = document.querySelectorAll('.products-grid .product-card');
+      for (let i = 0; i < tarjetas.length; i++) {
+        const n = tarjetas[i].querySelector('.product-name');
+        if (n && n.textContent.trim() === nombre && typeof cardKey === 'function') return cardKey(tarjetas[i]);
+      }
+      return null;
+    }
+    const avisarAntes = window.avisameCuandoVuelva;
+    if (typeof avisarAntes === 'function') window.avisameCuandoVuelva = function (nombre) {
+      try {
+        const k = claveDe(nombre);
+        if (k) { const v = leer().filter(x => x.k !== k); v.unshift({ k, t: Date.now() }); guardar(v.slice(0, 20)); }
+      } catch (e) {}
+      return avisarAntes.apply(this, arguments);
+    };
+    function pintar() {
+      const ahora = Date.now(), lista = leer();
+      const carro = {}; (typeof CART !== 'undefined' && Array.isArray(CART) ? CART : []).forEach(i => { carro[i.key] = 1; });
+      let cambio = false;
+      const mostrar = {};
+      const quedan = lista.filter(x => {
+        if (ahora - x.t > 120 * DIA || (x.v && ahora - x.v > 10 * DIA) || carro[x.k]) { cambio = true; return false; }
+        const n = typeof stockFor === 'function' ? stockFor(x.k) : null;
+        if (n > 0) {
+          if (!x.v) { x.v = ahora; cambio = true; contar('volvio-' + x.k); }
+          mostrar[x.k] = 1;
+        }
+        return true;
+      });
+      if (cambio) guardar(quedan);
+      document.querySelectorAll('.products-grid .product-img-wrap[data-gallery-key]').forEach(w => {
+        let s = w.querySelector(':scope > .volvio');
+        if (!mostrar[w.dataset.galleryKey]) { if (s) s.remove(); return; }
+        if (!s) { s = document.createElement('span'); s.className = 'volvio'; s.textContent = '¡Volvió!'; w.appendChild(s); }
+      });
+    }
+    ['applyStockToCards', 'renderCart'].forEach(fn => {
+      const antes = window[fn];
+      if (typeof antes === 'function') window[fn] = function () { const r = antes.apply(this, arguments); try { pintar(); } catch (e) {} return r; };
+    });
+    // El 4 patas y la canasta cambian de clave al elegir el color
+    const grilla = document.querySelector('.products-grid');
+    if (grilla) new MutationObserver(() => { try { pintar(); } catch (e) {} }).observe(grilla, { subtree: true, attributes: true, attributeFilter: ['data-gallery-key'] });
+    try { pintar(); } catch (e) {}
   })();
 })();
 </script>
