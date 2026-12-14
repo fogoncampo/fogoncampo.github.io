@@ -3697,16 +3697,6 @@ html.letra-sistema .nav-wa-link svg { margin-right: 7.2px; }
 }
 @media (prefers-reduced-motion: reduce) { .nav-hamburger span, .nav-hamburger.open span { transition: none; } }
 
-/* 4) Formas de pago: debajo de «Pagar con transferencia», explicado; «Otra forma de pago» te deja acá (antes te mandaba arriba) */
-.pago-otras { margin: 0.6rem 0 0; padding: 0.4rem 0.6rem; border-radius: 12px; font-size: 0.88rem; line-height: 1.4; text-align: center;
-  color: var(--text-mid); text-wrap: balance; transition: background-color 0.5s ease, box-shadow 0.5s ease; }
-.pago-otras b { color: var(--brown-dark); font-weight: 700; }
-.pago-transf-btn[hidden] ~ .pago-otras { display: none; }
-.pago-otras.brilla { background: rgba(200, 170, 110, 0.2); box-shadow: 0 0 0 1.5px rgba(200, 170, 110, 0.7); transition: none; }
-@media (prefers-color-scheme: dark) {
-  .pago-otras b { color: #F2EAD8; }
-  .pago-otras.brilla { background: rgba(212, 175, 112, 0.14); box-shadow: 0 0 0 1.5px rgba(212, 175, 112, 0.55); }
-}
 /* ── PATCH58 (14/12) ── */
 /* 1) Pedido por Instagram: el pedido se copia y este paso muestra cómo pegarlo en el chat */
 .igp-modal { z-index: 535; }
@@ -3938,6 +3928,59 @@ kbd.igp-k { display: inline-grid; place-items: center; min-width: 1.7em; height:
   }
   .cmp-op:active { background: rgba(242, 234, 216, 0.1); }
 }
+/* ── PATCH60 (14/12): carrito más grande y las formas de pago a la vista ── */
+/* 1) Cada producto del carrito: la foto entera (3:4) y el nombre, el precio y la cantidad más grandes */
+#cartModal .cart-item img { width: 66px; height: 88px; object-fit: contain; border-radius: 12px; }
+#cartModal .cart-item img.cargada { background: #E8DCC8; }
+#cartModal .cart-item-mover { gap: 1rem; padding: 0.85rem 0; }
+#cartModal .cart-item-name { font-size: 1.15rem; line-height: 1.25; text-wrap: balance; }
+#cartModal .cart-item-price { margin-top: 0.2rem; font-size: 1.06rem; font-weight: 700; }
+#cartModal .cart-item-qty { gap: 0.65rem; margin-top: 0.5rem; }
+#cartModal .cart-qty-btn { width: 38px; height: 38px; font-size: 1.25rem; }
+#cartModal .cart-item-qty > span { min-width: 1.1em; text-align: center; font-size: 1.15rem; font-weight: 700; color: var(--brown-dark); }
+#cartModal .cart-item-remove { font-size: 1rem; }
+/* 2) El resto del carrito, también más fácil de leer */
+#cartModal .regalo46-txt b { font-size: 1.12rem; }
+#cartModal .regalo46-txt small { font-size: 0.98rem; line-height: 1.35; }
+#cartModal .cart-discount-msg { font-size: 0.92rem; }
+#cartModal .cart-discount-note { font-size: 0.86rem; }
+#cartModal .cart-total-row:not(.final) { font-size: 1.02rem; }
+#cartModal .cart-envio-msg { font-size: 1rem; }
+#cartModal .pie-envio-txt { font-size: 0.98rem; }
+#cartModal .pie-btn-txt small { font-size: 0.84rem; }
+#cartModal .pago-transf-monto { font-size: 1.12rem; }
+#cartModal .pago-transf-monto b { font-size: 1.42rem; }
+#cartModal .pago-transf-nota, #cartModal .pago-transf-envio { font-size: 1rem; }
+/* 3) Formas de pago: las dos a la vista; la elegida se marca y abajo dice cómo seguir (crece y se achica suave) */
+.pago-titulo { margin: 0 0 0.65rem; text-align: center; font-family: 'Playfair Display', serif; font-size: 1.18rem; font-weight: 700; color: var(--brown-dark); }
+.pago-formas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+.pago-forma { min-width: 0; min-height: 88px; margin: 0; padding: 0.75rem 0.2rem 0.65rem; border-radius: 16px; border: 1px solid rgba(58, 36, 25, 0.16);
+  background: rgba(255, 255, 255, 0.55); color: var(--brown-dark); cursor: pointer; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 0.4rem; font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 4.5vw, 1.14rem); font-weight: 700; line-height: 1.1;
+  text-align: center; text-wrap: balance; -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease; }
+.pago-forma svg { width: 28px; height: 28px; flex: none; color: #8A6A2E; transition: color 0.25s ease; }
+.pago-forma:active { transform: scale(0.96); }
+.pago-forma.es { background: var(--brown-dark); color: var(--cream); border-color: var(--brown-dark); box-shadow: 0 6px 18px rgba(58, 36, 25, 0.22); }
+.pago-forma.es svg { color: var(--gold-light); }
+@media (hover: hover) { .pago-forma:not(.es):hover { background: rgba(255, 255, 255, 0.85); border-color: rgba(58, 36, 25, 0.28); } }
+.pago-forma:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.pago-detalle { display: flow-root; }
+.pago-detalle > div { margin-top: 0.75rem; }
+.pago-otra { padding: 1rem 1.05rem; border-radius: 18px; background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(58, 36, 25, 0.14);
+  animation: pagoAparece 0.32s cubic-bezier(0.32, 0.72, 0, 1); }
+.pago-otra-txt { margin: 0; text-align: center; font-size: 1.08rem; line-height: 1.45; color: var(--text-mid); text-wrap: balance; }
+.pago-otra-txt b { color: var(--brown-dark); }
+@media (prefers-reduced-motion: reduce) { .pago-forma { transition: none; } .pago-otra, .pago-transf-panel { animation: none; } }
+@media (prefers-color-scheme: dark) {
+  #cartModal .cart-item img.cargada { background: #3A2618; }
+  .pago-forma { background: rgba(242, 234, 216, 0.05); border-color: rgba(212, 175, 112, 0.22); }
+  .pago-forma svg { color: #D4AF70; }
+  .pago-forma.es { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+  .pago-forma.es svg { color: #8A6A2E; }
+  .pago-otra { background: rgba(242, 234, 216, 0.04); border-color: rgba(212, 175, 112, 0.2); }
+}
+@media (prefers-color-scheme: dark) and (hover: hover) { .pago-forma:not(.es):hover { background: rgba(242, 234, 216, 0.1); } }
 </style>
 <script>
 /* PATCH55 (7): si en el iPhone tenés la letra más grande (Ajustes > Pantalla y brillo > Tamaño del texto), la web también.
@@ -5760,6 +5803,7 @@ function pedidoTexto() {
   }
   const finalPedido = (appliedCoupon && base > 0 && base >= appliedCoupon.min) ? subtotal - base * appliedCoupon.pct / 100 : subtotal;
   msg += (window.fogonLineaEnvio ? window.fogonLineaEnvio(finalPedido) : envioInfo(finalPedido).gratis ? '\nEnvío: gratis a sucursal (pedido desde ' + fmtMoney(ENVIO_GRATIS_MIN) + ')' : '\nEnvío: a calcular');
+  if (typeof window.fogonPago === 'function') msg += window.fogonPago();
   if (typeof window.fogonRegalo === 'function') msg += window.fogonRegalo();
   return msg;
 }
@@ -7981,7 +8025,7 @@ document.addEventListener('click', function (e) {
   }
   window.fogonToque = toque;
   document.addEventListener('click', e => {
-    const b = e.isTrusted && e.target && e.target.closest ? e.target.closest('.add-to-cart-btn, .gallery-detail-cart-btn, .cat-btn, .sorteo-tab, .color-chip, .cart-qty-btn, .alias-copiar, .pago-transf-btn, .cart-deshacer-btn') : null;
+    const b = e.isTrusted && e.target && e.target.closest ? e.target.closest('.add-to-cart-btn, .gallery-detail-cart-btn, .cat-btn, .sorteo-tab, .color-chip, .cart-qty-btn, .alias-copiar, .pago-forma, .cart-deshacer-btn') : null;
     if (!b || b.disabled || b.classList.contains('active') || b.classList.contains('no-more-stock') || b.classList.contains('cart-qty-max')) return;
     toque();
   }, true);
@@ -8258,20 +8302,28 @@ document.addEventListener('click', function (e) {
     if (!fin || typeof cartSubtotal !== 'function' || typeof fmtMoney !== 'function') return;
     const caja = document.createElement('div');
     caja.className = 'pago-transf';
+    // PATCH60 (14/12): las formas de pago a la vista (antes «Pagar con transferencia» y, adentro, «Otra forma de pago»)
+    const FORMA = (k, nombre, dibujo) => '<button type="button" class="pago-forma" data-forma="' + k + '" aria-pressed="false" aria-controls="pagoDetalle">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      dibujo + '</svg><span>' + nombre + '</span></button>';
     caja.innerHTML =
-      '<button type="button" class="pago-transf-btn" aria-expanded="false" aria-controls="pagoTransfPanel">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18M12 3l9 5H3l9-5z"/></svg><span>Pagar con transferencia</span></button>' +
+      '<p class="pago-titulo" id="pagoTitulo">¿Cómo vas a pagar?</p>' +
+      '<div class="pago-formas" role="group" aria-labelledby="pagoTitulo">' +
+        FORMA('transferencia', 'Transferencia o Mercado Pago', '<path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18M12 3l9 5H3l9-5z"/>') +
+        FORMA('efectivo', 'Efectivo', '<rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.7"/><path d="M6.2 12h.01M17.8 12h.01"/>') +
+      '</div>' +
+      '<div class="pago-detalle" id="pagoDetalle">' +
       '<div class="pago-transf-panel" id="pagoTransfPanel" hidden>' +
-        '<div class="pago-transf-cab"><b>Pago con transferencia</b><button type="button" class="pago-transf-volver">Otra forma de pago</button></div>' +
         '<p class="pago-transf-monto">Transferí <b class="pago-monto"></b> a este alias:</p>' +
         '<div class="alias-caja"><span class="alias-texto">' + ALIAS + '</span><button type="button" class="alias-copiar">Copiar</button></div>' +
-        '<p class="pago-transf-nota">Cuenta en Brubank. Podés transferir desde cualquier banco o billetera.</p>' +
+        '<p class="pago-transf-nota">Cuenta en Brubank. Podés transferir desde cualquier banco, billetera o Mercado Pago.</p>' +
         '<p class="pago-transf-envio"></p>' +
         '<button type="button" class="cart-checkout-btn pago-transf-listo">' + WA + 'Ya transferí · Avisar por WhatsApp</button>' +
+      '</div>' +
+      '<div class="pago-otra" hidden><p class="pago-otra-txt"></p></div>' +
       '</div>';
     fin.parentNode.insertBefore(caja, fin);
-    const btn = caja.querySelector('.pago-transf-btn'), panel = caja.querySelector('.pago-transf-panel');
+    const panel = caja.querySelector('.pago-transf-panel');
     const monto = caja.querySelector('.pago-monto'), envio = caja.querySelector('.pago-transf-envio');
     const copiarBtn = caja.querySelector('.alias-copiar'), listo = caja.querySelector('.pago-transf-listo');
     const conCupon = () => { const b = couponBase(); return !!(appliedCoupon && b > 0 && b >= appliedCoupon.min); };
@@ -8282,21 +8334,62 @@ document.addEventListener('click', function (e) {
       envio.textContent = envioInfo(f).sinEnvio ? '🎁 La tarjeta de regalo llega por WhatsApp: no hace falta envío.' : envioInfo(f).gratis ? '🎉 Ya incluye el envío gratis a sucursal de Correo Argentino.'
         : '📦 El envío se paga aparte: te lo pasamos por WhatsApp.';
     }
-    function abrir(si, enfocar) {
-      panel.hidden = !si; btn.hidden = si; fin.hidden = si;
-      btn.setAttribute('aria-expanded', si ? 'true' : 'false');
-      if (!si) return;
-      pintar();
-      const hoja = panel.closest('.cart-inner');
+    // «Transferencia o Mercado Pago» abre el alias (y esconde los botones de abajo: el panel tiene el suyo). Efectivo dice
+    // cómo seguir y queda anotado en el pedido. La caja de abajo crece, cambia y se achica suave, sin saltos.
+    const formas = Array.prototype.slice.call(caja.querySelectorAll('.pago-forma'));
+    const detalle = caja.querySelector('.pago-detalle'), otra = caja.querySelector('.pago-otra'), otraTxt = caja.querySelector('.pago-otra-txt');
+    const OTRA = {
+      efectivo: 'Tocá <b>Finalizar por WhatsApp o Instagram</b> y coordinamos el pago en efectivo.'
+    };
+    const CURVA = 'cubic-bezier(0.32, 0.72, 0, 1)';
+    let elegida = '', anim = null, relleno = null;
+    window.fogonPago = () => elegida === 'efectivo' ? '\nPago: efectivo' : '';
+    function elegir(k, enfocar, sinAnim) {
+      if (anim) { try { anim.cancel(); } catch (e) {} anim = null; }
+      if (relleno) { try { relleno.cancel(); } catch (e) {} relleno = null; }
+      detalle.style.overflow = '';
+      const antes = detalle.offsetHeight;
+      elegida = k;
+      formas.forEach(b => { const si = b.dataset.forma === k; b.classList.toggle('es', si); b.setAttribute('aria-pressed', si ? 'true' : 'false'); });
+      fin.hidden = k === 'transferencia';
+      if (k === 'transferencia') pintar();
+      const suave = !sinAnim && !quieto.matches && typeof detalle.animate === 'function';
+      if (!k) {
+        // Cerrar: lo de adentro se desvanece mientras la caja se achica
+        const listoCerrar = () => { anim = null; detalle.style.overflow = ''; if (!elegida) { panel.hidden = true; otra.hidden = true; } };
+        if (!suave || !antes) { listoCerrar(); return; }
+        detalle.style.overflow = 'hidden';
+        anim = detalle.animate([{ height: antes + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 300, easing: CURVA });
+        anim.onfinish = listoCerrar;
+        return;
+      }
+      panel.hidden = k !== 'transferencia'; otra.hidden = !OTRA[k];
+      if (OTRA[k]) {
+        otraTxt.innerHTML = OTRA[k];
+      }
+      const despues = detalle.offsetHeight;
+      if (suave && antes !== despues) {
+        const ritmo = { duration: 340, easing: CURVA };
+        detalle.style.overflow = 'hidden';
+        anim = detalle.animate([{ height: antes + 'px' }, { height: despues + 'px' }], ritmo);
+        anim.onfinish = () => { anim = null; detalle.style.overflow = ''; };
+        // Mientras crece, el lugar de abajo ya está hecho: así el carrito baja al mismo tiempo, sin frenarse
+        if (despues > antes) { relleno = caja.animate([{ paddingBottom: (despues - antes) + 'px' }, { paddingBottom: '0px' }], ritmo); relleno.onfinish = () => { relleno = null; }; }
+      }
+      // Que quede entera a la vista, arriba del pie del carrito
+      const hoja = caja.closest('.cart-inner');
       if (hoja) requestAnimationFrame(() => {
-        const r = panel.getBoundingClientRect(), h = hoja.getBoundingClientRect();
+        const abajo = detalle.getBoundingClientRect().top + despues, h = hoja.getBoundingClientRect();
         const pie = hoja.querySelector('.cart-pie'), tapa = pie && !pie.hidden ? pie.offsetHeight : 0; // el pie del carrito tapa lo de abajo
-        if (r.bottom > h.bottom - tapa - 8) hoja.scrollBy({ top: r.bottom - h.bottom + tapa + 16, behavior: quieto.matches ? 'auto' : 'smooth' });
+        if (abajo > h.bottom - tapa - 8) hoja.scrollBy({ top: abajo - h.bottom + tapa + 16, behavior: suave ? 'smooth' : 'auto' });
       });
-      if (enfocar) copiarBtn.focus({ preventScroll: true });
+      if (enfocar && k === 'transferencia') copiarBtn.focus({ preventScroll: true });
     }
-    btn.addEventListener('click', () => { abrir(true, false); contar('pago-transferencia'); });
-    caja.querySelector('.pago-transf-volver').addEventListener('click', () => { abrir(false); btn.focus({ preventScroll: true }); });
+    formas.forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.forma === elegida ? '' : b.dataset.forma;
+      elegir(k, false);
+      if (k) contar(k === 'transferencia' ? 'pago-transferencia' : 'pago-' + k);
+    }));
     let reloj = 0;
     function copiado() {
       copiarBtn.textContent = '¡Copiado!'; copiarBtn.classList.add('ok');
@@ -8339,7 +8432,7 @@ document.addEventListener('click', function (e) {
     const rt = window.recalcTotals;
     if (typeof rt === 'function') window.recalcTotals = function () { const r = rt.apply(this, arguments); if (!panel.hidden) pintar(); return r; };
     const cc = window.closeCart;
-    if (typeof cc === 'function') window.closeCart = function () { const r = cc.apply(this, arguments); abrir(false); return r; };
+    if (typeof cc === 'function') window.closeCart = function () { const r = cc.apply(this, arguments); elegir('', false, true); return r; };
   })();
 
   // ── 2) EL LOGO SUBE AL PRINCIPIO: tocar "Fogón Mates" arriba lleva suave al inicio (y cierra el menú si estaba abierto)
@@ -10694,34 +10787,6 @@ document.addEventListener('click', function (e) {
     };
   })();
 
-  // ══ 2) FORMAS DE PAGO: «Otra forma de pago» ya no te manda al principio del carrito ══
-  // Debajo de «Pagar con transferencia» queda explicado qué se acepta. Al tocar «Otra forma de pago» se cierra el panel,
-  // te quedás abajo y esa explicación se marca, con los botones de WhatsApp e Instagram a la vista.
-  (function () {
-    const caja = document.querySelector('.pago-transf');
-    const btn = caja && caja.querySelector('.pago-transf-btn'), volver = caja && caja.querySelector('.pago-transf-volver');
-    if (!caja || !btn || !volver) return;
-    const linea = document.createElement('p');
-    linea.className = 'pago-otras';
-    linea.innerHTML = 'Aceptamos <b>efectivo, Mercado Pago y transferencia</b> de cualquier banco o billetera. ' +
-      'Para efectivo o Mercado Pago, finalizá por WhatsApp o Instagram.';
-    btn.after(linea);
-    let reloj = 0;
-    volver.addEventListener('click', () => {
-      const hoja = caja.closest('.cart-inner');
-      requestAnimationFrame(() => {
-        if (hoja) {
-          const pie = hoja.querySelector('.cart-pie');
-          const techo = pie && !pie.hidden && pie.offsetParent ? pie.getBoundingClientRect().top : hoja.getBoundingClientRect().bottom;
-          const d = linea.getBoundingClientRect().bottom - (techo - 14);
-          if (d > 0) hoja.scrollTop += d;
-        }
-        linea.classList.remove('brilla'); void linea.offsetWidth; linea.classList.add('brilla');
-        clearTimeout(reloj); reloj = setTimeout(() => linea.classList.remove('brilla'), 1600);
-      });
-      contar('pago-otra-forma');
-    });
-  })();
 })();
 </script>
 <script>
