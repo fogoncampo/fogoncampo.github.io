@@ -2826,7 +2826,7 @@ html.con-brillo .ficha-slide .ficha-previa ~ img:not(.cargada) { background: non
   .giro-aviso, .giro-carga, .giro-btn { transition: none; }
 }
 /* Si se abre el carrito justo después de agregar algo, el botón del carrito no queda encima de la hoja */
-body:has(.cart-modal.open) .float-btns.cart-arriba { z-index: 300; }
+body:has(.cart-modal.open:not(.cmp-modal)) .float-btns.cart-arriba { z-index: 300; }
 
 
 /* ══ patch44 · MODO NOCHE: si el celu o la compu están en modo oscuro, la web se viste con los colores de la noche de fogón
@@ -3217,7 +3217,7 @@ body:has(.cart-modal.open) .float-btns.cart-arriba { z-index: 300; }
     transform: translateY(115%); transition: transform 0.42s cubic-bezier(0.32, 0.72, 0, 1); }
   .barra-agregar.ver { transform: translateY(0); }
   /* Con el carrito, "Armá tu combo" o el buscador de regalos abiertos, la barrita no está */
-  body:has(.cart-modal.open) .barra-agregar, body:has(.gift-modal.open) .barra-agregar { transform: translateY(115%); }
+  body:has(.cart-modal.open:not(.cmp-modal)) .barra-agregar, body:has(.gift-modal.open) .barra-agregar { transform: translateY(115%); }
   html.barra-ver .float-btns { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
 }
 .barra-agregar-txt { flex: 1; min-width: 0; }
@@ -3523,6 +3523,190 @@ html.letra-sistema .nav-wa-link svg { margin-right: 7.2px; }
   .pie-envio.ok .pie-envio-txt, .ficha-en-carrito { color: #D4AF70; }
   .en-carrito { background: rgba(28, 18, 11, 0.86); color: #F2EAD8; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(212, 175, 112, 0.25); }
   .en-carrito::before, .ficha-en-carrito::before { color: #D4AF70; }
+}
+/* ── PATCH56 (13/12): «ES PARA REGALO» CON PARA QUIÉN, MANDALO DIRECTO Y FRASES RÁPIDAS ── */
+.regalo56 { display: grid; gap: 0.75rem; margin: 0 0 0.6rem; }
+.regalo56-etq { display: block; margin: 0 0 0.3rem; font-size: 0.9rem; font-weight: 700; color: var(--text-mid); }
+.regalo56 > .regalo56-etq-msj { margin: 0.15rem 0 -0.4rem; }
+.regalo56-para { display: block; }
+.regalo56-nombre { display: block; width: 100%; box-sizing: border-box; min-height: 46px; padding: 0.55rem 0.75rem; border: 1.5px solid rgba(58, 36, 25, 0.22);
+  border-radius: 12px; background: #fff; color: #2A1A10; font: 16px/1.3 system-ui, -apple-system, sans-serif; }
+.regalo56-nombre:focus { outline: none; border-color: #3A2419; }
+.regalo56-nombre::placeholder { color: #9A8468; }
+.regalo56-directo[hidden] { display: none; }
+.regalo56-directo-txt { display: flex; flex-direction: column; min-width: 0; }
+.regalo56-directo-txt b { font-size: 0.98rem; color: var(--brown-dark); overflow-wrap: anywhere; }
+.regalo56-directo-txt small { margin-top: 1px; font-size: 0.82rem; line-height: 1.3; color: var(--text-mid); }
+.regalo56-frases { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.regalo56-frase { min-height: 40px; padding: 0.35rem 0.95rem; border: 0; border-radius: 999px; background: rgba(200, 170, 110, 0.16);
+  box-shadow: inset 0 0 0 1.5px rgba(184, 150, 78, 0.6); color: var(--brown-dark); font: inherit; font-size: 0.98rem; font-weight: 700; line-height: 1.15;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease; }
+.regalo56-frase[aria-pressed="true"] { background: #3A2419; color: #F2EAD8; box-shadow: none; }
+.regalo56-frase:active { transform: scale(0.96); }
+@media (hover: hover) { .regalo56-frase:hover { background: rgba(200, 170, 110, 0.28); } .regalo56-frase[aria-pressed="true"]:hover { background: #3A2419; } }
+@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+  .regalo56-nombre { background: #2E1D12; color: #F2EAD8; border-color: rgba(212, 175, 112, 0.3); }
+  .regalo56-nombre:focus { border-color: #D4AF70; }
+  .regalo56-nombre::placeholder { color: #9C8A70; }
+  .regalo56-frase { background: rgba(212, 175, 112, 0.08); box-shadow: inset 0 0 0 1.5px rgba(212, 175, 112, 0.4); }
+  .regalo56-frase[aria-pressed="true"] { background: #C9A462; color: #2A1A10; }
+}
+
+/* ── PATCH56: COMPARAR MATES (como el «Comparar» de Apple) ── */
+/* Queda abajo del carrito y de la ficha: lo que se abre desde acá sale encima y al cerrarlo volvés a la comparación */
+.cmp-modal { z-index: 495; }
+.cmp-modal.encima { z-index: 516; }
+.cmp-inner { --cmp-n: 2; }
+@media (min-width: 601px) { .cmp-modal .cmp-inner { max-width: 900px; } }
+.cmp-titulo { margin-bottom: 0.2rem; }
+.cmp-bajada { margin: 0 2.4rem 0.5rem 0; font-size: 0.98rem; line-height: 1.35; color: var(--text-mid); }
+.cmp-elegir, .cmp-cabeza, .cmp-vals { display: grid; grid-template-columns: repeat(var(--cmp-n), minmax(0, 1fr)); column-gap: 12px; }
+/* Qué mate va en cada columna: queda arriba al bajar */
+.cmp-elegir { position: sticky; top: 0; z-index: 3; margin: 0 -1.25rem; padding: 0.55rem 1.25rem;
+  background: rgba(242, 234, 216, 0.9); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
+@media (min-width: 601px) { .cmp-elegir { margin: 0 -2rem; padding: 0.6rem 2rem; } }
+.cmp-sel { position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; height: 42px; padding: 0 12px 0 14px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75); box-shadow: inset 0 0 0 1.5px rgba(58, 36, 25, 0.18); color: var(--brown-dark); cursor: pointer; }
+.cmp-sel-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: 'Playfair Display', serif; font-size: 0.86rem; font-weight: 700; }
+.cmp-sel svg { flex: none; width: 14px; height: 14px; color: #C4622D; }
+.cmp-sel select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; font-size: 16px; cursor: pointer;
+  -webkit-appearance: none; appearance: none; }
+.cmp-sel:focus-within { box-shadow: inset 0 0 0 2px #C4622D; }
+.cmp-cabeza { margin-top: 0.5rem; align-items: start; }
+.cmp-col { display: flex; flex-direction: column; min-width: 0; }
+@supports (grid-template-rows: subgrid) {
+  .cmp-cabeza { grid-template-rows: repeat(var(--cmp-k, 4), auto); }
+  .cmp-col { display: grid; grid-row: span var(--cmp-k, 4); grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+}
+.cmp-foto { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: 16px; overflow: hidden;
+  background: #E8DCC8; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cmp-foto img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cmp-agotado { position: absolute; top: 8px; left: 8px; padding: 0.16rem 0.5rem; border-radius: 999px; background: rgba(42, 26, 16, 0.78); color: #F2EAD8;
+  font-family: system-ui, -apple-system, sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.cmp-nombre { margin: 0.55rem 0 0.15rem; padding: 0; border: 0; background: none; text-align: left; font-family: 'Playfair Display', serif; font-size: 0.98rem;
+  font-weight: 700; line-height: 1.2; color: var(--brown-dark); cursor: pointer; overflow-wrap: anywhere; }
+.cmp-precio { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--ember-dark); }
+.cmp-stock { margin: 0.1rem 0 0; font-size: 0.85rem; font-weight: 700; color: var(--ember); }
+.cmp-col .cmp-agregar, .cmp-col .cmp-color, .cmp-col .cmp-avisar { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px;
+  margin: 0.6rem 0 0; padding: 0.45rem 0.5rem; border-radius: 12px; font-family: 'Cormorant Garamond', serif; font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2; text-align: center; cursor: pointer; }
+.cmp-col .cmp-agregar { background: #3A2419; color: #F2EAD8; border: 0; }
+.cmp-col .cmp-color { background: transparent; color: var(--brown-dark); border: 1.5px solid rgba(58, 36, 25, 0.3); }
+.cmp-col .cmp-avisar { background: transparent; color: var(--ember-dark); border: 1.5px solid rgba(196, 98, 45, 0.45); text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+@media (hover: hover) { .cmp-col .cmp-agregar:hover { background: #C4622D; } .cmp-col .cmp-color:hover, .cmp-col .cmp-avisar:hover { background: rgba(200, 170, 110, 0.18); } }
+.cmp-filas { margin-top: 1.1rem; }
+.cmp-fila { padding: 0.8rem 0 0.85rem; border-top: 1px solid rgba(58, 36, 25, 0.12); }
+.cmp-etq { margin: 0 0 0.35rem; font-family: system-ui, -apple-system, sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-mid); }
+.cmp-vals p { margin: 0; font-size: 1.02rem; line-height: 1.35; color: var(--brown-dark); overflow-wrap: anywhere; }
+.cmp-vals p.cmp-nada { color: var(--brown-light); font-style: italic; }
+
+/* Las entradas: en la ficha de cada mate (con sus 3 datos clave) y en la tienda, arriba de los productos */
+.cmp-ficha { display: flex; align-items: center; gap: 0.75rem; width: 100%; box-sizing: border-box; padding: 0.7rem 0.85rem; border: 0;
+  border-radius: 14px; background: transparent; box-shadow: inset 0 0 0 1.5px rgba(184, 150, 78, 0.5); color: var(--brown-dark); text-align: left;
+  font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background 0.2s ease, transform 0.15s ease; }
+.cmp-ficha[hidden] { display: none; }
+.cmp-ficha { margin: 0 0 1.2rem; }
+.ficha-curar:not([hidden]) + .cmp-ficha { margin-top: -0.55rem; }
+.cmp-ficha-ico { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(200, 170, 110, 0.28); color: #3A2419; }
+.cmp-ficha-ico svg { width: 18px; height: 18px; }
+.cmp-ficha-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.25; }
+.cmp-ficha-txt b { font-family: 'Playfair Display', serif; font-size: 1.08rem; font-weight: 700; }
+.cmp-ficha-txt small { font-size: 0.9rem; color: var(--text-mid); text-wrap: balance; }
+.cmp-ficha-flecha { flex: none; font-size: 1.6rem; line-height: 1; color: var(--ember); }
+.cmp-ficha:active { transform: scale(0.985); background: rgba(200, 170, 110, 0.16); }
+@media (hover: hover) { .cmp-ficha:hover { background: rgba(200, 170, 110, 0.14); } }
+
+/* Modo noche del celu */
+@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+  .cmp-elegir { background: rgba(36, 23, 14, 0.9); }
+  .cmp-sel { background: rgba(242, 234, 216, 0.06); box-shadow: inset 0 0 0 1.5px rgba(212, 175, 112, 0.3); }
+  .cmp-sel svg { color: #D4AF70; }
+  .cmp-foto { background: #2E1D12; }
+  .cmp-precio { color: #E0874F; }
+  .cmp-stock { color: #E39A62; }
+  .cmp-col .cmp-agregar { background: linear-gradient(180deg, #E8CB92, #C9A462); color: #2A1A10; }
+  .cmp-col .cmp-color { border-color: rgba(212, 175, 112, 0.4); }
+  .cmp-col .cmp-avisar { color: #E39A62; border-color: rgba(227, 154, 98, 0.45); }
+  .cmp-fila { border-top-color: rgba(212, 175, 112, 0.14); }
+  .cmp-ficha { box-shadow: inset 0 0 0 1.5px rgba(212, 175, 112, 0.35); background: transparent; }
+  .cmp-ficha-ico { background: rgba(212, 175, 112, 0.18); color: #E8CB92; }
+}
+/* ── PATCH57 (13/12, lo que marcó Tomás a la tarde) ── */
+
+/* 1) Agotados: al pasar el mouse o apoyar el dedo, la misma animación suave que los demás productos.
+   Antes el agotado solo animaba los colores: la foto se agrandaba y cambiaba de golpe y «Avisame» aparecía de golpe. */
+.product-card.is-soldout .product-img { transition: filter 0.4s, transform 0.4s; }
+.product-card.is-soldout .product-img-wrap.has-gallery .product-img,
+.product-card.is-soldout .product-img-wrap.has-gallery .product-img-hover-layer {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, filter 0.4s; }
+.product-card.is-soldout .combo-img-split { transition: filter 0.4s ease; }
+.product-card .notify-back-btn { transition: opacity 0.35s ease, background 0.3s ease, color 0.3s ease; }
+.product-card .stock-msg.stock-out { transition: opacity 0.3s ease, visibility 0.3s; }
+.add-to-cart-btn.btn-soldout > span { transition: opacity 0.3s ease, visibility 0.3s; }
+.add-to-cart-btn.btn-soldout .lbl-out { opacity: 0; }
+.product-card.is-soldout.touch-soldout .add-to-cart-btn .lbl-normal { opacity: 0; }
+.product-card.is-soldout.touch-soldout .add-to-cart-btn .lbl-out { opacity: 1; }
+@media (hover: hover) {
+  .product-card.is-soldout:hover .add-to-cart-btn .lbl-normal { opacity: 0; }
+  .product-card.is-soldout:hover .add-to-cart-btn .lbl-out { opacity: 1; }
+}
+
+/* 2) Barra de arriba en la compu: todo a la misma altura y del mismo tamaño. Instagram va igual que WhatsApp
+   (antes era un botón oscuro grande y lo demás quedaba chico y colgando más arriba). */
+@media (min-width: 901px) {
+  .nav-links { align-items: center; }
+  .nav-links > li { display: flex; align-items: center; }
+  .nav-links a { font-size: 0.9rem; }
+  .nav-links a.nav-wa-link, .nav-links a.nav-cta.nav-ig { display: inline-flex; align-items: center; gap: 0; }
+  .nav-links a.nav-wa-link svg, .nav-links a.nav-cta.nav-ig svg { width: 16px; height: 16px; margin-right: 0.5rem; vertical-align: 0; flex: none; }
+  .nav-links a.nav-cta.nav-ig { background: none !important; color: var(--brown) !important; padding: 0; border: 0; border-radius: 0; }
+  .nav-links a.nav-cta.nav-ig::after { display: block !important; }
+  .nav-links a.nav-cta.nav-ig:hover { background: none !important; border: 0; color: var(--ember) !important; }
+  html.letra-sistema .nav-links a { font-size: 14.4px; }
+  html.letra-sistema .nav-cta.nav-ig { padding: 0; gap: 0; }
+  html.letra-sistema .nav-wa-link svg, html.letra-sistema .nav-cta.nav-ig svg { margin-right: 8px; }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .nav-links a { font-size: 0.86rem; letter-spacing: 0.12em; }
+  html.letra-sistema .nav-links a { font-size: 13.76px; }
+}
+/* Compus angostas: un poco menos de aire entre los links para que entren todos (antes, a 901 px Instagram quedaba cortado) */
+@media (min-width: 901px) and (max-width: 1060px) {
+  .nav-links { gap: 1.05rem; }
+  .nav-links a { letter-spacing: 0.08em; }
+  html.letra-sistema .nav-links { gap: 16.8px; }
+}
+/* Las más angostas (901 a 980 px): letra apenas más chica, así no queda pegada al logo */
+@media (min-width: 901px) and (max-width: 980px) {
+  .nav-links { gap: 0.9rem; }
+  .nav-links a { font-size: 0.8rem; letter-spacing: 0.06em; }
+  html.letra-sistema .nav-links { gap: 14.4px; }
+  html.letra-sistema .nav-links a { font-size: 12.8px; }
+}
+
+/* 3) Las 3 líneas del celu → X como en el iPhone: primero se juntan en el medio y después giran (al cerrar, al revés).
+   Antes giraban y se corrían a la vez: se veía una flechita y las puntas de la línea del medio a los costados. */
+@supports (rotate: 45deg) {
+  .nav-hamburger span { transform: none; translate: 0 0; rotate: 0deg;
+    transition: rotate 0.22s cubic-bezier(0.4, 0, 0.2, 1), translate 0.2s cubic-bezier(0.4, 0, 0.2, 1) 0.2s, opacity 0s linear 0.21s, background-color 0.3s; }
+  .nav-hamburger.open span { transform: none;
+    transition: translate 0.2s cubic-bezier(0.4, 0, 0.2, 1), rotate 0.28s cubic-bezier(0.3, 1.35, 0.55, 1) 0.19s, opacity 0s linear 0.19s, background-color 0.3s; }
+  .nav-hamburger.open span:nth-child(1) { transform: none; translate: 0 7px; rotate: 45deg; }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: none; translate: 0 -7px; rotate: -45deg; }
+}
+@media (prefers-reduced-motion: reduce) { .nav-hamburger span, .nav-hamburger.open span { transition: none; } }
+
+/* 4) Formas de pago: debajo de «Pagar con transferencia», explicado; «Otra forma de pago» te deja acá (antes te mandaba arriba) */
+.pago-otras { margin: 0.6rem 0 0; padding: 0.4rem 0.6rem; border-radius: 12px; font-size: 0.88rem; line-height: 1.4; text-align: center;
+  color: var(--text-mid); text-wrap: balance; transition: background-color 0.5s ease, box-shadow 0.5s ease; }
+.pago-otras b { color: var(--brown-dark); font-weight: 700; }
+.pago-transf-btn[hidden] ~ .pago-otras { display: none; }
+.pago-otras.brilla { background: rgba(200, 170, 110, 0.2); box-shadow: 0 0 0 1.5px rgba(200, 170, 110, 0.7); transition: none; }
+@media (prefers-color-scheme: dark) and (hover: none) and (pointer: coarse) {
+  .pago-otras b { color: #F2EAD8; }
+  .pago-otras.brilla { background: rgba(212, 175, 112, 0.14); box-shadow: 0 0 0 1.5px rgba(212, 175, 112, 0.55); }
 }
 </style>
 <script>
@@ -7362,12 +7546,13 @@ document.addEventListener('click', function (e) {
       let foto = null, url = img;
       if (originEl && originEl.closest) {
         const tarjeta = originEl.closest('.product-card');
-        if (tarjeta) foto = tarjeta.querySelector('.product-img');
+        if (tarjeta) foto = (window.fogonFotoVisible && window.fogonFotoVisible(tarjeta)) || tarjeta.querySelector('.product-img');
+        else if (originEl.closest('.cmp-col')) foto = originEl.closest('.cmp-col').querySelector('.cmp-foto img');
         else if (originEl.closest('#galleryModal')) {
           const pista = document.getElementById('fichaPista');
           if (pista && pista.children.length) {
             const k = Math.min(pista.children.length - 1, Math.max(0, Math.round(pista.scrollLeft / Math.max(1, pista.clientWidth))));
-            foto = pista.children[k].querySelector('img');
+            foto = pista.children[k].querySelector('img:not(.ficha-ia):not(.ficha-previa)') || pista.children[k].querySelector('img');
           }
         }
       }
@@ -7389,7 +7574,8 @@ document.addEventListener('click', function (e) {
         lado = 72; sx = r.left + r.width / 2; sy = r.top + r.height / 2;
       } else { llega(); return; }
       const vuela = document.createElement('img');
-      vuela.className = 'cart-volador'; vuela.alt = ''; vuela.src = url; vuela.decoding = 'sync';
+      vuela.className = 'cart-volador'; vuela.alt = ''; vuela.decoding = 'sync';
+      vuela.src = typeof window.fogonFotoVuela === 'function' ? window.fogonFotoVuela(url, foto, img) : url;
       vuela.style.width = vuela.style.height = lado + 'px';
       vuela.style.left = (sx - lado / 2) + 'px'; vuela.style.top = (sy - lado / 2) + 'px';
       document.body.appendChild(vuela);
@@ -9000,12 +9186,12 @@ document.addEventListener('click', function (e) {
     caja.className = 'regalo46';
     caja.innerHTML = '<label class="regalo46-fila"><input type="checkbox" class="regalo46-si"><span class="regalo46-tilde" aria-hidden="true"></span>' +
       '<span class="regalo46-txt"><b>🎁 Es para regalo</b><small>Escribí un mensaje y va en una tarjeta escrita a mano.</small></span></label>' +
-      '<div class="regalo46-msg" hidden><textarea class="regalo46-area" maxlength="200" rows="3" aria-label="Mensaje para la tarjeta" placeholder="Ej.: ¡Feliz cumple, Juli! Espero que lo pases lindo."></textarea>' +
+      '<div class="regalo46-msg" hidden><textarea class="regalo46-area" maxlength="200" rows="4" aria-label="Mensaje para la tarjeta" placeholder="Ej.: ¡Feliz cumple, Juli! Espero que lo pases lindo y que disfrutes mucho tu día. ¡Un abrazo grande!"></textarea>' +
       '<span class="regalo46-cuenta">0/200</span></div>';
     pagar.parentNode.insertBefore(caja, pagar);
     const si = caja.querySelector('.regalo46-si'), msg = caja.querySelector('.regalo46-msg'), area = caja.querySelector('.regalo46-area'), cuenta200 = caja.querySelector('.regalo46-cuenta');
     const mostrar = () => { si.checked = !!regalo.si; msg.hidden = !regalo.si; area.value = regalo.txt || ''; cuenta200.textContent = area.value.length + '/200'; };
-    si.addEventListener('change', () => { regalo.si = si.checked; guardar(); mostrar(); if (si.checked) setTimeout(() => { try { area.focus({ preventScroll: false }); } catch (e) {} }, 60); });
+    si.addEventListener('change', () => { regalo.si = si.checked; guardar(); mostrar(); });
     area.addEventListener('input', () => { regalo.txt = area.value.slice(0, 200); cuenta200.textContent = regalo.txt.length + '/200'; guardar(); });
     mostrar();
   }
@@ -9031,7 +9217,7 @@ document.addEventListener('click', function (e) {
     '<button type="button" class="barra-agregar-btn">🛒 Agregar</button>';
   document.body.appendChild(barra);
   const btn = barra.querySelector('button'), nombre = barra.querySelector('.barra-agregar-nombre'), precio = barra.querySelector('.barra-agregar-precio');
-  const otraHoja = () => !!document.querySelector('.cart-modal.open, .gift-modal.open');
+  const otraHoja = () => !!document.querySelector('.cart-modal.open:not(.cmp-modal), .gift-modal.open');
   let grandeVisible = true;
   function pintar() {
     const abierta = modal.classList.contains('open');
@@ -9276,11 +9462,13 @@ document.addEventListener('click', function (e) {
     anotar(null);
     // Copia del pedido por si toca «Deshacer» (patch55)
     const cm0 = document.getElementById('cartModal'), r0 = document.querySelector('.regalo46-si'), a0 = document.querySelector('.regalo46-area');
-    const copia = { items: CART.map(i => Object.assign({}, i)), regalo: !!(r0 && r0.checked), texto: a0 ? a0.value : '', abierto: !!(cm0 && cm0.classList.contains('open')) };
+    const copia = { items: CART.map(i => Object.assign({}, i)), regalo: !!(r0 && r0.checked), texto: a0 ? a0.value : '', abierto: !!(cm0 && cm0.classList.contains('open')),
+      extra: window.fogonRegaloExtra ? window.fogonRegaloExtra.copia() : null };
     CART.splice(0, CART.length);
     // El mensaje de regalo era para ese pedido
     const r = document.querySelector('.regalo46-si'); if (r && r.checked) { r.checked = false; r.dispatchEvent(new Event('change')); }
     const a = document.querySelector('.regalo46-area'); if (a && a.value) { a.value = ''; a.dispatchEvent(new Event('input')); }
+    if (window.fogonRegaloExtra) window.fogonRegaloExtra.limpiar();
     try { saveCart(); renderCart(); updateCartFabBadge(); } catch (e) {}
     window.cerrarPreguntaPedido();
     const cm = document.getElementById('cartModal');
@@ -9366,7 +9554,7 @@ document.addEventListener('click', function (e) {
     ig.className = 'cart-checkout-btn cart-checkout-ig';
     ig.href = 'https://ig.me/m/fogonmates'; ig.target = '_blank'; ig.rel = 'noopener';
     ig.innerHTML = IG + 'Finalizar pedido por Instagram';
-    const NOTA = 'Por Instagram, copiamos tu pedido y lo pegás en el chat.';
+    const NOTA = 'Por Instagram también copiamos tu pedido: si no aparece escrito en el chat, pegalo.';
     const nota = document.createElement('p');
     nota.className = 'cart-ig-nota'; nota.textContent = NOTA;
     fin.after(ig); ig.after(nota);
@@ -9384,9 +9572,10 @@ document.addEventListener('click', function (e) {
     ig.addEventListener('click', e => {
       const msg = pedidoTexto();
       if (!msg) { e.preventDefault(); return; }
+      ig.href = 'https://ig.me/m/fogonmates?text=' + encodeURIComponent(msg);
       if (!aMano(msg) && navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(() => {});
       contar('ig-pedido-carrito');
-      nota.textContent = '✓ Pedido copiado: en el chat mantené apretado y tocá «Pegar».';
+      nota.textContent = '✓ Pedido copiado. Si no aparece escrito, en el chat mantené apretado y tocá «Pegar».';
       nota.classList.add('ok');
     });
     const abrirAntes = window.openCart;
@@ -9722,6 +9911,7 @@ document.addEventListener('click', function (e) {
         const area = document.querySelector('.regalo46-area'), si = document.querySelector('.regalo46-si');
         if (area && copia.texto && !area.value) { area.value = copia.texto; area.dispatchEvent(new Event('input')); }
         if (si && copia.regalo && !si.checked) { si.checked = true; si.dispatchEvent(new Event('change')); }
+        if (window.fogonRegaloExtra && copia.extra) window.fogonRegaloExtra.restaurar(copia.extra);
         saveCart(); updateCartFabBadge(); renderCart();
       } catch (e) {}
       silencio = false;
@@ -9747,6 +9937,492 @@ document.addEventListener('click', function (e) {
       contar('link-' + key);
     }, 450);
   }
+})();
+</script>
+<script>
+/* ── PATCH56 (13/12): «Es para regalo» con para quién, «Mandalo directo» y frases rápidas que se pueden cambiar;
+   Comparar mates lado a lado (como el «Comparar» de Apple). Pedidos de Tomás del 13/12. ── */
+(function () {
+  'use strict';
+  const contar = n => { try { if (window.fogonTrack) window.fogonTrack(n); } catch (e) {} };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const carro = () => (typeof CART !== 'undefined' && Array.isArray(CART) ? CART : []);
+  // Solo tarjetas de regalo: no hay paquete que mandar
+  const soloTarjetas = () => { const c = carro(); return c.length > 0 && c.every(i => /^tarjeta_regalo_/.test(i.key)); };
+  const quieto = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+  // ══ 1) «ES PARA REGALO»: ¿para quién es?, «Mandalo directo» y frases rápidas ══
+  (function () {
+    const caja = document.querySelector('.regalo46');
+    const msg = caja && caja.querySelector('.regalo46-msg');
+    const area = caja && caja.querySelector('.regalo46-area');
+    const si = caja && caja.querySelector('.regalo46-si');
+    if (!caja || !msg || !area || !si) return;
+    // Va aparte de 'fogon_regalo' (ese lo reescribe patch46 entero)
+    const GUARDA = 'fogon_regalo_extra';
+    const vacio = () => ({ para: '', directo: false });
+    let x = vacio();
+    try { x = Object.assign(x, JSON.parse(localStorage.getItem(GUARDA) || '{}')); } catch (e) {}
+    const guardar = () => { try { localStorage.setItem(GUARDA, JSON.stringify(x)); } catch (e) {} };
+    const nombre = () => String(x.para || '').replace(/\s+/g, ' ').trim();
+    // «Feliz Navidad» solo en las fiestas (del 15/11 al 25/12)
+    const hoy = new Date(), mes = hoy.getMonth(), dia = hoy.getDate();
+    const fiestas = (mes === 10 && dia >= 15) || (mes === 11 && dia <= 25);
+    const FRASES = [
+      fiestas ? ['navidad', 'Feliz Navidad', n => '¡Feliz Navidad' + (n ? ', ' + n : '') + '! Que tengas unas fiestas hermosas.'] : null,
+      ['cumple', 'Feliz cumple', n => '¡Feliz cumple' + (n ? ', ' + n : '') + '! Espero que lo pases lindo y que disfrutes mucho tu día.'],
+      ['gracias', 'Gracias por todo', n => '¡Gracias por todo' + (n ? ', ' + n : '') + '! Esto es para vos, con mucho cariño.']
+    ].filter(Boolean);
+
+    const bloque = document.createElement('div');
+    bloque.className = 'regalo56';
+    bloque.innerHTML =
+      '<label class="regalo56-para"><span class="regalo56-etq">¿Para quién es?</span>' +
+        '<input type="text" class="regalo56-nombre" maxlength="40" placeholder="Su nombre (opcional)" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label>' +
+      '<label class="regalo46-fila regalo56-directo"><input type="checkbox" class="regalo56-si"><span class="regalo46-tilde" aria-hidden="true"></span>' +
+        '<span class="regalo56-directo-txt"><b></b><small>Va a su nombre y su dirección nos la pasás por WhatsApp.</small></span></label>' +
+      '<p class="regalo56-etq regalo56-etq-msj">Mensaje para la tarjeta</p>' +
+      '<div class="regalo56-frases" role="group" aria-label="Frases rápidas">' +
+        FRASES.map(f => '<button type="button" class="regalo56-frase" data-f="' + f[0] + '" aria-pressed="false">' + f[1] + '</button>').join('') +
+      '</div>';
+    msg.insertBefore(bloque, area);
+    const campo = bloque.querySelector('.regalo56-nombre'), directo = bloque.querySelector('.regalo56-directo'), chk = bloque.querySelector('.regalo56-si');
+    const titulo = directo.querySelector('b'), chips = Array.prototype.slice.call(bloque.querySelectorAll('.regalo56-frase'));
+    const frase = k => { const f = FRASES.find(f => f[0] === k); return f ? f[2](nombre()) : ''; };
+    const chipIgual = () => chips.find(b => area.value && area.value === frase(b.dataset.f)) || null;
+
+    function pintar() {
+      if (document.activeElement !== campo) campo.value = x.para || '';
+      chk.checked = !!x.directo;
+      titulo.textContent = 'Mandalo directo a ' + (nombre() || 'quien lo recibe');
+      directo.hidden = soloTarjetas();
+      const igual = chipIgual();
+      chips.forEach(b => b.setAttribute('aria-pressed', b === igual ? 'true' : 'false'));
+    }
+    // Escribe en el mensaje como si lo tipearan: patch46 lo guarda y cuenta los caracteres
+    const escribir = t => { area.value = String(t).slice(0, 200); area.dispatchEvent(new Event('input', { bubbles: true })); };
+    chips.forEach(b => b.addEventListener('click', () => {
+      escribir(frase(b.dataset.f));
+      pintar();
+      contar('regalo-frase-' + b.dataset.f);
+    }));
+    campo.addEventListener('input', () => {
+      // Si el mensaje es una frase rápida sin cambios, se rehace con el nombre nuevo
+      const igual = chipIgual();
+      x.para = campo.value.slice(0, 40); guardar();
+      if (igual) escribir(frase(igual.dataset.f));
+      pintar();
+    });
+    campo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); campo.blur(); } });
+    chk.addEventListener('change', () => { x.directo = chk.checked; guardar(); pintar(); if (chk.checked) contar('regalo-directo'); });
+    area.addEventListener('input', pintar);
+    // Con solo tarjetas de regalo no hay envío: «Mandalo directo» no aparece
+    const lista = document.getElementById('cartItemsWrap');
+    if (lista && 'MutationObserver' in window) new MutationObserver(pintar).observe(lista, { childList: true });
+
+    // Al prenderlo, la caja sube lo justo para que no quede tapada por el pie del carrito (sin abrir el teclado)
+    function acomodar() {
+      const hoja = caja.closest('.cart-inner');
+      if (!hoja || !si.checked) return;
+      const h = hoja.getBoundingClientRect(), r = caja.getBoundingClientRect();
+      if (!h.height || !r.height) return;
+      const pie = document.getElementById('cartPie');
+      const tapa = pie && !pie.hidden && pie.offsetParent ? pie.getBoundingClientRect().height : 0;
+      const limite = h.bottom - tapa - 12;
+      if (r.bottom <= limite) return;
+      const d = Math.min(r.bottom - limite, Math.max(0, r.top - h.top - 16));
+      if (d > 0) hoja.scrollBy({ top: d, behavior: quieto.matches ? 'auto' : 'smooth' });
+    }
+    si.addEventListener('change', () => { pintar(); if (si.checked) setTimeout(acomodar, 60); });
+
+    // «¿Ya mandaste el pedido?» → «Sí, vaciar carrito» lo borra, y «Deshacer» lo devuelve
+    window.fogonRegaloExtra = {
+      copia: () => ({ para: x.para || '', directo: !!x.directo }),
+      limpiar: () => { x = vacio(); guardar(); pintar(); },
+      restaurar: c => { if (!c) return; if (!x.para && c.para) x.para = c.para; if (!x.directo && c.directo) x.directo = true; guardar(); pintar(); }
+    };
+
+    // En el pedido de WhatsApp / Instagram / transferencia, debajo de «🎁 Es para regalo…»
+    const regaloAntes = window.fogonRegalo;
+    window.fogonRegalo = function () {
+      const r = typeof regaloAntes === 'function' ? regaloAntes.apply(this, arguments) : '';
+      if (!r) return r;
+      const n = nombre();
+      if (x.directo && !soloTarjetas()) return r + (n ? '\n📦 Enviar a nombre de: ' + n + ' (te paso sus datos)' : '\n📦 Enviar directo a quien lo recibe (te paso sus datos)');
+      return n ? r + '\nEs para: ' + n : r;
+    };
+    pintar();
+  })();
+
+  // ══ 2) COMPARAR MATES: dos lado a lado en el celu y tres en la compu, con los datos que confirmó Tomás ══
+  (function () {
+    const grid = document.querySelector('.products-grid');
+    if (!grid || typeof window.fogonHoja !== 'function') return;
+    const ES_4P = k => /^camionero_4_patas(_(negro|bordo|suela))?$/.test(k || '');
+    const baseDe = k => (ES_4P(k) ? 'camionero_4_patas' : String(k || ''));
+    // Material | Virola | Guarda | Base | Tamaño | Detalle (tabla de arreglos-2026-12-13/comparar-tabla.md; sin centímetros)
+    const DATOS = {
+      criollo_calabaza: ['Calabaza natural', '', '', 'De cuero, cosida a mano', 'Mediano', ''],
+      mate_galleta: ['Calabaza natural', '', '', 'De cuero, cosida a mano', 'Pequeño y ancho', ''],
+      torpedo: ['Calabaza forrada en cuero, con virola de acero', 'Acero', '', 'Incorporada', 'Mediano', ''],
+      torpedo_crudo: ['Calabaza forrada en cuero crudo, trabajado a mano, con virola de acero', 'Acero', '', 'De cuero, con suela clara', 'Mediano', ''],
+      imperial_calabaza: ['Calabaza forrada en cuero negro, con virola y guarda de acero inoxidable', 'Acero inoxidable', 'Cincelada', 'Incorporada', 'Grande', ''],
+      imperial_cuero_crudo: ['Calabaza forrada en cuero crudo, trabajado a mano, con virola y guarda de acero inoxidable', 'Acero inoxidable', 'Cincelada', 'De cuero crudo', 'Grande', ''],
+      imperial_alpaca: ['Forrado en cuero, con virola y guarda de alpaca', 'Alpaca', 'Cincelada', 'Incorporada', 'Grande', 'Detalles de alpaca'],
+      imperial_premium: ['Madera de algarrobo, con virola y guarda de acero', 'Acero', 'Cincelada', 'Incorporada', 'Grande', ''],
+      camionero_4_patas: ['Cuero, con virola de acero', 'Acero', '', '4 patas', 'Mediano', 'Negro, bordó o suela'],
+      camionero_clasico: ['Madera de algarrobo, con virola de acero inoxidable', 'Acero inoxidable', '', 'Incorporada', 'Mediano', ''],
+      vaquita_ranchero: ['Madera de algarrobo', '', '', 'Incorporada', 'Mediano a grande', 'Pintada a mano, clavos de acero inspirados en la Cruz del Sur']
+    };
+    const FILAS = [['Material', '—'], ['Virola', 'Sin virola'], ['Guarda', 'Sin guarda'], ['Base', '—'], ['Tamaño', '—'], ['Detalle', '—']];
+    const ICONO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4.5" width="7.5" height="15" rx="2"/><rect x="13.5" y="4.5" width="7.5" height="15" rx="2"/></svg>';
+    const ABRE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+    const CRUZ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
+    const dinero = n => '$' + Math.round(n).toLocaleString('es-AR');
+    const chica = src => (src && !/^(https?:|data:|chicas\/)/.test(src) ? 'chicas/' + src.replace(/\.(jpe?g|png)$/i, '') + '-640.jpg' : src);
+    function foto(src, alt) {
+      const ch = chica(src);
+      return '<img src="' + esc(ch) + '" alt="' + esc(alt || '') + '" loading="lazy" decoding="async"' +
+        (ch !== src ? ' onerror="this.onerror=null;this.src=\'' + esc(src).replace(/'/g, '&#39;') + '\'"' : '') + '>';
+    }
+
+    // Los mates de la tienda, en el orden en que se ven (los más elegidos primero); los agotados también
+    function mates() {
+      const out = [], vistos = new Set();
+      grid.querySelectorAll('.product-card').forEach(c => {
+        const g = typeof cardGroup === 'function' ? cardGroup(c) : (/^(calabaza|algarrobo)$/.test(c.dataset.cat) ? 'mates' : '');
+        if (g !== 'mates') return;
+        const w = c.querySelector('[data-gallery-key]'), k = w ? w.getAttribute('data-gallery-key') : null;
+        if (!k) return;
+        const base = baseDe(k);
+        if (vistos.has(base)) return; vistos.add(base);
+        out.push({ base, k, card: c });
+      });
+      return out;
+    }
+    function info(m) {
+      const c = m.card, es4 = m.base === 'camionero_4_patas';
+      const el = c.querySelector('.product-name');
+      const nombre = es4 ? 'Camionero 4 patas' : (el ? el.textContent.replace(/\s+/g, ' ').trim() : m.base);
+      const vivo = typeof PRICES !== 'undefined' && PRICES ? PRICES[m.k] : undefined;
+      const precio = vivo !== undefined ? vivo : Number(c.dataset.price) || 0;
+      const st = k => (typeof stockFor === 'function' ? stockFor(k) : null);
+      let n = st(es4 ? 'camionero_4_patas' : m.k);
+      if (es4 && ['negro', 'bordo', 'suela'].every(col => st('camionero_4_patas_' + col) === 0)) n = 0;
+      const im = c.querySelector('.product-img'), src = im ? im.getAttribute('src') : '';
+      // Para agregar: lo mismo que el botón de la tarjeta
+      const b = c.querySelector('.add-to-cart-btn'), oc = b ? b.getAttribute('onclick') || '' : '';
+      const mm = oc.match(/addToCart\('([^']+)',\s*'((?:[^'\\]|\\.)*)',\s*[\d.]+,\s*'([^']*)'/);
+      return { nombre, precio, n, src, es4, carNombre: mm ? mm[2].replace(/\\'/g, "'") : nombre, carFoto: mm ? mm[3] : src };
+    }
+
+    // ── La hoja (abajo de la ficha y del carrito: desde acá se abren encima y al cerrarlos volvés a la comparación) ──
+    const modal = document.createElement('div');
+    modal.className = 'cart-modal cmp-modal'; modal.id = 'compararModal';
+    modal.setAttribute('aria-label', 'Comparar mates');
+    modal.innerHTML =
+      '<div class="cart-inner cmp-inner">' +
+        '<button class="cart-close" type="button" aria-label="Cerrar">' + CRUZ + '</button>' +
+        '<h3 class="cart-title cmp-titulo">Compará los mates</h3>' +
+        '<p class="cmp-bajada">Elegí cuáles ver lado a lado.</p>' +
+        '<div class="cmp-elegir"></div><div class="cmp-cabeza"></div><div class="cmp-filas"></div>' +
+      '</div>';
+    document.body.appendChild(modal);
+    const inner = modal.querySelector('.cmp-inner'), cajaElegir = modal.querySelector('.cmp-elegir');
+    const cajaCabeza = modal.querySelector('.cmp-cabeza'), cajaFilas = modal.querySelector('.cmp-filas');
+    const tres = window.matchMedia('(min-width: 760px)');
+    const cuantos = () => (tres.matches ? 3 : 2);
+    let sel = [];
+    // Desde la ficha: ese mate primero y al lado los de su misma familia (imperiales, torpedos, camioneros)
+    const familia = b => (/^imperial/.test(b) ? 'imperial' : /^torpedo/.test(b) ? 'torpedo' : /^camionero/.test(b) ? 'camionero' : /^(criollo|mate_galleta)/.test(b) ? 'criollo' : b);
+    function elegirDe(base) {
+      const l = mates().map(m => m.base);
+      const b = base && l.indexOf(base) >= 0 ? base : null;
+      const out = b ? [b] : [];
+      if (b) l.forEach(o => { if (out.indexOf(o) < 0 && familia(o) === familia(b)) out.push(o); });
+      l.forEach(o => { if (out.indexOf(o) < 0) out.push(o); });
+      return out.slice(0, 3);
+    }
+
+    function pintar() {
+      const lista = mates(), porBase = {};
+      lista.forEach(m => { porBase[m.base] = m; });
+      sel = sel.filter(b => porBase[b]);
+      lista.forEach(m => { if (sel.length < 3 && sel.indexOf(m.base) < 0) sel.push(m.base); });
+      const N = Math.min(cuantos(), lista.length);
+      inner.style.setProperty('--cmp-n', String(N));
+      const datos = {};
+      lista.forEach(m => { datos[m.base] = info(m); });
+      const cols = sel.slice(0, N).map(b => ({ m: porBase[b], i: datos[b] }));
+      // Nombre, precio, aviso de stock y botón quedan a la misma altura en todas las columnas
+      const aviso = i => (i.n !== 0 && i.n !== null && typeof stockLabel === 'function' ? stockLabel(i.n) : '');
+      const conAviso = cols.some(c => aviso(c.i));
+      inner.style.setProperty('--cmp-k', conAviso ? '5' : '4');
+      // Arriba: qué mate va en cada columna (queda a la vista al bajar)
+      cajaElegir.innerHTML = cols.map((c, j) =>
+        '<label class="cmp-sel"><span class="cmp-sel-txt">' + esc(c.i.nombre) + '</span>' + ABRE +
+        '<select aria-label="Mate ' + (j + 1) + '" data-col="' + j + '">' +
+          lista.map(m => '<option value="' + esc(m.base) + '"' + (m.base === c.m.base ? ' selected' : '') + '>' +
+            esc(datos[m.base].nombre) + (datos[m.base].n === 0 ? ' · Agotado' : '') + '</option>').join('') +
+        '</select></label>').join('');
+      // Foto entera, nombre, precio y botón
+      cajaCabeza.innerHTML = cols.map(c => {
+        const i = c.i, agotado = i.n === 0, av = aviso(i);
+        const boton = agotado ? '<button type="button" class="cmp-avisar" data-a="avisar">🔔 Avisame cuando vuelva</button>'
+          : i.es4 ? '<button type="button" class="cmp-color" data-a="ver">Elegir color</button>'
+          : '<button type="button" class="add-to-cart-btn cmp-agregar" data-a="agregar">🛒 Agregar</button>';
+        return '<div class="cmp-col" data-b="' + esc(c.m.base) + '">' +
+          '<button type="button" class="cmp-foto" data-a="ver" aria-label="Ver ' + esc(i.nombre) + '">' + foto(i.src, i.nombre) +
+            (agotado ? '<span class="cmp-agotado">Agotado</span>' : '') + '</button>' +
+          '<button type="button" class="cmp-nombre" data-a="ver">' + esc(i.nombre) + '</button>' +
+          '<p class="cmp-precio">' + dinero(i.precio) + '</p>' +
+          (av ? '<p class="cmp-stock">' + esc(av) + '</p>' : conAviso ? '<p class="cmp-stock" aria-hidden="true"></p>' : '') +
+          boton + '</div>';
+      }).join('');
+      // Abajo: los datos, fila por fila
+      cajaFilas.innerHTML = FILAS.map(([etq, nada], f) => {
+        const vals = cols.map(c => (DATOS[c.m.base] || [])[f] || '');
+        if (f === FILAS.length - 1 && vals.every(v => !v)) return '';
+        return '<div class="cmp-fila"><p class="cmp-etq">' + etq + '</p><div class="cmp-vals">' +
+          vals.map(v => '<p' + (v ? '' : ' class="cmp-nada"') + '>' + esc(v || nada) + '</p>').join('') + '</div></div>';
+      }).join('');
+    }
+
+    cajaElegir.addEventListener('change', e => {
+      const s = e.target.closest ? e.target.closest('select') : null;
+      if (!s) return;
+      const j = Number(s.dataset.col), nuevo = s.value, viejo = sel[j], otra = sel.indexOf(nuevo);
+      if (otra >= 0 && otra !== j) sel[otra] = viejo; // si ya estaba en otra columna, se cambian de lugar
+      sel[j] = nuevo;
+      pintar();
+      contar('comparar-elige-' + nuevo);
+    });
+    cajaCabeza.addEventListener('click', e => {
+      const b = e.target.closest ? e.target.closest('[data-a]') : null, col = b && b.closest('.cmp-col');
+      if (!col) return;
+      const m = mates().find(o => o.base === col.dataset.b);
+      if (!m) return;
+      const a = b.dataset.a;
+      if (a === 'ver') { contar('comparar-ver-' + m.base); if (typeof window.openProductDetail === 'function') window.openProductDetail(m.k); }
+      else if (a === 'avisar') { if (typeof avisameCuandoVuelva === 'function') avisameCuandoVuelva(info(m).carNombre); }
+      else if (a === 'agregar' && typeof window.addToCart === 'function') { const i = info(m); window.addToCart(m.k, i.carNombre, i.precio, i.carFoto, b); }
+    });
+
+    window.abrirComparar = function (base) {
+      const b = base ? baseDe(base) : null;
+      if (!modal.classList.contains('open')) sel = elegirDe(b);
+      else if (b && sel.slice(0, cuantos()).indexOf(b) < 0) sel = [b].concat(sel.filter(o => o !== b)).slice(0, 3);
+      pintar();
+      modal.classList.add('open');
+    };
+    window.cerrarComparar = function () { modal.classList.remove('open'); };
+    // Sube desde abajo, se cierra deslizando, con la X, con Esc o con Atrás (igual que el carrito)
+    window.fogonHoja('compararModal', 'abrirComparar', 'cerrarComparar', 'comparar');
+    modal.addEventListener('click', e => { if (e.target === modal) window.cerrarComparar(); });
+    modal.querySelector('.cart-close').addEventListener('click', () => window.cerrarComparar());
+    const alCambiar = () => { if (modal.classList.contains('open')) pintar(); };
+    if (tres.addEventListener) tres.addEventListener('change', alCambiar); else if (tres.addListener) tres.addListener(alCambiar);
+
+    // «Rasgos de un vistazo» (Tomás, 13/12: adentro de la ficha y junto con Comparar): 3 datos de la misma tabla
+    function rasgos(base) {
+      const d = DATOS[base];
+      if (!d) return '';
+      const [mat, vir, gua, bas, tam, det] = d;
+      const material = mat.split(/, (?:con|trabajado)\b/)[0];
+      const segundo = vir ? (gua ? 'Virola y guarda de ' : 'Virola de ') + vir.toLowerCase()
+        : det ? det.split(',')[0] : 'Base ' + bas.split(',')[0].toLowerCase();
+      return [material, segundo, tam].filter(Boolean).join(' · ');
+    }
+
+    // ── En la ficha de cada mate: «Comparar con otro mate», con sus datos clave abajo ──
+    const desc = document.getElementById('galleryDetailDesc');
+    if (desc) {
+      const fila = document.createElement('button');
+      fila.type = 'button'; fila.className = 'cmp-ficha'; fila.hidden = true;
+      fila.innerHTML = '<span class="cmp-ficha-ico" aria-hidden="true">' + ICONO + '</span>' +
+        '<span class="cmp-ficha-txt"><b>Comparar con otro mate</b><small></small></span>' +
+        '<span class="cmp-ficha-flecha" aria-hidden="true">›</span>';
+      const curar = document.getElementById('fichaCurar');
+      (curar || desc).insertAdjacentElement('afterend', fila);
+      const sub = fila.querySelector('small');
+      let claveFicha = null;
+      const abrirFichaAntes = window.openProductDetail;
+      if (typeof abrirFichaAntes === 'function') window.openProductDetail = function (k) {
+        const r = abrirFichaAntes.apply(this, arguments);
+        try {
+          claveFicha = k;
+          const b = baseDe(k);
+          fila.hidden = !mates().some(m => m.base === b);
+          sub.textContent = rasgos(b) || 'Material, virola, base y tamaño, lado a lado';
+        } catch (e) {}
+        return r;
+      };
+      fila.addEventListener('click', () => {
+        const b = baseDe(claveFicha);
+        contar('comparar-desde-ficha');
+        // Ya estaba abierta abajo: se actualiza y la ficha se va
+        if (modal.classList.contains('open')) { window.abrirComparar(b); if (typeof window.closeGallery === 'function') window.closeGallery(); return; }
+        // Sube por encima de la ficha; cuando la ficha terminó de irse, vuelve a quedar abajo (así lo que se abre desde acá sale encima)
+        modal.classList.add('encima');
+        if (typeof window.closeGallery === 'function') window.closeGallery();
+        window.abrirComparar(b);
+        const g = document.getElementById('galleryModal');
+        let mo = null, t = 0;
+        const bajar = () => { modal.classList.remove('encima'); if (mo) mo.disconnect(); clearTimeout(t); };
+        if (g && 'MutationObserver' in window) {
+          mo = new MutationObserver(() => { if (!g.classList.contains('open')) bajar(); });
+          mo.observe(g, { attributes: true, attributeFilter: ['class'] });
+          if (!g.classList.contains('open')) bajar();
+        }
+        t = setTimeout(bajar, 1500);
+      });
+    }
+
+    // En la tienda no hay sección aparte: Comparar vive solo dentro de la ficha de cada mate (Tomás, 13/12 20:59)
+  })();
+
+  // ══ 3) LO QUE AGREGÁS DESDE EL BUSCADOR DE REGALOS YA VA COMO REGALO (idea 1, «sisi agregalo», 13/12) ══
+  // Tocás un resultado de «¿Buscás un regalo?» (o «¿No te decidís?») y agregás desde esa ficha, combo o tarjeta:
+  // en el carrito, «🎁 Es para regalo» ya aparece prendido (se puede apagar).
+  (function () {
+    const si = document.querySelector('.regalo46-si'), res = document.getElementById('giftResultsGrid');
+    if (!si || !res || typeof window.addToCart !== 'function') return;
+    let desdeRegalo = false;
+    const marcar = () => { desdeRegalo = true; };
+    res.addEventListener('click', e => { if (e.target.closest && e.target.closest('.gift-result-card')) marcar(); }, true);
+    const tarj = document.querySelector('.tarj-en-regalos');
+    if (tarj) tarj.addEventListener('click', marcar, true);
+    // Vale mientras siga abierta alguna de esas hojas; al cerrarlas todas, lo que agregues después ya no cuenta
+    const hojas = ['giftModal', 'galleryModal', 'armaModal', 'tarjetaModal'].map(id => document.getElementById(id)).filter(Boolean);
+    const revisar = () => { if (!hojas.some(h => h.classList.contains('open'))) desdeRegalo = false; };
+    if ('MutationObserver' in window) {
+      const mo = new MutationObserver(() => setTimeout(revisar, 0));
+      hojas.forEach(h => mo.observe(h, { attributes: true, attributeFilter: ['class'] }));
+    }
+    const agregarAntes = window.addToCart;
+    window.addToCart = function () {
+      const cuantos = () => carro().reduce((a, i) => a + i.qty, 0);
+      const antes = cuantos(), r = agregarAntes.apply(this, arguments);
+      try {
+        if (desdeRegalo && cuantos() > antes && !si.checked) {
+          si.checked = true; si.dispatchEvent(new Event('change'));
+          contar('regalo-desde-buscador');
+        }
+      } catch (e) {}
+      return r;
+    };
+  })();
+})();
+</script>
+<script>
+/* ── PATCH57 (13/12): la foto que vuela al carrito ya no sale en blanco, «Otra forma de pago» explica las formas de pago
+   y no te manda arriba, y el pedido por Instagram va escrito en el link. Pedidos de Tomás del 13/12 a la tarde. ── */
+(function () {
+  'use strict';
+  const contar = n => { try { if (window.fogonTrack) window.fogonTrack(n); } catch (e) {} };
+
+  // ══ 1) FOTO QUE VUELA AL CARRITO: siempre una que ya bajó ══
+  // Antes, si la foto de la tarjeta no se veía entera (o agregabas desde Armá tu combo, Comparar o la ficha), volaba la foto
+  // original grande: tardaba en bajar y se veía el recuadro vacío hasta el final. Ahora vuela la copia que ya está en la página.
+  (function () {
+    // Nunca la foto con los costados agrandados con IA (ancho/): esa es solo para el fondo de la ficha en la compu
+    const lista = im => !!(im && im.tagName === 'IMG' && im.complete && im.naturalWidth > 0 && !im.classList.contains('ficha-ia'));
+    let raiz = '/';
+    try { raiz = new URL('./', location.href).pathname; } catch (e) {}
+    // Misma foto = la original y sus copias de chicas/ (otra carpeta, como ancho/, es otra foto)
+    const nombre = s => {
+      let f = String(s || '').split(/[?#]/)[0];
+      if (!f) return '';
+      try { f = new URL(f, location.href).pathname; } catch (e) {}
+      try { f = decodeURIComponent(f); } catch (e) {}
+      if (f.indexOf(raiz) === 0) f = f.slice(raiz.length);
+      f = f.replace(/^\/+/, '').replace(/^chicas\/(.+)-(640|1080)\.jpg$/i, '$1');
+      return f.replace(/\.(jpe?g|png|webp)$/i, '').toLowerCase();
+    };
+    // La copia liviana (chicas/…-640.jpg) sin bajar nada: se la pregunta a PATCH43 con un elemento de mentira
+    function liviana(src) {
+      if (!src || typeof window.fogonFotoLiviana !== 'function') return '';
+      let archivo = String(src).split(/[?#]/)[0].split('/').pop() || '';
+      try { archivo = decodeURIComponent(archivo); } catch (e) {}
+      const a = { src: archivo };
+      const falso = { getAttribute: k => (k in a ? a[k] : null), hasAttribute: k => k in a, removeAttribute: k => { delete a[k]; }, setAttribute: (k, v) => { a[k] = String(v); } };
+      try { window.fogonFotoLiviana(falso); } catch (e) { return ''; }
+      const m = /(\S+-640\.jpg)\s+640w/.exec(a.srcset || '');
+      return m ? m[1] : '';
+    }
+    // url: la foto que se ve; el: su <img>; tapa: la foto del producto en el carrito (la portada de la tarjeta)
+    window.fogonFotoVuela = function (url, el, tapa) {
+      const bajadas = (n, menos) => (n ? Array.prototype.filter.call(document.images, im => im !== menos && lista(im) && nombre(im.currentSrc || im.src) === n) : []);
+      // La más chica que alcance para el recuadro que vuela (hasta 220 px): se dibuja al instante
+      const elegir = l => {
+        l.sort((x, y) => {
+          const ax = x.naturalWidth >= 300, ay = y.naturalWidth >= 300;
+          if (ax !== ay) return ax ? -1 : 1;
+          return ax ? x.naturalWidth - y.naturalWidth : y.naturalWidth - x.naturalWidth;
+        });
+        return l[0].currentSrc || l[0].src;
+      };
+      const n = nombre(url || (el && (el.currentSrc || el.src)));
+      // 1) Esa misma foto, ya bajada (la que se ve o una copia en la página)
+      const misma = (lista(el) ? [el] : []).concat(bajadas(n, el));
+      if (misma.length) return elegir(misma);
+      // 2) La portada del producto, si ya bajó (la de la tarjeta o la del carrito)
+      const nt = nombre(tapa);
+      if (nt && nt !== n) { const portada = bajadas(nt, null); if (portada.length) return elegir(portada); }
+      // 3) La copia liviana de esa foto (baja enseguida) o, si no hay, la original
+      return liviana(url) || liviana(tapa) || url || tapa;
+    };
+    // De qué foto sale: la que se está viendo en la tarjeta (la que pasa con el mouse o la que deslizaste en el celu)
+    window.fogonFotoVisible = function (card) {
+      const w = card && card.querySelector('.product-img-wrap');
+      if (!w) return null;
+      const capa = Array.prototype.find.call(w.querySelectorAll('.product-img-hover-layer'),
+        c => c.style.zIndex === '1' && lista(c) && parseFloat(getComputedStyle(c).opacity) > 0.5);
+      if (capa) return capa;
+      const pista = w.querySelector('.tarjeta-pista');
+      if (pista && pista.children.length > 1) {
+        const rw = w.getBoundingClientRect(), cx = rw.left + rw.width / 2;
+        let mejor = null, d = Infinity;
+        Array.prototype.forEach.call(pista.querySelectorAll('img'), im => {
+          const r = im.getBoundingClientRect();
+          if (r.width < 40) return;
+          const dd = Math.abs(r.left + r.width / 2 - cx);
+          if (dd < d) { d = dd; mejor = im; }
+        });
+        if (mejor) return mejor;
+      }
+      return w.querySelector('.product-img');
+    };
+  })();
+
+  // ══ 2) FORMAS DE PAGO: «Otra forma de pago» ya no te manda al principio del carrito ══
+  // Debajo de «Pagar con transferencia» queda explicado qué se acepta. Al tocar «Otra forma de pago» se cierra el panel,
+  // te quedás abajo y esa explicación se marca, con los botones de WhatsApp e Instagram a la vista.
+  (function () {
+    const caja = document.querySelector('.pago-transf');
+    const btn = caja && caja.querySelector('.pago-transf-btn'), volver = caja && caja.querySelector('.pago-transf-volver');
+    if (!caja || !btn || !volver) return;
+    const linea = document.createElement('p');
+    linea.className = 'pago-otras';
+    linea.innerHTML = 'Aceptamos <b>efectivo, Mercado Pago y transferencia</b> de cualquier banco o billetera. ' +
+      'Para efectivo o Mercado Pago, finalizá por WhatsApp o Instagram.';
+    btn.after(linea);
+    let reloj = 0;
+    volver.addEventListener('click', () => {
+      const hoja = caja.closest('.cart-inner');
+      requestAnimationFrame(() => {
+        if (hoja) {
+          const pie = hoja.querySelector('.cart-pie');
+          const techo = pie && !pie.hidden && pie.offsetParent ? pie.getBoundingClientRect().top : hoja.getBoundingClientRect().bottom;
+          const d = linea.getBoundingClientRect().bottom - (techo - 14);
+          if (d > 0) hoja.scrollTop += d;
+        }
+        linea.classList.remove('brilla'); void linea.offsetWidth; linea.classList.add('brilla');
+        clearTimeout(reloj); reloj = setTimeout(() => linea.classList.remove('brilla'), 1600);
+      });
+      contar('pago-otra-forma');
+    });
+  })();
 })();
 </script>
 <script data-goatcounter="https://fogon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
